@@ -1,0 +1,166 @@
+import { useMemo, useState } from 'react'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { lessonById, LESSONS } from '../data/lessons'
+import { formsOf, pronounFor, PERSONS, TENSES, VERBS } from '../data/verbs'
+import { lessonCards } from '../data/cards'
+import type { Exercise, Lesson } from '../data/types'
+import { shuffle } from '../lib/check'
+import { completeLesson, getState, isUnlocked } from '../store'
+import { ExerciseView } from '../components/Exercises'
+import { SessionHeader, SpeakButton } from '../components/ui'
+import { Arrow, Check } from '../components/Icons'
+
+/** Adds a few generated vocabulary questions to the authored exercises. */
+function buildExercises(l: Lesson): Exercise[] {
+  const authored = [...l.exercises]
+  const pool = shuffle(l.vocab).slice(0, 3)
+  const generated: Exercise[] = pool.map((it, i) =>
+    i % 2 === 0
+      ? {
+          type: 'choose',
+          prompt: `Was heißt «\u00a0${it.fr}\u00a0»\u00a0?`,
+          options: shuffle([it.de, ...shuffle(l.vocab.filter((v) => v !== it)).slice(0, 2).map((v) => v.de)]),
+          answer: -1,
+          speak: it.fr,
+        }
+      : { type: 'translate', dir: 'de-fr', src: it.de, answers: [it.fr, ...(it.alt ?? [])], explain: it.note },
+  )
+  // fix answer index after shuffling options
+  for (const g of generated) if (g.type === 'choose') g.answer = g.options.indexOf(pool[generated.indexOf(g)].de)
+  const out: Exercise[] = []
+  while (authored.length || generated.length) {
+    if (generated.length) out.push(generated.shift()!)
+    out.push(...authored.splice(0, 2))
+  }
+  return out
+}
+
+export default function LessonRun() {
+  const { id } = useParams()
+  const lesson = lessonById(Number(id))
+  if (!lesson || !isUnlocked(getState(), lesson.id)) return <Navigate to="/lektionen" replace />
+  return <Run lesson={lesson} key={lesson.id} />
+}
+
+function Run({ lesson }: { lesson: Lesson }) {
+  const nav = useNavigate()
+  const [phase, setPhase] = useState<'intro' | 'ex' | 'done'>('intro')
+  const exercises = useMemo(() => buildExercises(lesson), [lesson])
+  const [i, setI] = useState(0)
+  const [correct, setCorrect] = useState(0)
+  const [score, setScore] = useState(0)
+
+  if (phase === 'intro') return <Intro lesson={lesson} onStart={() => setPhase('ex')} />
+
+  if (phase === 'done') {
+    const next = LESSONS[LESSONS.indexOf(lesson) + 1]
+    const cards = lessonCards(lesson).length
+    return (
+      <div className="screen">
+        <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
+          <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>
+          <div className="eyebrow">Lektion {lesson.id} geschafft</div>
+          <h2 className="display" style={{ color: 'var(--ink)' }}>{score >= 80 ? 'Magnifique !' : score >= 50 ? 'Bien joué !' : 'Courage !'}</h2>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: '24px' }}>
+            {score}% richtig · {cards} neue Karten in deinen Decks.<br />Ab jetzt fragt dich die Wiederholung danach.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', maxWidth: 300, marginTop: 8 }}>
+            {next && <Link to={`/lektion/${next.id}`} className="btn primary">Weiter: {next.title} <Arrow /></Link>}
+            <Link to="/" className="btn soft">Zur Übersicht</Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const ex = exercises[i]
+  const onDone = (ok: boolean) => {
+    const c = correct + (ok ? 1 : 0)
+    setCorrect(c)
+    if (i + 1 >= exercises.length) {
+      const sc = Math.round((c / exercises.length) * 100)
+      setScore(sc)
+      completeLesson(lesson.id, sc)
+      setPhase('done')
+    } else setI(i + 1)
+  }
+  return (
+    <div className="screen">
+      <SessionHeader done={i} total={exercises.length} onClose={() => nav('/lektionen')} />
+      <div className="session-body" key={i}>
+        <ExerciseView ex={ex} onDone={onDone} />
+      </div>
+    </div>
+  )
+}
+
+function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
+  const nav = useNavigate()
+  const verbs = lesson.verbs ?? []
+  return (
+    <div className="screen">
+      <SessionHeader done={0} total={1} label="Neu" onClose={() => nav('/lektionen')} />
+      <div className="page-head" style={{ paddingBottom: 8 }}>
+        <div className="eyebrow blue">Lektion {lesson.id} · {lesson.unit}</div>
+        <h1 className="display">{lesson.title}</h1>
+        <div className="sub">{lesson.topic}</div>
+      </div>
+
+      {lesson.numbers && (
+        <div className="list">
+          <div className="list-head" style={{ marginTop: 16 }}><div className="eyebrow ink">Zahlen {lesson.numbers[0]}–{lesson.numbers[1]}</div></div>
+          <p className="muted" style={{ fontSize: 14, lineHeight: '20px' }}>
+            Alle Zahlen in diesem Bereich kommen als Karten in dein Zahlen-Deck – einmal lesen & schreiben, einmal hören.
+            {lesson.numbers[1] >= 70 && ' Merke: 70 = soixante-dix (60+10), 80 = quatre-vingts (4×20), 90 = quatre-vingt-dix.'}
+          </p>
+        </div>
+      )}
+
+      {lesson.vocab.length > 0 && (
+        <div className="list">
+          <div className="list-head" style={{ marginTop: 16 }}><div className="eyebrow ink">Wörter</div><div className="small muted">{lesson.vocab.length}</div></div>
+          {lesson.vocab.map((it) => (
+            <div className="intro-word" key={it.fr}>
+              <div className="fr">{it.fr}<SpeakButton text={it.fr} size={34} /></div>
+              <div className="muted" style={{ marginTop: -6 }}>{it.de}</div>
+              {it.note && <div className="small faint">{it.note}</div>}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {lesson.phrases.length > 0 && (
+        <div className="list">
+          <div className="list-head" style={{ marginTop: 24 }}><div className="eyebrow ink">Phrasen</div><div className="small muted">{lesson.phrases.length}</div></div>
+          {lesson.phrases.map((it) => (
+            <div className="intro-word" key={it.fr}>
+              <div className="fr">{it.fr}<SpeakButton text={it.fr} size={34} /></div>
+              <div className="muted" style={{ marginTop: -6 }}>{it.de}</div>
+              {it.note && <div className="note" style={{ marginTop: 4 }}><span>{it.note}</span></div>}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {verbs.length > 0 && (
+        <div className="list">
+          <div className="list-head" style={{ marginTop: 24 }}><div className="eyebrow ink">Konjugation</div></div>
+          {verbs.map(([v, t]) => (
+            <div key={v + t} style={{ padding: '14px 0', borderBottom: '1px solid var(--line)' }}>
+              <div className="serif" style={{ fontSize: 20, fontWeight: 700 }}>{v} <span className="muted" style={{ fontFamily: 'var(--sans)', fontSize: 14, fontWeight: 400 }}>· {VERBS[v].de} · {TENSES[t]}</span></div>
+              <div className="conj" style={{ marginTop: 6 }}>
+                {formsOf(v, t).map((f, i) => (
+                  <div key={i}><span>{pronounFor(i, f) === "j'" ? "j'" : PERSONS[i]}</span><span>{f}</span></div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="bottom" style={{ paddingTop: 28, position: 'sticky', bottom: 0, background: 'linear-gradient(transparent, #fff 24px)' }}>
+        <button className="btn primary" onClick={onStart}>Übungen starten <Arrow /></button>
+      </div>
+    </div>
+  )
+}

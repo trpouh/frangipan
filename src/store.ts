@@ -1,0 +1,209 @@
+import { useSyncExternalStore } from 'react'
+import { newState, schedule, type Rating, type SrsState } from './lib/srs'
+import { shuffle } from './lib/check'
+import { builtinCards, itemCards, lessonCards } from './data/cards'
+import { LESSONS } from './data/lessons'
+import type { CardDef, DeckId, Item } from './data/types'
+
+export type CardMode = 'mix' | 'type' | 'reveal'
+
+export interface AppState {
+  v: 1
+  srs: Record<string, SrsState>
+  lessons: Record<number, { done: boolean; score: number }>
+  custom: CardDef[]
+  days: Record<string, { reviews: number; fresh: number; ex: number }>
+  streak: { last: string; count: number }
+  settings: { mode: CardMode; newPerDay: number; slowAudio: boolean }
+}
+
+const KEY = 'franigpan:v1'
+
+const initial = (): AppState => ({
+  v: 1,
+  srs: {},
+  lessons: {},
+  custom: [],
+  days: {},
+  streak: { last: '', count: 0 },
+  settings: { mode: 'mix', newPerDay: 20, slowAudio: false },
+})
+
+function load(): AppState {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return initial()
+    const s = JSON.parse(raw)
+    return { ...initial(), ...s, settings: { ...initial().settings, ...s.settings } }
+  } catch {
+    return initial()
+  }
+}
+
+let state: AppState = typeof localStorage !== 'undefined' ? load() : initial()
+const listeners = new Set<() => void>()
+
+function set(fn: (s: AppState) => AppState) {
+  state = fn(state)
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state))
+  } catch {
+    /* storage full or unavailable */
+  }
+  listeners.forEach((l) => l())
+}
+
+function subscribe(l: () => void) {
+  listeners.add(l)
+  return () => {
+    listeners.delete(l)
+  }
+}
+
+/** Whole app state; derive values with useMemo in components. */
+export function useAppState(): AppState {
+  return useSyncExternalStore(subscribe, () => state)
+}
+export const getState = () => state
+
+// ---------- dates & streak ----------
+
+export const dayKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+function bump(s: AppState, field: 'reviews' | 'fresh' | 'ex'): AppState {
+  const k = dayKey()
+  const day = s.days[k] ?? { reviews: 0, fresh: 0, ex: 0 }
+  const yesterday = dayKey(new Date(Date.now() - 86_400_000))
+  let streak = s.streak
+  if (s.streak.last !== k) streak = { last: k, count: s.streak.last === yesterday ? s.streak.count + 1 : 1 }
+  return { ...s, streak, days: { ...s.days, [k]: { ...day, [field]: day[field] + 1 } } }
+}
+
+export function currentStreak(s: AppState) {
+  const k = dayKey()
+  const yesterday = dayKey(new Date(Date.now() - 86_400_000))
+  return s.streak.last === k || s.streak.last === yesterday ? s.streak.count : 0
+}
+
+// ---------- cards ----------
+
+export function allCards(s: AppState): Map<string, CardDef> {
+  const m = new Map(builtinCards())
+  for (const c of s.custom) m.set(c.id, c)
+  return m
+}
+
+/** cards the learner has unlocked (have an SRS state) */
+export function activeCards(s: AppState): CardDef[] {
+  const all = allCards(s)
+  return Object.keys(s.srs).map((id) => all.get(id)).filter((c): c is CardDef => !!c)
+}
+
+export function dueCards(s: AppState, deck?: DeckId, now = Date.now()): CardDef[] {
+  const freshLeft = Math.max(0, s.settings.newPerDay - (s.days[dayKey()]?.fresh ?? 0))
+  const due: CardDef[] = []
+  const fresh: CardDef[] = []
+  for (const c of activeCards(s)) {
+    if (deck && c.deck !== deck) continue
+    const st = s.srs[c.id]
+    if (st.due > now) continue
+    if (st.reps === 0) fresh.push(c)
+    else due.push(c)
+  }
+  due.sort((a, b) => s.srs[a.id].due - s.srs[b.id].due)
+  // bury siblings: only one direction of the same word per session (like Anki)
+  const sib = (id: string) => id.replace(/:(df|fd)$/, '').replace(/^(n:\d+):(read|listen)$/, '$1')
+  const taken = new Set(due.map((c) => sib(c.id)))
+  const picked: CardDef[] = []
+  for (const c of fresh) {
+    if (picked.length >= freshLeft) break
+    if (taken.has(sib(c.id))) continue
+    taken.add(sib(c.id))
+    picked.push(c)
+  }
+  return [...due, ...shuffle(picked)]
+}
+
+export function rateCard(id: string, r: Rating) {
+  set((s) => {
+    const cur = s.srs[id] ?? newState()
+    const next = schedule(cur, r)
+    const s2 = { ...s, srs: { ...s.srs, [id]: next } }
+    return bump(s2, cur.reps === 0 ? 'fresh' : 'reviews')
+  })
+}
+
+function introduce(s: AppState, cards: CardDef[]): AppState {
+  const srs = { ...s.srs }
+  const now = Date.now()
+  for (const c of cards) if (!srs[c.id]) srs[c.id] = newState(now)
+  return { ...s, srs }
+}
+
+export function completeLesson(id: number, score: number) {
+  const l = LESSONS.find((x) => x.id === id)!
+  set((s) => {
+    const prev = s.lessons[id]
+    const s2 = introduce(s, lessonCards(l))
+    return { ...s2, lessons: { ...s2.lessons, [id]: { done: true, score: Math.max(score, prev?.score ?? 0) } } }
+  })
+}
+
+export function logExercise() {
+  set((s) => bump(s, 'ex'))
+}
+
+export function addCustom(item: Item, deck: 'vocab' | 'phrase') {
+  const cards = itemCards(item, deck, undefined, `u${Date.now().toString(36)}:`).map((c) => ({ ...c, custom: true }))
+  set((s) => introduce({ ...s, custom: [...s.custom, ...cards] }, cards))
+}
+
+/** Store a mistake from an exercise as a card in the "Aus Fehlern" deck. */
+export function addMistake(card: Omit<CardDef, 'id' | 'deck'>) {
+  const id = `m:${card.kind}:${card.prompt.toLowerCase().replace(/\s+/g, '-').slice(0, 60)}`
+  set((s) => {
+    if (s.custom.some((c) => c.id === id)) {
+      // already collected – just make it due again
+      return { ...s, srs: { ...s.srs, [id]: { ...(s.srs[id] ?? newState()), due: Date.now() } } }
+    }
+    const c: CardDef = { ...card, id, deck: 'mistakes', custom: true }
+    return introduce({ ...s, custom: [...s.custom, c] }, [c])
+  })
+  return id
+}
+
+export function deleteCustom(id: string) {
+  set((s) => {
+    const srs = { ...s.srs }
+    delete srs[id]
+    return { ...s, custom: s.custom.filter((c) => c.id !== id), srs }
+  })
+}
+
+export function updateSettings(p: Partial<AppState['settings']>) {
+  set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
+}
+
+export function exportData() {
+  return JSON.stringify(state, null, 2)
+}
+
+export function importData(json: string) {
+  const s = JSON.parse(json)
+  if (s?.v !== 1 || typeof s.srs !== 'object') throw new Error('Keine gültige Sicherung')
+  set(() => ({ ...initial(), ...s }))
+}
+
+export function resetAll() {
+  set(() => initial())
+}
+
+export function isUnlocked(s: AppState, lessonId: number) {
+  const idx = LESSONS.findIndex((l) => l.id === lessonId)
+  return idx === 0 || !!s.lessons[LESSONS[idx - 1].id]?.done
+}
+
+export function nextLesson(s: AppState) {
+  return LESSONS.find((l) => !s.lessons[l.id]?.done) ?? null
+}

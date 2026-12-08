@@ -1,0 +1,173 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { diff, type Verdict } from '../lib/check'
+import { speak } from '../lib/speech'
+import { getState } from '../store'
+import { Check, Close, Speaker } from './Icons'
+
+export const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'î', 'ô', 'œ', '’']
+
+export function SessionHeader({ done, total, label, onClose }: { done: number; total: number; label?: string; onClose?: () => void }) {
+  const nav = useNavigate()
+  const pct = total ? Math.min(100, (done / total) * 100) : 0
+  return (
+    <div className="session-head">
+      <button aria-label="Beenden" onClick={() => (onClose ? onClose() : nav(-1))} style={{ display: 'flex' }}>
+        <Close />
+      </button>
+      <div className="progress"><i style={{ width: `${pct}%` }} /></div>
+      <div className="count">{label ?? `${Math.min(done + 1, total)}/${total}`}</div>
+    </div>
+  )
+}
+
+export function SpeakButton({ text, size = 40, auto }: { text: string; size?: number; auto?: boolean }) {
+  useEffect(() => {
+    if (auto) {
+      const t = setTimeout(() => speak(text, { slow: getState().settings.slowAudio }), 250)
+      return () => clearTimeout(t)
+    }
+  }, [text, auto])
+  return (
+    <button
+      type="button"
+      className="speak"
+      style={{ width: size, height: size }}
+      aria-label="Vorlesen"
+      onClick={() => speak(text, { slow: getState().settings.slowAudio })}
+    >
+      <Speaker size={size * 0.45} />
+    </button>
+  )
+}
+
+export function TypeInput({
+  value, onChange, onSubmit, placeholder = 'Antwort tippen …', numeric, autoFocus = true, accents = true,
+}: {
+  value: string
+  onChange: (v: string) => void
+  onSubmit: () => void
+  placeholder?: string
+  numeric?: boolean
+  autoFocus?: boolean
+  accents?: boolean
+}) {
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (autoFocus) ref.current?.focus()
+  }, [autoFocus])
+  const insert = (ch: string) => {
+    const el = ref.current
+    if (!el) return onChange(value + ch)
+    const a = el.selectionStart ?? value.length, b = el.selectionEnd ?? value.length
+    const next = value.slice(0, a) + ch + value.slice(b)
+    onChange(next)
+    requestAnimationFrame(() => {
+      el.focus()
+      el.setSelectionRange(a + ch.length, a + ch.length)
+    })
+  }
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="type-field">
+        <input
+          ref={ref}
+          value={value}
+          placeholder={placeholder}
+          inputMode={numeric ? 'decimal' : 'text'}
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+          lang="fr"
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              onSubmit()
+            }
+          }}
+        />
+      </div>
+      {accents && !numeric && (
+        <div className="accents">
+          {ACCENTS.map((a) => (
+            <button key={a} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(a)}>
+              {a}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const VERDICT_LABEL: Record<Verdict, string> = {
+  correct: 'Richtig',
+  accent: 'Akzent fehlt',
+  typo: 'Tippfehler',
+  wrong: 'Deine Eingabe',
+}
+
+export function TypedResult({ typed, solution, verdict }: { typed: string; solution: string; verdict: Verdict }) {
+  const cls = verdict === 'correct' ? 'ok' : verdict === 'wrong' ? 'bad' : 'near'
+  return (
+    <div className={`typed ${cls}`}>
+      {verdict === 'correct' ? (
+        <span className="dot done" style={{ width: 22, height: 22 }}><Check size={12} /></span>
+      ) : verdict === 'wrong' ? (
+        <Close size={18} color="#D6453D" />
+      ) : null}
+      <span>
+        {verdict === 'correct'
+          ? typed
+          : typed.trim()
+            ? diff(typed.trim(), solution).map((p, i) =>
+                p.k === 'same' ? <span key={i}>{p.t}</span> : <span key={i} className={p.k === 'del' ? 'diff-del' : 'diff-ins'}>{p.t}</span>,
+              )
+            : <span className="faint">(leer)</span>}
+      </span>
+      <span className="lbl">{VERDICT_LABEL[verdict]}</span>
+    </div>
+  )
+}
+
+export function FeedbackSheet({ ok, title, children, onNext, extra }: { ok: boolean; title: string; children?: ReactNode; onNext: () => void; extra?: ReactNode }) {
+  const btn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    btn.current?.focus()
+  }, [])
+  return (
+    <div className={`sheet ${ok ? 'ok' : 'bad'}`}>
+      <div className="head">
+        <div className="badge">{ok ? <Check size={18} /> : <Close size={16} color="#fff" />}</div>
+        <h3>{title}</h3>
+      </div>
+      {children}
+      <div style={{ display: 'flex', gap: 10 }}>
+        {extra}
+        <button ref={btn} className={`btn ${ok ? 'green' : 'red'}`} style={{ flex: 1 }} onClick={onNext}>
+          Weiter
+        </button>
+      </div>
+    </div>
+  )
+}
+
+const PRAISE = ['Parfait !', 'Très bien !', 'Super !', 'Bravo !', 'Exactement !']
+const ALMOST = ['Presque !', 'Pas tout à fait…', 'Oups !']
+export const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)]
+export const almost = () => ALMOST[Math.floor(Math.random() * ALMOST.length)]
+
+export function PageHead({ eyebrow, title, sub, right }: { eyebrow: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
+  return (
+    <div className="page-head">
+      <div className="head-row">
+        <div className="eyebrow">{eyebrow}</div>
+        {right}
+      </div>
+      <h1 className="display">{title}</h1>
+      {sub && <div className="sub">{sub}</div>}
+    </div>
+  )
+}
