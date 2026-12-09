@@ -1,10 +1,10 @@
-# Franigpan – Französisch lernen
+# Frangipan – Französisch lernen
 
 Mobile Web-App zum Französischlernen (DE ⇄ FR): Lektionen, Anki-Karten mit Spaced Repetition
 (Aufdecken **oder** Tippen), Konjugation, Zahlen, Hören, Lückentexte und Übersetzen.
 
 - React + TypeScript + Vite, deployt als statische Single-Page-App auf **Cloudflare Workers**
-- Fortschritt liegt im `localStorage` des Browsers (Sichern/Laden unter *Fortschritt*)
+- Fortschritt liegt im `localStorage`; mit Login (E-Mail + Passwort, ein einziger Nutzer) wird er in **Supabase** gespeichert und zwischen Geräten synchronisiert
 - Aussprache über die Web-Speech-API des Browsers (französische Stimme)
 
 ## Entwicklung
@@ -19,10 +19,31 @@ npm test         # Unit-Tests (Prüflogik, Zahlen, SRS, Konjugation)
 
 ```bash
 npx wrangler login   # einmalig
-npm run deploy       # baut nach dist/ und lädt hoch → https://franigpan.<dein-account>.workers.dev
+npm run deploy       # baut nach dist/ und lädt hoch → https://frangipan.<dein-account>.workers.dev
 ```
 
 Konfiguration: `wrangler.jsonc` (statische Assets mit SPA-Fallback, kein Worker-Code nötig).
+
+## Supabase (Fortschritt pro Nutzer)
+
+Ohne `.env` läuft die App wie bisher nur mit `localStorage`.
+
+```bash
+npx supabase login
+npx supabase link --project-ref <project-ref>
+npm run db:push                      # Migration supabase/migrations/*_progress.sql einspielen
+cp .env.example .env                 # URL + Publishable Key eintragen
+```
+
+Im Supabase-Dashboard:
+- *Authentication → Users → Add user → Create new user*: E-Mail + Passwort, **Auto Confirm User** anhaken (es wird keine Mail verschickt)
+- *Authentication → Sign In / Providers*: **Allow new users to sign up** ausschalten (die App hat keine Registrierung; so kann sich niemand sonst anlegen)
+
+Auf dem iPhone: App vom Home-Bildschirm öffnen und dort einmal anmelden – die Home-Bildschirm-App hat einen eigenen Speicher (getrennt von Safari) und bleibt danach angemeldet.
+
+Lokal (Docker nötig): `npm run db:start`, dann die ausgegebene URL/Key in `.env.local`; Nutzer im lokalen Studio (http://localhost:54323) unter *Authentication → Add user* anlegen.
+
+Sync: `src/sync.ts` (versioniertes Speichern über `save_progress()`, bei Konflikt Merge via `src/lib/merge.ts`).
 
 ## Inhalte erweitern
 

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { newState, schedule, type Rating, type SrsState } from './lib/srs'
 import { shuffle } from './lib/check'
+import { setPreferredVoice } from './lib/speech'
 import { builtinCards, itemCards, lessonCards } from './data/cards'
 import { LESSONS } from './data/lessons'
 import type { CardDef, DeckId, Item } from './data/types'
@@ -14,7 +15,7 @@ export interface AppState {
   custom: CardDef[]
   days: Record<string, { reviews: number; fresh: number; ex: number }>
   streak: { last: string; count: number }
-  settings: { mode: CardMode; newPerDay: number; slowAudio: boolean }
+  settings: { mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null }
 }
 
 const KEY = 'franigpan:v1'
@@ -26,31 +27,59 @@ const initial = (): AppState => ({
   custom: [],
   days: {},
   streak: { last: '', count: 0 },
-  settings: { mode: 'mix', newPerDay: 20, slowAudio: false },
+  settings: { mode: 'mix', newPerDay: 20, slowAudio: false, voice: null },
 })
 
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return initial()
-    const s = JSON.parse(raw)
-    return { ...initial(), ...s, settings: { ...initial().settings, ...s.settings } }
+    return normalize(JSON.parse(raw))
   } catch {
     return initial()
   }
 }
 
 let state: AppState = typeof localStorage !== 'undefined' ? load() : initial()
+setPreferredVoice(state.settings.voice)
 const listeners = new Set<() => void>()
 
-function set(fn: (s: AppState) => AppState) {
-  state = fn(state)
+const changeListeners = new Set<(s: AppState) => void>()
+
+function commit(next: AppState) {
+  state = next
   try {
     localStorage.setItem(KEY, JSON.stringify(state))
   } catch {
     /* storage full or unavailable */
   }
   listeners.forEach((l) => l())
+}
+
+/** Every user-made change goes through here (and is reported to sync). */
+function set(fn: (s: AppState) => AppState) {
+  commit(fn(state))
+  changeListeners.forEach((l) => l(state))
+}
+
+/** Called for local edits only – not for states applied from the server. */
+export function onLocalChange(l: (s: AppState) => void) {
+  changeListeners.add(l)
+  return () => {
+    changeListeners.delete(l)
+  }
+}
+
+/** Replace the whole state from the server without triggering a sync. */
+export function applyRemoteState(s: Partial<AppState> | null) {
+  const next = normalize(s)
+  setPreferredVoice(next.settings.voice)
+  commit(next)
+}
+
+function normalize(s: Partial<AppState> | null | undefined): AppState {
+  if (!s || typeof s !== 'object') return initial()
+  return { ...initial(), ...s, v: 1, settings: { ...initial().settings, ...s.settings } }
 }
 
 function subscribe(l: () => void) {
@@ -182,6 +211,7 @@ export function deleteCustom(id: string) {
 }
 
 export function updateSettings(p: Partial<AppState['settings']>) {
+  if ('voice' in p) setPreferredVoice(p.voice ?? null)
   set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
 }
 

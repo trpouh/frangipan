@@ -1,18 +1,32 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { LESSONS } from '../data/lessons'
 import { maturity } from '../lib/srs'
-import { canSpeak, speak } from '../lib/speech'
+import { canSpeak, frenchVoices, speak } from '../lib/speech'
 import { activeCards, currentStreak, dayKey, exportData, importData, resetAll, updateSettings, useAppState, type CardMode } from '../store'
 import { PageHead } from '../components/ui'
+import Account from '../components/Account'
+import { useSync } from '../sync'
 
 export default function Progress() {
   const s = useAppState()
+  const sync = useSync()
   const cards = useMemo(() => activeCards(s), [s])
   const mature = cards.filter((c) => maturity(s.srs[c.id]) === 'mature' && s.srs[c.id].reps > 0).length
   const today = s.days[dayKey()]
   const done = LESSONS.filter((l) => s.lessons[l.id]?.done).length
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
+  const [voices, setVoices] = useState(() => frenchVoices())
+  useEffect(() => {
+    if (!canSpeak()) return
+    const upd = () => setVoices(frenchVoices())
+    speechSynthesis.addEventListener('voiceschanged', upd)
+    const t = setTimeout(upd, 400)
+    return () => {
+      speechSynthesis.removeEventListener('voiceschanged', upd)
+      clearTimeout(t)
+    }
+  }, [])
 
   const weeks = useMemo(() => {
     const out: { k: string; n: number }[] = []
@@ -33,7 +47,7 @@ export default function Progress() {
     const blob = new Blob([exportData()], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `franigpan-${dayKey()}.json`
+    a.download = `frangipan-${dayKey()}.json`
     a.click()
     URL.revokeObjectURL(a.href)
   }
@@ -98,14 +112,35 @@ export default function Progress() {
               <button className={s.settings.slowAudio ? 'on' : ''} onClick={() => { updateSettings({ slowAudio: true }); speak('Bonjour, ça va ?', { slow: true }) }}>Langsam</button>
             </div>
           </div>
+          <div className="setting">
+            <span>Stimme</span>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0 }}>
+              <select
+                className="select"
+                value={s.settings.voice ?? ''}
+                onChange={(e) => {
+                  updateSettings({ voice: e.target.value || null })
+                  speak('Bonjour, je suis votre voix.')
+                }}
+              >
+                <option value="">Automatisch{voices[0] ? ` (${voices[0].name})` : ''}</option>
+                {voices.map((v) => <option key={v.name} value={v.name}>{v.name}</option>)}
+              </select>
+              <button className="btn soft sm" style={{ width: 'auto', padding: '8px 12px' }} onClick={() => speak('Bonjour, ça va ?')}>Test</button>
+            </div>
+          </div>
           {!canSpeak() && <div className="small" style={{ color: 'var(--red)', paddingTop: 8 }}>Dein Browser unterstützt keine Sprachausgabe.</div>}
         </div>
       </div>
 
+      <Account />
+
       <div className="section" style={{ paddingBottom: 24 }}>
         <div className="eyebrow">Daten</div>
         <p className="small muted" style={{ margin: 0, lineHeight: '18px' }}>
-          Dein Fortschritt wird nur in diesem Browser gespeichert. Mach ab und zu eine Sicherung.
+          {sync.user
+            ? 'Dein Fortschritt wird in deinem Konto gespeichert. Zusätzlich kannst du eine Datei sichern.'
+            : 'Dein Fortschritt wird nur in diesem Browser gespeichert. Mach ab und zu eine Sicherung.'}
         </p>
         <div style={{ display: 'flex', gap: 10 }}>
           <button className="btn soft sm" onClick={download}>Sichern</button>
