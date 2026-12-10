@@ -33,6 +33,12 @@ export const Translate = ({ size = 22, color = '#1F3FA8' }: P) => (
 export const Hash = ({ size = 22, color = '#1F3FA8' }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18" /></svg>
 )
+export const Shuffle = ({ size = 22, color = '#1F3FA8' }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
+)
+export const VerbIcon = ({ size = 22, color = '#1F3FA8' }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5l4 12 4-12M14 9h6M14 13h6M14 17h4" /></svg>
+)
 export const Keyboard = ({ size = 16, color = '#5B6070' }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" /></svg>
 )

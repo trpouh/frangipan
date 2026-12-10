@@ -231,7 +231,8 @@ export function resetAll() {
 
 export function isUnlocked(s: AppState, lessonId: number) {
   const idx = LESSONS.findIndex((l) => l.id === lessonId)
-  return idx === 0 || !!s.lessons[LESSONS[idx - 1].id]?.done
+  // a lesson stays open once done, even if new lessons get inserted before it
+  return idx === 0 || !!s.lessons[lessonId]?.done || !!s.lessons[LESSONS[idx - 1].id]?.done
 }
 
 export function nextLesson(s: AppState) {

@@ -1,12 +1,20 @@
-import type { Lesson } from './types'
+import type { Lesson, TenseId } from './types'
+import type { SentenceOpts } from '../lib/sentence'
 
 const U1 = 'Premiers pas'
 const U2 = 'Au quotidien'
 const U3 = 'Unterwegs'
+const U4 = 'Mein Alltag'
 
-export const LESSONS: Lesson[] = [
+const ALL: Lesson[] = [
   {
     id: 1, unit: U1, title: 'Bonjour !', topic: 'Begrüßen, vorstellen, danke sagen',
+    grammar: [
+      { title: 'tu oder vous?', rule: '« tu » für Freunde, Familie und Kinder. « vous » für Fremde, im Geschäft – und immer für mehrere Personen.',
+        examples: [{ fr: 'Comment tu t’appelles ?', de: 'Wie heißt du?' }, { fr: 'Comment vous appelez-vous ?', de: 'Wie heißen Sie?' }] },
+      { title: 'Fragen stellen', rule: 'Im Alltag reicht die Stimme: Aussagesatz + Frageton. Neutral: « Est-ce que » davor. Formell: Verb und Pronomen tauschen (mit Bindestrich).',
+        examples: [{ fr: 'Tu parles français ?', de: 'Sprichst du Französisch? (Alltag)' }, { fr: 'Est-ce que tu parles français ?', de: '(neutral)' }, { fr: 'Parles-tu français ?', de: '(formell)' }] },
+    ],
     vocab: [
       { fr: 'bonjour', de: 'guten Tag', deAlt: ['hallo', 'guten Morgen'] },
       { fr: 'salut', de: 'hallo', deAlt: ['hi', 'tschüss'], note: 'Locker unter Freunden – zur Begrüßung und zum Abschied.' },
@@ -35,10 +43,18 @@ export const LESSONS: Lesson[] = [
       { type: 'translate', dir: 'de-fr', src: 'Wie heißt du?', answers: ["Comment tu t'appelles ?", "Tu t'appelles comment ?", "Comment t'appelles-tu ?"] },
       { type: 'listen', fr: 'Ça va bien, merci.', de: "Mir geht's gut, danke.", distract: ['vas', 'mercredi'] },
       { type: 'cloze', text: "Merci ! – De ___.", answers: [['rien']], de: 'Danke! – Gern geschehen.' },
+      { type: 'build', de: 'Hallo, ich heiße Paul. Und du?', fr: "Bonjour, je m'appelle Paul. Et toi ?", alt: ["Salut, je m'appelle Paul. Et toi ?"] },
+      { type: 'choose', prompt: 'Du sprichst eine fremde Dame an. Was sagst du?', options: ['Comment vous appelez-vous ?', "Comment tu t'appelles ?"], answer: 0, explain: 'Fremde siezt man: vous.' },
     ],
   },
   {
     id: 2, unit: U1, title: 'Les nombres 0–20', topic: 'Zahlen · Hören & Schreiben',
+    grammar: [
+      { title: 'Alter mit avoir', rule: 'Auf Französisch „hat“ man sein Alter: avoir + Zahl + ans. Das Wort « ans » darf nie fehlen.',
+        examples: [{ fr: "J'ai dix-neuf ans.", de: 'Ich bin 19.' }, { fr: 'Elle a douze ans.', de: 'Sie ist 12.' }] },
+      { title: 'Stolpersteine 11–19', rule: '11–16 sind eigene Wörter, ab 17 wird zusammengesetzt: dix + sept.',
+        table: [['11 · 12 · 13', 'onze · douze · treize'], ['14 · 15 · 16', 'quatorze · quinze · seize'], ['17 · 18 · 19', 'dix-sept · dix-huit · dix-neuf']] },
+    ],
     numbers: [0, 20],
     vocab: [
       { fr: 'le nombre', de: 'die Zahl' },
@@ -64,6 +80,14 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 3, unit: U1, title: 'Être & avoir', topic: 'Konjugation · Präsens',
+    grammar: [
+      { title: 'Personalpronomen', rule: '« on » ist im Alltag das normale Wort für „wir“ – mit der Verbform von il/elle.',
+        table: [['je (j’)', 'ich'], ['tu', 'du'], ['il / elle / on', 'er / sie / man (= wir)'], ['nous', 'wir'], ['vous', 'ihr / Sie'], ['ils / elles', 'sie (Plural)']] },
+      { title: 'Artikel: un, une, le, la', rule: 'Jedes Nomen ist maskulin oder feminin – lern den Artikel immer mit! Vor Vokal oder stummem h wird le / la zu l’.',
+        table: [['maskulin', 'un chien · le chien'], ['feminin', 'une sœur · la sœur'], ['vor Vokal', "l'ami · l'heure"], ['Plural', 'des chats · les chats']] },
+      { title: 'être oder avoir?', rule: 'Wie im Deutschen – aber Alter, Hunger, Durst und Angst gehen mit avoir.',
+        examples: [{ fr: "J'ai faim.", de: 'Ich habe Hunger.' }, { fr: 'Il a vingt ans.', de: 'Er ist zwanzig.' }, { fr: 'Nous sommes français.', de: 'Wir sind Franzosen.' }] },
+    ],
     verbs: [['être', 'present'], ['avoir', 'present']],
     vocab: [
       { fr: 'content', de: 'froh', deAlt: ['zufrieden'] },
@@ -89,10 +113,20 @@ export const LESSONS: Lesson[] = [
       { type: 'translate', dir: 'de-fr', src: 'Ich habe einen Bruder.', answers: ["J'ai un frère."] },
       { type: 'translate', dir: 'fr-de', src: 'Tu es content ?', answers: ['Bist du froh?', 'Bist du zufrieden?'] },
       { type: 'cloze', text: 'Tu ___ allemand ?', answers: [['es']], de: 'Bist du Deutscher?' },
+      { type: 'cloze', text: "J'ai ___ frère et ___ sœur.", answers: [['un'], ['une']], de: 'Ich habe einen Bruder und eine Schwester.', explain: 'frère ist maskulin → un, sœur ist feminin → une.' },
+      { type: 'choose', prompt: '___ chien (der Hund)', options: ['le', 'la', "l'"], answer: 0 },
+      { type: 'build', de: 'Wir haben eine Katze und einen Hund.', fr: 'Nous avons un chat et un chien.', alt: ['On a un chat et un chien.'] },
+      { type: 'translate', dir: 'de-fr', src: 'Ich habe Hunger.', answers: ["J'ai faim."], explain: 'Hunger „hat“ man: avoir faim.' },
     ],
   },
   {
     id: 4, unit: U2, title: 'La famille', topic: 'Familie · parler & habiter',
+    grammar: [
+      { title: 'Verben auf -er', rule: 'Stamm = Infinitiv ohne -er, dann die Endung. Fast alle Verben auf -er gehen so. -e, -es, -e und -ent klingen alle gleich!',
+        table: [['je parl-e', 'ich spreche'], ['tu parl-es', 'du sprichst'], ['il / elle parl-e', 'er / sie spricht'], ['nous parl-ons', 'wir sprechen'], ['vous parl-ez', 'ihr sprecht / Sie sprechen'], ['ils / elles parl-ent', 'sie sprechen']] },
+      { title: 'mon, ma, mes', rule: 'Der Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer: « sa mère » = seine ODER ihre Mutter. Vor Vokal immer mon / ton / son: mon amie.',
+        table: [['mein', 'mon père · ma mère · mes parents'], ['dein', 'ton père · ta mère · tes parents'], ['sein / ihr', 'son père · sa mère · ses parents'], ['unser / euer', 'notre · votre (Pl. nos · vos)'], ['ihr (Pl.)', 'leur · leurs']] },
+    ],
     verbs: [['parler', 'present'], ['habiter', 'present']],
     vocab: [
       { fr: 'la mère', de: 'die Mutter' },
@@ -118,10 +152,18 @@ export const LESSONS: Lesson[] = [
       { type: 'translate', dir: 'de-fr', src: 'Das ist meine Mutter.', answers: ['Voici ma mère.', "C'est ma mère."] },
       { type: 'translate', dir: 'fr-de', src: 'Elle a deux enfants.', answers: ['Sie hat zwei Kinder.'] },
       { type: 'choose', prompt: 'ils ___ (parler)', options: ['parlent', 'parlont', 'parlez'], answer: 0, explain: 'Die Endung -ent ist stumm: « ils parlent » klingt wie « il parle ».' },
+      { type: 'cloze', text: '___ père et ___ mère habitent à Lyon.', answers: [['mon', 'ton', 'son'], ['ma', 'ta', 'sa']], de: 'Mein Vater und meine Mutter wohnen in Lyon.', explain: 'père ist maskulin → mon, mère feminin → ma.' },
+      { type: 'choose', prompt: 'Paul und ___ sœur (seine Schwester)', options: ['sa', 'son', 'ses'], answer: 0, explain: 'sœur ist feminin → sa – egal, ob der Besitzer ein Mann ist.' },
+      { type: 'build', de: 'Wir sprechen Deutsch und Französisch.', fr: 'Nous parlons allemand et français.', alt: ['On parle allemand et français.'] },
+      { type: 'cloze', text: 'Vous ___ à Vienne ?', answers: [['habitez']], de: 'Wohnt ihr in Wien?' },
     ],
   },
   {
     id: 5, unit: U2, title: 'Les nombres 21–100', topic: 'Zahlen · Alter & Preise',
+    grammar: [
+      { title: '70, 80, 90 – rechnen!', rule: 'Ab 70 zählt man in Zwanzigern weiter. « et » nur bei 21, 31, 41, 51, 61 und 71.',
+        table: [['70', 'soixante-dix (60 + 10)'], ['71', 'soixante et onze (60 + 11)'], ['80', 'quatre-vingts (4 × 20)'], ['81', 'quatre-vingt-un (kein s, kein et)'], ['90', 'quatre-vingt-dix (4 × 20 + 10)'], ['99', 'quatre-vingt-dix-neuf']] },
+    ],
     numbers: [21, 100],
     vocab: [
       { fr: 'le prix', de: 'der Preis' },
@@ -147,6 +189,12 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 6, unit: U2, title: 'Au café', topic: 'Bestellen · vouloir & prendre',
+    grammar: [
+      { title: 'Teilungsartikel du, de la', rule: 'Bei unbestimmten Mengen („etwas Brot“) braucht Französisch einen Artikel – Deutsch nicht. Nach einer Verneinung steht nur « de ».',
+        table: [['maskulin', 'du pain'], ['feminin', 'de la confiture'], ['vor Vokal', "de l'eau"], ['Plural', 'des croissants'], ['verneint', 'pas de sucre']],
+        examples: [{ fr: 'Je prends du café.', de: 'Ich nehme Kaffee.' }, { fr: 'Je ne prends pas de sucre.', de: 'Ich nehme keinen Zucker.' }] },
+      { title: 'Höflich bestellen', rule: '« Je veux » klingt fordernd. Besser: « Je voudrais … » (ich hätte gern) oder « Je prends … ».' },
+    ],
     verbs: [['vouloir', 'present'], ['prendre', 'present']],
     vocab: [
       { fr: 'le café', de: 'der Kaffee', deAlt: ['das Café'] },
@@ -176,10 +224,17 @@ export const LESSONS: Lesson[] = [
       { type: 'cloze', text: 'Vous ___ un dessert ?', answers: [['voulez', 'prenez']], de: 'Möchten Sie / Nehmen Sie ein Dessert?' },
       { type: 'price' },
       { type: 'listen', fr: 'Je prends un croissant et un café.', de: 'Ich nehme ein Croissant und einen Kaffee.', distract: ['prend', 'thé'] },
+      { type: 'cloze', text: 'Je prends ___ pain et ___ confiture.', answers: [['du'], ['de la']], de: 'Ich nehme Brot und Marmelade.', explain: 'pain ist maskulin → du, confiture feminin → de la.' },
+      { type: 'choose', prompt: 'Je ne prends pas ___ sucre.', options: ['de', 'du', 'le'], answer: 0, explain: 'Nach der Verneinung wird du / de la zu de.' },
+      { type: 'build', de: 'Wir möchten zwei Kaffee, bitte.', fr: "Nous voudrions deux cafés, s'il vous plaît.", alt: ["On voudrait deux cafés, s'il vous plaît."] },
     ],
   },
   {
     id: 7, unit: U3, title: "L'heure", topic: 'Uhrzeit · heute, morgen, gestern',
+    grammar: [
+      { title: 'Uhrzeiten', rule: 'Immer « Il est … heures ». Viertel und halb werden an die Stunde angehängt; für Fahrpläne zählt man einfach die Minuten (24-Stunden-System).',
+        table: [['8:00', 'huit heures'], ['8:15', 'huit heures et quart'], ['8:30', 'huit heures et demie'], ['8:45', 'neuf heures moins le quart'], ['12:00 · 0:00', 'midi · minuit'], ['20:10', 'vingt heures dix']] },
+    ],
     vocab: [
       { fr: "l'heure", de: 'die Uhrzeit', deAlt: ['die Stunde', 'die Uhr'], note: 'Feminin: une heure. Bei Uhrzeiten = „Uhr“.' },
       { fr: 'la minute', de: 'die Minute' },
@@ -209,6 +264,11 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 8, unit: U3, title: 'À la gare', topic: 'Bahnhof · aller & venir',
+    grammar: [
+      { title: 'à + le = au', rule: 'à (nach, zu, in) und de (von, aus) verschmelzen mit le und les.',
+        table: [['à + le', 'au cinéma'], ['à + la', 'à la gare'], ["à + l'", "à l'hôtel"], ['à + les', 'aux toilettes'], ['de + le', 'du bureau'], ['de + les', 'des États-Unis']] },
+      { title: 'Städte & Länder', rule: 'Städte: à Paris / de Paris. Feminine Länder (meist auf -e): en France / de France. Maskuline: au Canada / du Canada.' },
+    ],
     verbs: [['aller', 'present'], ['venir', 'present']],
     vocab: [
       { fr: 'la gare', de: 'der Bahnhof' },
@@ -235,11 +295,22 @@ export const LESSONS: Lesson[] = [
       { type: 'translate', dir: 'fr-de', src: 'Je vais à la gare.', answers: ['Ich gehe zum Bahnhof.', 'Ich fahre zum Bahnhof.'] },
       { type: 'translate', dir: 'de-fr', src: 'Wo ist der Bahnsteig?', answers: ['Où est le quai ?'] },
       { type: 'cloze', text: "Je ___ d'Allemagne.", answers: [['viens']], de: 'Ich komme aus Deutschland.' },
+      { type: 'cloze', text: 'Ce soir, je vais ___ cinéma.', answers: [['au']], de: 'Heute Abend gehe ich ins Kino.', explain: 'à + le = au.' },
+      { type: 'cloze', text: 'Nous allons ___ gare.', answers: [['à la']], de: 'Wir gehen zum Bahnhof.' },
+      { type: 'build', de: 'Der Zug nach Lyon fährt um acht Uhr ab.', fr: 'Le train pour Lyon part à huit heures.' },
       { type: 'time' },
     ],
   },
   {
     id: 9, unit: U3, title: 'Le week-end', topic: 'Freizeit · faire & pouvoir',
+    grammar: [
+      { title: 'Verneinung: ne … pas', rule: '« ne » steht vor, « pas » nach dem konjugierten Verb. Vor Vokal wird ne zu n’. Gesprochen fällt « ne » oft weg.',
+        examples: [{ fr: 'Je ne peux pas.', de: 'Ich kann nicht.' }, { fr: "Il n'est pas là.", de: 'Er ist nicht da.' }, { fr: "Je n'ai pas de voiture.", de: 'Ich habe kein Auto.' }] },
+      { title: 'Modalverb + Infinitiv', rule: 'Nach pouvoir, vouloir und devoir folgt der Infinitiv direkt – nicht am Satzende wie im Deutschen.',
+        examples: [{ fr: 'Je peux venir demain.', de: 'Ich kann morgen kommen.' }, { fr: 'Tu veux aller au cinéma ?', de: 'Willst du ins Kino gehen?' }] },
+      { title: '« on » = wir', rule: 'Im Alltag sagt man « on » statt « nous » – mit der Verbform von il / elle.',
+        examples: [{ fr: 'On va à la plage ?', de: 'Gehen wir an den Strand?' }] },
+    ],
     verbs: [['faire', 'present'], ['pouvoir', 'present']],
     vocab: [
       { fr: 'le week-end', de: 'das Wochenende' },
@@ -264,10 +335,21 @@ export const LESSONS: Lesson[] = [
       { type: 'translate', dir: 'de-fr', src: 'Ich kann nicht.', answers: ['Je ne peux pas.'] },
       { type: 'translate', dir: 'fr-de', src: 'Nous faisons les courses.', answers: ['Wir gehen einkaufen.', 'Wir kaufen ein.', 'Wir machen die Einkäufe.'] },
       { type: 'choose', prompt: 'ils ___ (pouvoir)', options: ['peuvent', 'pouvent', 'peux'], answer: 0 },
+      { type: 'cloze', text: 'Je ___ fais ___ les courses.', answers: [['ne'], ['pas']], de: 'Ich gehe nicht einkaufen.' },
+      { type: 'build', de: 'Ich kann heute Abend nicht kommen.', fr: 'Je ne peux pas venir ce soir.', explain: 'ne … pas um das Modalverb, der Infinitiv steht danach.' },
+      { type: 'build', de: 'Gehen wir zusammen an den Strand?', fr: 'On va à la plage ensemble ?', alt: ['Nous allons à la plage ensemble ?'] },
+      { type: 'translate', dir: 'de-fr', src: 'Er ist nicht da.', answers: ["Il n'est pas là."] },
     ],
   },
   {
     id: 10, unit: U3, title: 'Le passé composé', topic: 'Vergangenheit · Partizipien',
+    grammar: [
+      { title: 'avoir + Partizip', rule: 'Das passé composé ist die normale Vergangenheit: Hilfsverb im Präsens + Partizip. Die meisten Verben nehmen avoir.',
+        table: [['-er → -é', 'manger → mangé'], ['-ir → -i', 'finir → fini'], ['avoir · être', 'eu · été'], ['faire · prendre', 'fait · pris'], ['voir · boire · lire', 'vu · bu · lu']] },
+      { title: 'être bei Bewegung', rule: 'Verben der Bewegung / Veränderung (aller, venir, arriver, partir, rester, sortir …) und alle reflexiven Verben nehmen être. Dann passt sich das Partizip an: +e feminin, +s Plural.',
+        examples: [{ fr: 'Il est allé à Lyon.', de: 'Er ist nach Lyon gefahren.' }, { fr: 'Elles sont allées à Lyon.', de: 'Sie (fem. Pl.) sind nach Lyon gefahren.' }] },
+      { title: 'Verneinung', rule: 'ne … pas umschließt nur das Hilfsverb.', examples: [{ fr: "Je n'ai pas mangé.", de: 'Ich habe nicht gegessen.' }] },
+    ],
     verbs: [['avoir', 'passe'], ['être', 'passe'], ['faire', 'passe'], ['prendre', 'passe'], ['manger', 'passe'], ['aller', 'passe']],
     vocab: [
       { fr: 'la semaine dernière', de: 'letzte Woche' },
@@ -291,8 +373,308 @@ export const LESSONS: Lesson[] = [
       { type: 'translate', dir: 'de-fr', src: 'Wir haben den Zug genommen.', answers: ['Nous avons pris le train.', 'On a pris le train.'] },
       { type: 'listen', fr: 'Tu as déjà vu ce film ?', de: 'Hast du diesen Film schon gesehen?', distract: ['vous', 'fini'] },
       { type: 'translate', dir: 'fr-de', src: "Je n'ai pas encore mangé.", answers: ['Ich habe noch nicht gegessen.'] },
+      { type: 'cloze', text: 'Ils ___ ___ à Paris.', answers: [['sont'], ['allés', 'allées']], de: 'Sie sind nach Paris gefahren.', explain: 'aller → être, Plural → allés.' },
+      { type: 'choose', prompt: "J'___ fini le travail.", options: ['ai', 'suis'], answer: 0, explain: 'finir ist keine Bewegung → avoir.' },
+      { type: 'build', de: 'Wir sind ins Kino gegangen.', fr: 'Nous sommes allés au cinéma.', alt: ['Nous sommes allées au cinéma.', 'On est allés au cinéma.', 'On est allées au cinéma.'] },
+    ],
+  },
+  // ---------- everyday vocabulary ----------
+  {
+    id: 11, unit: U1, kind: 'vocab', title: 'Jours & mois', topic: 'Wortschatz · Wochentage & Monate',
+    grammar: [
+      { title: 'Klein geschrieben', rule: 'Wochentage und Monate schreibt man klein. Ohne Artikel = dieser eine Tag, mit « le » = jedes Mal. Im Monat: en mai.',
+        examples: [{ fr: 'Je viens lundi.', de: 'Ich komme am Montag.' }, { fr: 'Je travaille le lundi.', de: 'Ich arbeite montags.' }, { fr: 'en juillet', de: 'im Juli' }] },
+    ],
+    vocab: [
+      { fr: 'lundi', de: 'Montag' }, { fr: 'mardi', de: 'Dienstag' }, { fr: 'mercredi', de: 'Mittwoch' },
+      { fr: 'jeudi', de: 'Donnerstag' }, { fr: 'vendredi', de: 'Freitag' }, { fr: 'samedi', de: 'Samstag', deAlt: ['Sonnabend'] },
+      { fr: 'dimanche', de: 'Sonntag' }, { fr: 'la semaine', de: 'die Woche' }, { fr: 'le mois', de: 'der Monat' },
+      { fr: "l'année", de: 'das Jahr', note: 'Feminin. « an » bei Zählungen (vingt ans), « année » für den Zeitraum.' },
+      { fr: 'janvier', de: 'Januar', deAlt: ['Jänner'] }, { fr: 'février', de: 'Februar' }, { fr: 'mars', de: 'März' },
+      { fr: 'avril', de: 'April' }, { fr: 'mai', de: 'Mai' }, { fr: 'juin', de: 'Juni' }, { fr: 'juillet', de: 'Juli' },
+      { fr: 'août', de: 'August', alt: ['aout'], note: 'Gesprochen [ut].' }, { fr: 'septembre', de: 'September' },
+      { fr: 'octobre', de: 'Oktober' }, { fr: 'novembre', de: 'November' }, { fr: 'décembre', de: 'Dezember' },
+    ],
+    phrases: [
+      { fr: 'On est quel jour ?', de: 'Welcher Tag ist heute?', alt: ['Quel jour sommes-nous ?'] },
+      { fr: 'Aujourd’hui, on est lundi.', de: 'Heute ist Montag.', alt: ["Aujourd'hui, nous sommes lundi.", "Aujourd'hui, c'est lundi."] },
+      { fr: 'Mon anniversaire est en mai.', de: 'Mein Geburtstag ist im Mai.' },
+    ],
+    exercises: [],
+  },
+  {
+    id: 12, unit: U2, kind: 'vocab', title: 'Manger & boire', topic: 'Wortschatz · Lebensmittel & Getränke',
+    vocab: [
+      { fr: 'la pomme', de: 'der Apfel' }, { fr: 'la banane', de: 'die Banane' }, { fr: 'la tomate', de: 'die Tomate' },
+      { fr: 'la pomme de terre', de: 'die Kartoffel', deAlt: ['der Erdapfel'], note: 'Wörtlich „Erdapfel“.' },
+      { fr: 'les légumes', de: 'das Gemüse' }, { fr: 'les fruits', de: 'das Obst' },
+      { fr: 'la viande', de: 'das Fleisch' }, { fr: 'le poulet', de: 'das Hähnchen', deAlt: ['das Huhn'] },
+      { fr: 'le poisson', de: 'der Fisch' }, { fr: 'le fromage', de: 'der Käse' }, { fr: "l'œuf", de: 'das Ei', alt: ["l'oeuf"] },
+      { fr: 'le lait', de: 'die Milch' }, { fr: 'le beurre', de: 'die Butter' }, { fr: 'la confiture', de: 'die Marmelade', deAlt: ['die Konfitüre'] },
+      { fr: 'le riz', de: 'der Reis' }, { fr: 'le jus', de: 'der Saft' }, { fr: 'le vin', de: 'der Wein' }, { fr: 'la bière', de: 'das Bier' },
+    ],
+    phrases: [
+      { fr: "J'ai faim.", de: 'Ich habe Hunger.' },
+      { fr: "J'ai soif.", de: 'Ich habe Durst.' },
+      { fr: "C'est délicieux !", de: 'Das ist köstlich!', deAlt: ['Das ist lecker!'] },
+      { fr: 'Bon appétit !', de: 'Guten Appetit!', deAlt: ['Mahlzeit!'] },
+      { fr: 'Je ne mange pas de viande.', de: 'Ich esse kein Fleisch.', note: 'Nach der Verneinung: de statt de la.' },
+    ],
+    exercises: [],
+  },
+  {
+    id: 13, unit: U3, kind: 'vocab', title: 'En ville', topic: 'Wortschatz · Stadt & Wegbeschreibung',
+    vocab: [
+      { fr: 'la rue', de: 'die Straße' }, { fr: 'la place', de: 'der Platz' }, { fr: 'la boulangerie', de: 'die Bäckerei' },
+      { fr: 'la pharmacie', de: 'die Apotheke' }, { fr: 'le supermarché', de: 'der Supermarkt' }, { fr: 'la banque', de: 'die Bank' },
+      { fr: 'la poste', de: 'die Post' }, { fr: "l'hôpital", de: 'das Krankenhaus', deAlt: ['das Spital'] }, { fr: "l'école", de: 'die Schule' },
+      { fr: 'le magasin', de: 'das Geschäft', deAlt: ['der Laden'] }, { fr: 'le marché', de: 'der Markt' }, { fr: 'le parc', de: 'der Park' },
+      { fr: 'à gauche', de: 'links' }, { fr: 'à droite', de: 'rechts' }, { fr: 'tout droit', de: 'geradeaus' },
+      { fr: 'près de', de: 'in der Nähe von', deAlt: ['nahe bei'] }, { fr: 'loin', de: 'weit', deAlt: ['weit weg'] },
+    ],
+    phrases: [
+      { fr: 'Où est la pharmacie ?', de: 'Wo ist die Apotheke?' },
+      { fr: "C'est à gauche.", de: 'Das ist links.', deAlt: ['Es ist links.'] },
+      { fr: 'Allez tout droit.', de: 'Gehen Sie geradeaus.' },
+      { fr: "C'est loin d'ici ?", de: 'Ist es weit von hier?', alt: ["C'est loin ?"] },
+      { fr: 'La banque est près de la gare.', de: 'Die Bank ist in der Nähe vom Bahnhof.', deAlt: ['Die Bank ist in der Nähe des Bahnhofs.'] },
+    ],
+    exercises: [],
+  },
+
+  // ---------- Einheit 4 ----------
+  {
+    id: 14, unit: U4, title: 'Ma journée', topic: 'Tagesablauf · reflexive Verben',
+    verbs: [['se_lever', 'present'], ['travailler', 'present'], ['aimer', 'present'], ['dormir', 'present']],
+    grammar: [
+      { title: 'Reflexive Verben', rule: 'Das Reflexivpronomen steht vor dem Verb und passt zur Person. Vor Vokal: m’, t’, s’ (je m’appelle).',
+        table: [['je me lève', 'ich stehe auf'], ['tu te lèves', 'du stehst auf'], ['il / elle se lève', 'er / sie steht auf'], ['nous nous levons', 'wir stehen auf'], ['vous vous levez', 'ihr steht auf'], ['ils / elles se lèvent', 'sie stehen auf']] },
+      { title: 'Wie oft?', rule: 'toujours, souvent, parfois stehen direkt nach dem Verb. « jamais » ersetzt « pas »: ne … jamais.',
+        examples: [{ fr: 'Je travaille souvent le samedi.', de: 'Ich arbeite oft samstags.' }, { fr: 'Il ne regarde jamais la télé.', de: 'Er sieht nie fern.' }] },
+      { title: 'aimer + Artikel', rule: 'Nach aimer, adorer, détester steht der bestimmte Artikel – auch verneint: Je n’aime pas le café.' },
+    ],
+    vocab: [
+      { fr: 'se réveiller', de: 'aufwachen' }, { fr: 'se doucher', de: 'duschen', deAlt: ['sich duschen'] },
+      { fr: 'le petit-déjeuner', de: 'das Frühstück' }, { fr: 'le déjeuner', de: 'das Mittagessen' }, { fr: 'le dîner', de: 'das Abendessen' },
+      { fr: 'le travail', de: 'die Arbeit' }, { fr: 'le bureau', de: 'das Büro' },
+      { fr: 'tôt', de: 'früh' }, { fr: 'tard', de: 'spät' }, { fr: "d'abord", de: 'zuerst' }, { fr: 'ensuite', de: 'dann', deAlt: ['danach'] },
+      { fr: 'toujours', de: 'immer' }, { fr: 'souvent', de: 'oft' }, { fr: 'parfois', de: 'manchmal' }, { fr: 'ne … jamais', de: 'nie', deAlt: ['niemals'] },
+    ],
+    phrases: [
+      { fr: 'Je me lève à sept heures.', de: 'Ich stehe um sieben Uhr auf.', deAlt: ['Ich stehe um 7 Uhr auf.'] },
+      { fr: "D'abord, je prends le petit-déjeuner.", de: 'Zuerst frühstücke ich.', deAlt: ['Zuerst esse ich Frühstück.'] },
+      { fr: 'Je travaille dans un bureau.', de: 'Ich arbeite in einem Büro.' },
+      { fr: "J'aime le chocolat.", de: 'Ich mag Schokolade.', note: 'aimer + bestimmter Artikel.' },
+      { fr: 'Je ne dors jamais tard.', de: 'Ich schlafe nie lange.', deAlt: ['Ich schlafe nie spät.'] },
+    ],
+    exercises: [
+      { type: 'cloze', text: 'Je ___ lève à sept heures.', answers: [['me']], de: 'Ich stehe um sieben Uhr auf.' },
+      { type: 'cloze', text: 'Nous ___ ___ tôt.', answers: [['nous'], ['levons']], de: 'Wir stehen früh auf.', explain: 'Bei nous steht das Pronomen doppelt: nous nous levons.' },
+      { type: 'choose', prompt: 'ils ___ (se lever)', options: ['se lèvent', 'se lèvont', 'se levent'], answer: 0 },
+      { type: 'build', de: 'Ich arbeite nie am Sonntag.', fr: 'Je ne travaille jamais le dimanche.', explain: 'ne … jamais umschließt das Verb wie ne … pas.' },
+      { type: 'build', de: 'Sie steht um acht Uhr auf.', fr: 'Elle se lève à huit heures.' },
+      { type: 'translate', dir: 'de-fr', src: 'Ich mag keinen Kaffee.', answers: ["Je n'aime pas le café."], explain: 'Nach aimer bleibt der bestimmte Artikel – auch in der Verneinung.' },
+      { type: 'listen', fr: 'Ensuite, je me douche.', de: 'Dann dusche ich.', distract: ['dors', 'tard'] },
+      { type: 'cloze', text: 'Tu ___ bien ?', answers: [['dors']], de: 'Schläfst du gut?' },
+    ],
+  },
+  {
+    id: 15, unit: U4, title: 'Les grands nombres', topic: 'Zahlen 100 bis 1 000 000 · Jahre & Preise',
+    numbers: [100, 1_000_000],
+    numberCards: [100, 101, 150, 200, 201, 250, 300, 400, 500, 600, 700, 800, 900, 999, 1000, 1001, 1200, 1500, 1995, 2000, 2026, 5000, 10_000, 20_000, 80_000, 100_000, 200_000, 500_000, 1_000_000, 2_000_000],
+    grammar: [
+      { title: 'Hunderter & Tausender', rule: '« cent » bekommt nur ein -s, wenn nichts mehr folgt. « mille » ist unveränderlich. « million » ist ein Nomen: deux millions, mit « de » davor.',
+        table: [['100 · 101', 'cent · cent un'], ['200 · 201', 'deux cents · deux cent un'], ['1 000 · 2 000', 'mille · deux mille'], ['1 500', 'mille cinq cents'], ['1 000 000', 'un million'], ['2 000 000', 'deux millions']] },
+      { title: 'Jahreszahlen', rule: 'Jahre liest man als ganze Zahl – nicht „neunzehnhundert“. Im Jahr: en 2026.',
+        examples: [{ fr: 'en mille neuf cent quatre-vingt-quinze', de: '1995' }, { fr: 'en deux mille vingt-six', de: '2026' }] },
+      { title: 'Schreibweise', rule: 'Tausender trennt man mit einem Leerzeichen (1 500), das Komma ist das Dezimalzeichen (2,50 €).' },
+    ],
+    vocab: [
+      { fr: 'cent', de: 'hundert' }, { fr: 'mille', de: 'tausend' }, { fr: 'un million', de: 'eine Million' },
+      { fr: 'un milliard', de: 'eine Milliarde' }, { fr: 'la moitié', de: 'die Hälfte' }, { fr: 'le chiffre', de: 'die Ziffer' },
+      { fr: 'environ', de: 'ungefähr', deAlt: ['etwa', 'circa'] }, { fr: 'plus de', de: 'mehr als' }, { fr: 'moins de', de: 'weniger als' },
+      { fr: "l'habitant", de: 'der Einwohner' },
+    ],
+    phrases: [
+      { fr: "Paris a environ deux millions d'habitants.", de: 'Paris hat ungefähr zwei Millionen Einwohner.', note: 'million ist ein Nomen: deux millions d’habitants.' },
+      { fr: 'Je suis né en mille neuf cent quatre-vingt-quinze.', de: 'Ich bin 1995 geboren.', alt: ['Je suis née en mille neuf cent quatre-vingt-quinze.'], deAlt: ['Ich bin neunzehnhundertfünfundneunzig geboren.'] },
+      { fr: 'Ça coûte mille deux cents euros.', de: 'Das kostet 1 200 Euro.', alt: ['Ça coûte douze cents euros.'], deAlt: ['Das kostet tausendzweihundert Euro.', 'Das kostet 1200 Euro.'] },
+    ],
+    exercises: [
+      { type: 'number', min: 100, max: 999 },
+      { type: 'choose', prompt: 'Wie schreibt man 200?', options: ['deux cents', 'deux cent', 'deux-cent'], answer: 0, explain: 'cent bekommt ein -s, wenn nichts folgt: deux cents – aber deux cent un.' },
+      { type: 'number', min: 1000, max: 9999 },
+      { type: 'cloze', text: 'Ça coûte deux ___ euros.', answers: [['mille']], de: 'Das kostet 2 000 Euro.', hint: '2 000 €', explain: 'mille ist unveränderlich – nie « milles ».' },
+      { type: 'number', min: 1950, max: 2030 },
+      { type: 'price', max: 1500 },
+      { type: 'choose', prompt: '« trois cent mille » =', options: ['300 000', '3 100 000', '30 000'], answer: 0, speak: 'trois cent mille' },
+      { type: 'number', min: 10_000, max: 999_999 },
+      { type: 'translate', dir: 'de-fr', src: 'Das kostet 1 200 Euro.', answers: ['Ça coûte mille deux cents euros.', 'Ça coûte douze cents euros.', 'Ça fait mille deux cents euros.'] },
+      { type: 'number', min: 1_000_000, max: 20_000_000 },
+    ],
+  },
+  {
+    id: 16, unit: U4, title: 'Les courses', topic: 'Einkaufen · Mengen · acheter & devoir',
+    verbs: [['acheter', 'present'], ['devoir', 'present'], ['boire', 'present']],
+    grammar: [
+      { title: 'Menge + de', rule: 'Nach Mengenangaben steht nur « de » (vor Vokal d’) – nie du, de la oder des.',
+        table: [['un kilo de', 'pommes'], ['une bouteille de', 'vin'], ['un paquet de', 'café'], ['beaucoup de', 'pain'], ['un peu de', 'sucre'], ["une bouteille d'", 'eau']] },
+      { title: 'devoir + Infinitiv', rule: '„müssen“: devoir konjugiert, das zweite Verb im Infinitiv direkt danach.',
+        examples: [{ fr: 'Je dois acheter du lait.', de: 'Ich muss Milch kaufen.' }, { fr: 'Nous devons partir.', de: 'Wir müssen gehen.' }] },
+      { title: 'acheter: è', rule: 'Wo die Endung stumm ist, bekommt der Stamm einen accent grave: j’achète, ils achètent – aber nous achetons, vous achetez.' },
+    ],
+    vocab: [
+      { fr: 'le kilo', de: 'das Kilo' }, { fr: 'le gramme', de: 'das Gramm' }, { fr: 'la bouteille', de: 'die Flasche' },
+      { fr: 'le paquet', de: 'die Packung', deAlt: ['das Paket'] }, { fr: 'la boîte', de: 'die Dose', deAlt: ['die Schachtel'], alt: ['la boite'] },
+      { fr: 'un peu de', de: 'ein bisschen', deAlt: ['ein wenig'] }, { fr: 'beaucoup de', de: 'viel', deAlt: ['viele'] },
+      { fr: 'trop de', de: 'zu viel', deAlt: ['zu viele'] }, { fr: 'le sac', de: 'die Tüte', deAlt: ['die Tasche', 'das Sackerl'] },
+      { fr: 'la caisse', de: 'die Kasse' }, { fr: 'payer', de: 'zahlen', deAlt: ['bezahlen'] },
+    ],
+    phrases: [
+      { fr: "Un kilo de pommes, s'il vous plaît.", de: 'Ein Kilo Äpfel, bitte.' },
+      { fr: 'Je dois acheter du lait.', de: 'Ich muss Milch kaufen.' },
+      { fr: "C'est tout ?", de: 'Ist das alles?', deAlt: ['Sonst noch etwas?'] },
+      { fr: 'Je paie par carte.', de: 'Ich zahle mit Karte.', alt: ['Je paye par carte.'] },
+    ],
+    exercises: [
+      { type: 'cloze', text: 'Un kilo ___ tomates, s’il vous plaît.', answers: [['de']], de: 'Ein Kilo Tomaten, bitte.', explain: 'Nach Mengenangaben nur de.' },
+      { type: 'choose', prompt: 'Il y a beaucoup ___ pain.', options: ['de', 'du', 'des'], answer: 0 },
+      { type: 'cloze', text: 'Nous ___ acheter du lait.', answers: [['devons']], de: 'Wir müssen Milch kaufen.' },
+      { type: 'cloze', text: 'Tu ___ du pain ?', answers: [['achètes']], de: 'Kaufst du Brot?', explain: 'tu achètes – mit è, weil die Endung stumm ist.' },
+      { type: 'build', de: 'Ich muss eine Flasche Wasser kaufen.', fr: "Je dois acheter une bouteille d'eau." },
+      { type: 'listen', fr: "Un kilo de pommes, s'il vous plaît.", de: 'Ein Kilo Äpfel, bitte.', distract: ['du', 'poires'] },
+      { type: 'price', max: 100 },
+      { type: 'translate', dir: 'fr-de', src: 'Elle achète une bouteille de vin.', answers: ['Sie kauft eine Flasche Wein.'] },
+      { type: 'choose', prompt: 'vous ___ (boire)', options: ['buvez', 'boivez', 'boirez'], answer: 0 },
+    ],
+  },
+  {
+    id: 17, unit: U4, kind: 'vocab', title: 'La maison', topic: 'Wortschatz · Wohnung & Möbel',
+    grammar: [
+      { title: 'Wo ist was?', rule: 'Präpositionen des Ortes – « à côté de » und « près de » verschmelzen mit le / les: à côté du lit.',
+        table: [['dans', 'in'], ['sur', 'auf'], ['sous', 'unter'], ['devant', 'vor'], ['derrière', 'hinter'], ['à côté de', 'neben']] },
+    ],
+    vocab: [
+      { fr: 'la maison', de: 'das Haus' }, { fr: "l'appartement", de: 'die Wohnung' }, { fr: 'la pièce', de: 'das Zimmer', deAlt: ['der Raum'] },
+      { fr: 'la chambre', de: 'das Schlafzimmer' }, { fr: 'la cuisine', de: 'die Küche' }, { fr: 'la salle de bains', de: 'das Badezimmer', deAlt: ['das Bad'] },
+      { fr: 'le salon', de: 'das Wohnzimmer' }, { fr: 'la porte', de: 'die Tür' }, { fr: 'la fenêtre', de: 'das Fenster' },
+      { fr: 'la table', de: 'der Tisch' }, { fr: 'la chaise', de: 'der Stuhl' }, { fr: 'le lit', de: 'das Bett' },
+      { fr: 'le canapé', de: 'das Sofa', deAlt: ['die Couch'] }, { fr: 'le frigo', de: 'der Kühlschrank' }, { fr: 'la clé', de: 'der Schlüssel' },
+      { fr: 'le jardin', de: 'der Garten' },
+    ],
+    phrases: [
+      { fr: "J'habite dans un appartement.", de: 'Ich wohne in einer Wohnung.' },
+      { fr: 'La cuisine est petite.', de: 'Die Küche ist klein.' },
+      { fr: 'Où sont mes clés ?', de: 'Wo sind meine Schlüssel?' },
+      { fr: 'Les clés sont sur la table.', de: 'Die Schlüssel sind auf dem Tisch.', deAlt: ['Die Schlüssel liegen auf dem Tisch.'] },
+    ],
+    exercises: [],
+  },
+  {
+    id: 18, unit: U4, title: 'Le futur proche', topic: 'Pläne · aller + Infinitiv',
+    verbs: [['aller', 'futur'], ['faire', 'futur'], ['partir', 'present'], ['sortir', 'present']],
+    grammar: [
+      { title: 'aller + Infinitiv', rule: 'Was bald passiert: aller im Präsens + Infinitiv. Wie „ich werde …“ – oder deutsches Präsens mit Zeitangabe.',
+        table: [['je vais partir', 'ich werde abfahren'], ['tu vas partir', 'du wirst abfahren'], ['il / elle va partir', 'er / sie wird abfahren'], ['nous allons partir', 'wir werden abfahren'], ['vous allez partir', 'ihr werdet abfahren'], ['ils / elles vont partir', 'sie werden abfahren']] },
+      { title: 'Verneinung', rule: 'ne … pas umschließt aller, der Infinitiv bleibt dahinter.', examples: [{ fr: 'Je ne vais pas travailler demain.', de: 'Ich werde morgen nicht arbeiten.' }] },
+    ],
+    vocab: [
+      { fr: 'la semaine prochaine', de: 'nächste Woche' }, { fr: "l'année prochaine", de: 'nächstes Jahr' },
+      { fr: 'bientôt', de: 'bald' }, { fr: 'plus tard', de: 'später' }, { fr: 'les vacances', de: 'der Urlaub', deAlt: ['die Ferien'], note: 'Immer Plural: les vacances.' },
+      { fr: 'le voyage', de: 'die Reise' }, { fr: 'la fête', de: 'die Party', deAlt: ['das Fest', 'die Feier'] },
+      { fr: "l'anniversaire", de: 'der Geburtstag' }, { fr: "l'avion", de: 'das Flugzeug' }, { fr: 'la valise', de: 'der Koffer' },
+    ],
+    phrases: [
+      { fr: 'Je vais partir en vacances.', de: 'Ich werde in den Urlaub fahren.', deAlt: ['Ich fahre in den Urlaub.'] },
+      { fr: "Qu'est-ce que tu vas faire demain ?", de: 'Was wirst du morgen machen?', alt: ['Tu vas faire quoi demain ?'], deAlt: ['Was machst du morgen?'] },
+      { fr: 'On va sortir ce soir.', de: 'Wir gehen heute Abend aus.', alt: ['Nous allons sortir ce soir.'], deAlt: ['Wir werden heute Abend ausgehen.'] },
+      { fr: 'Il va pleuvoir.', de: 'Es wird regnen.' },
+    ],
+    exercises: [
+      { type: 'cloze', text: 'Je ___ partir demain.', answers: [['vais']], de: 'Ich werde morgen abfahren.' },
+      { type: 'cloze', text: 'Nous ___ ___ un gâteau.', answers: [['allons'], ['faire']], de: 'Wir werden einen Kuchen backen.' },
+      { type: 'build', de: 'Wir werden ins Kino gehen.', fr: 'Nous allons aller au cinéma.', alt: ['On va aller au cinéma.'] },
+      { type: 'build', de: 'Ich werde nicht arbeiten.', fr: 'Je ne vais pas travailler.', explain: 'ne … pas um aller, der Infinitiv danach.' },
+      { type: 'choose', prompt: 'Welcher Satz steht im futur proche?', options: ['Je vais manger.', 'Je mange.', "J'ai mangé."], answer: 0 },
+      { type: 'translate', dir: 'fr-de', src: 'Elle va partir en vacances.', answers: ['Sie wird in den Urlaub fahren.', 'Sie fährt in den Urlaub.'] },
+      { type: 'listen', fr: "Qu'est-ce que tu vas faire demain ?", de: 'Was wirst du morgen machen?', distract: ['vais', 'fais'] },
+      { type: 'cloze', text: 'Ils ___ ce soir ?', answers: [['sortent']], de: 'Gehen sie heute Abend aus?' },
+    ],
+  },
+  {
+    id: 19, unit: U4, kind: 'vocab', title: 'Le corps & la santé', topic: 'Wortschatz · Körper & beim Arzt',
+    grammar: [
+      { title: 'avoir mal à', rule: '„Mir tut … weh“ = j’ai mal + à + Körperteil. Achtung auf die Verschmelzung.',
+        table: [['à la tête', 'Kopfschmerzen'], ['au ventre', 'Bauchschmerzen (à + le)'], ["à l'oreille", 'Ohrenschmerzen'], ['aux dents', 'Zahnschmerzen (à + les)']] },
+    ],
+    vocab: [
+      { fr: 'la tête', de: 'der Kopf' }, { fr: 'le bras', de: 'der Arm' }, { fr: 'la main', de: 'die Hand' },
+      { fr: 'la jambe', de: 'das Bein' }, { fr: 'le pied', de: 'der Fuß' }, { fr: 'le ventre', de: 'der Bauch' },
+      { fr: 'le dos', de: 'der Rücken' }, { fr: 'les yeux', de: 'die Augen', note: 'Singular: un œil.' }, { fr: 'la bouche', de: 'der Mund' },
+      { fr: 'le nez', de: 'die Nase' }, { fr: "l'oreille", de: 'das Ohr' }, { fr: 'les dents', de: 'die Zähne' },
+      { fr: 'le médecin', de: 'der Arzt', deAlt: ['die Ärztin'] }, { fr: 'malade', de: 'krank' }, { fr: 'le médicament', de: 'das Medikament' },
+    ],
+    phrases: [
+      { fr: "J'ai mal à la tête.", de: 'Ich habe Kopfschmerzen.', deAlt: ['Mir tut der Kopf weh.'] },
+      { fr: "J'ai mal au ventre.", de: 'Ich habe Bauchschmerzen.', deAlt: ['Mir tut der Bauch weh.'] },
+      { fr: 'Je suis malade.', de: 'Ich bin krank.' },
+      { fr: 'Je dois aller chez le médecin.', de: 'Ich muss zum Arzt gehen.', note: 'Zu einer Person: chez.' },
+    ],
+    exercises: [],
+  },
+  {
+    id: 20, unit: U4, title: 'Raconter', topic: 'Erzählen · passé composé mit être',
+    verbs: [['partir', 'passe'], ['arriver', 'passe'], ['rester', 'passe'], ['venir', 'passe'], ['se_lever', 'passe'], ['voir', 'passe']],
+    grammar: [
+      { title: 'avoir oder être?', rule: 'être nehmen Verben, die eine Bewegung oder Veränderung ausdrücken – merk dir die Paare – und alle reflexiven Verben. Alles andere: avoir.',
+        table: [['aller ↔ venir', 'gehen ↔ kommen'], ['arriver ↔ partir', 'ankommen ↔ abfahren'], ['entrer ↔ sortir', 'hinein ↔ hinaus'], ['monter ↔ descendre', 'hinauf ↔ hinunter'], ['naître ↔ mourir', 'geboren werden ↔ sterben'], ['rester · tomber', 'bleiben · fallen']] },
+      { title: 'Angleichung', rule: 'Mit être richtet sich das Partizip nach dem Subjekt: +e feminin, +s Plural. Gesprochen hört man es meist nicht.',
+        table: [['il est parti', 'elle est partie'], ['ils sont partis', 'elles sont parties']] },
+      { title: 'Reflexiv in der Vergangenheit', rule: 'Pronomen + être + Partizip.', examples: [{ fr: 'Je me suis levé tôt.', de: 'Ich bin früh aufgestanden.' }, { fr: 'Elle ne s’est pas levée.', de: 'Sie ist nicht aufgestanden.' }] },
+    ],
+    vocab: [
+      { fr: 'hier soir', de: 'gestern Abend' }, { fr: 'ce matin', de: 'heute Morgen', deAlt: ['heute früh'] },
+      { fr: 'le week-end dernier', de: 'letztes Wochenende' }, { fr: 'il y a', de: 'vor (zeitlich)', deAlt: ['vor', 'es gibt'], note: 'il y a deux jours = vor zwei Tagen; sonst: es gibt.' },
+      { fr: 'avant', de: 'vorher', deAlt: ['vor'] }, { fr: 'après', de: 'nachher', deAlt: ['nach', 'danach'] },
+      { fr: "l'ami", de: 'der Freund' }, { fr: "l'amie", de: 'die Freundin' },
+    ],
+    phrases: [
+      { fr: 'Je suis parti à huit heures.', de: 'Ich bin um acht Uhr losgefahren.', alt: ['Je suis partie à huit heures.'], deAlt: ['Ich bin um acht Uhr gegangen.', 'Ich bin um 8 Uhr losgefahren.'] },
+      { fr: 'Nous sommes restés à la maison.', de: 'Wir sind zu Hause geblieben.', alt: ['Nous sommes restées à la maison.', 'On est restés à la maison.'] },
+      { fr: 'Ils sont arrivés hier soir.', de: 'Sie sind gestern Abend angekommen.' },
+      { fr: 'Je ne suis pas sorti.', de: 'Ich bin nicht ausgegangen.', alt: ['Je ne suis pas sortie.'] },
+      { fr: 'Il y a deux jours.', de: 'Vor zwei Tagen.' },
+    ],
+    exercises: [
+      { type: 'cloze', text: 'Elle est ___ à huit heures.', answers: [['partie']], de: 'Sie ist um acht Uhr losgefahren.', explain: 'être → Angleichung: elle → partie.' },
+      { type: 'cloze', text: 'Nous ___ ___ à la maison.', answers: [['sommes'], ['restés', 'restées']], de: 'Wir sind zu Hause geblieben.' },
+      { type: 'choose', prompt: 'Elle ___ venue avec son ami.', options: ['est', 'a'], answer: 0, explain: 'venir → être.' },
+      { type: 'choose', prompt: "J'___ vu un film.", options: ['ai', 'suis'], answer: 0, explain: 'voir ist keine Bewegung → avoir.' },
+      { type: 'build', de: 'Sie (Plural) sind gestern angekommen.', fr: 'Ils sont arrivés hier.', alt: ['Elles sont arrivées hier.', 'Hier, ils sont arrivés.'] },
+      { type: 'build', de: 'Ich bin nicht ausgegangen.', fr: 'Je ne suis pas sorti.', alt: ['Je ne suis pas sortie.'], explain: 'ne … pas umschließt das Hilfsverb.' },
+      { type: 'translate', dir: 'fr-de', src: 'Nous nous sommes levés tôt.', answers: ['Wir sind früh aufgestanden.'] },
+      { type: 'listen', fr: 'Ils sont arrivés hier soir.', de: 'Sie sind gestern Abend angekommen.', distract: ['partis', 'matin'] },
+      { type: 'translate', dir: 'de-fr', src: 'Vor zwei Tagen bin ich nach Paris gefahren.', answers: ['Il y a deux jours, je suis allé à Paris.', 'Il y a deux jours, je suis allée à Paris.', 'Je suis allé à Paris il y a deux jours.', 'Je suis allée à Paris il y a deux jours.', 'Il y a deux jours, je suis parti à Paris.', 'Il y a deux jours, je suis partie à Paris.'] },
     ],
   },
 ]
+
+/** Display order – ids stay stable so stored progress keeps matching. */
+const ORDER = [1, 2, 3, 11, 4, 5, 6, 12, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20]
+export const LESSONS: Lesson[] = ORDER.map((id) => ALL.find((l) => l.id === id)!)
+
+/** Position shown to the user (1-based). */
+export const lessonNo = (l: Lesson) => LESSONS.indexOf(l) + 1
+
+/** What the random-sentence generator may use, given the finished lessons. */
+export function sentenceOptsFor(ls: Lesson[]): SentenceOpts {
+  const verbs = new Set(['être', 'avoir'])
+  const tenses = new Set<TenseId>(['present'])
+  for (const l of ls) for (const [v, t] of l.verbs ?? []) { verbs.add(v); tenses.add(t) }
+  // passé composé / futur proche sentences also use the vocab verbs of those lessons
+  if (tenses.has('passe')) ['manger', 'acheter', 'voir'].forEach((v) => verbs.add(v))
+  const negation = ls.some((l) => l.grammar?.some((g) => g.title.startsWith('Verneinung')))
+  return { verbs: [...verbs], tenses: [...tenses], negation }
+}
 
 export const lessonById = (id: number) => LESSONS.find((l) => l.id === id)

@@ -1,7 +1,7 @@
 import { LESSONS } from './lessons'
 import { formsOf, pronounFor, expandForm, VERBS, TENSES, PERSONS } from './verbs'
-import { frenchNumber, numberSolutions } from '../lib/numbers'
-import type { CardDef, DeckId, Item, Lesson } from './types'
+import { formatNumber, frenchNumber, numberSolutions } from '../lib/numbers'
+import type { CardDef, DeckId, Item, Lesson, TenseId } from './types'
 
 export const DECKS: { id: DeckId; name: string; meta: string }[] = [
   { id: 'vocab', name: 'Vokabeln', meta: 'DE ⇄ FR' },
@@ -28,7 +28,7 @@ export function itemCards(it: Item, deck: 'vocab' | 'phrase', lesson?: number, i
   ]
 }
 
-export function conjCards(verb: string, tense: 'present' | 'passe', lesson?: number): CardDef[] {
+export function conjCards(verb: string, tense: TenseId, lesson?: number): CardDef[] {
   const v = VERBS[verb]
   return formsOf(verb, tense).map((form, person) => {
     const variants = expandForm(form)
@@ -51,8 +51,8 @@ export function conjCards(verb: string, tense: 'present' | 'passe', lesson?: num
 
 export function numberCards(n: number, lesson?: number): CardDef[] {
   return [
-    { id: `n:${n}:read`, deck: 'numbers', kind: 'num-read', prompt: String(n), answers: numberSolutions(n), speak: frenchNumber(n), lesson },
-    { id: `n:${n}:listen`, deck: 'numbers', kind: 'num-listen', prompt: '', answers: [String(n)], speak: frenchNumber(n), lesson },
+    { id: `n:${n}:read`, deck: 'numbers', kind: 'num-read', prompt: formatNumber(n), answers: numberSolutions(n), speak: frenchNumber(n), lesson },
+    { id: `n:${n}:listen`, deck: 'numbers', kind: 'num-listen', prompt: '', answers: n >= 10000 ? [formatNumber(n), String(n)] : [String(n)], speak: frenchNumber(n), lesson },
   ]
 }
 
@@ -61,7 +61,8 @@ export function lessonCards(l: Lesson): CardDef[] {
   for (const it of l.vocab) out.push(...itemCards(it, 'vocab', l.id))
   for (const it of l.phrases) out.push(...itemCards(it, 'phrase', l.id))
   for (const [verb, tense] of l.verbs ?? []) out.push(...conjCards(verb, tense, l.id))
-  if (l.numbers) for (let n = l.numbers[0]; n <= l.numbers[1]; n++) out.push(...numberCards(n, l.id))
+  if (l.numberCards) for (const n of l.numberCards) out.push(...numberCards(n, l.id))
+  else if (l.numbers) for (let n = l.numbers[0]; n <= l.numbers[1]; n++) out.push(...numberCards(n, l.id))
   return out
 }
 
@@ -74,4 +75,4 @@ export function builtinCards(): Map<string, CardDef> {
   return builtin
 }
 
-export const tenseLabel = (t: 'present' | 'passe') => TENSES[t]
+export const tenseLabel = (t: TenseId) => TENSES[t]

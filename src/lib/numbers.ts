@@ -27,13 +27,25 @@ function below1000(n: number): string {
   return r === 0 ? head : `${head} ${below100(r)}`
 }
 
-export function frenchNumber(n: number): string {
-  if (!Number.isInteger(n) || n < 0 || n > 999_999) throw new Error(`unsupported number ${n}`)
+function below1e6(n: number): string {
   if (n < 1000) return below1000(n)
   const k = Math.floor(n / 1000), r = n % 1000
+  // mille is invariable, and cent / vingt lose their s in front of it
   const head = k === 1 ? 'mille' : `${below1000(k).replace(/s$/, '')} mille`
   return r === 0 ? head : `${head} ${below1000(r)}`
 }
+
+export function frenchNumber(n: number): string {
+  if (!Number.isInteger(n) || n < 0 || n > 999_999_999) throw new Error(`unsupported number ${n}`)
+  if (n < 1_000_000) return below1e6(n)
+  const m = Math.floor(n / 1_000_000), r = n % 1_000_000
+  // million is a noun: un million, deux millions (and « quatre-vingts millions » keeps its s)
+  const head = `${below1000(m)} million${m > 1 ? 's' : ''}`
+  return r === 0 ? head : `${head} ${below1e6(r)}`
+}
+
+/** 1500 → "1 500" (French thousands separator, plain space) */
+export const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 
 /** Accepted spellings: traditional + all-hyphen (rectifications de 1990). */
 export function numberSolutions(n: number): string[] {
@@ -44,7 +56,7 @@ export function numberSolutions(n: number): string[] {
 
 export function formatPrice(cents: number) {
   const e = Math.floor(cents / 100), c = cents % 100
-  return c ? `${e},${String(c).padStart(2, '0')} €` : `${e} €`
+  return c ? `${formatNumber(e)},${String(c).padStart(2, '0')} €` : `${formatNumber(e)} €`
 }
 
 export function frenchPrice(cents: number) {

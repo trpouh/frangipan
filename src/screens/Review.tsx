@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { DECKS } from '../data/cards'
 import { formsOf, pronounFor, PERSONS, TENSES } from '../data/verbs'
-import { lessonById } from '../data/lessons'
+import { lessonById, lessonNo } from '../data/lessons'
 import type { CardDef, DeckId } from '../data/types'
 import { check, type Verdict } from '../lib/check'
 import { previewLabel, type Rating } from '../lib/srs'
@@ -117,7 +117,7 @@ function CardView({ card, mode, srs, onRate, onToggleMode }: {
         <div className="card-top">
           <span className="tag"><b>{DECK_LABEL[card.deck]}</b>{[kindLabel, mode === 'type' && 'Tippen'].filter(Boolean).join(' · ')}</span>
           <span className="small muted" style={{ textAlign: 'right' }}>
-            {card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lesson.id}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
+            {card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
           </span>
         </div>
 

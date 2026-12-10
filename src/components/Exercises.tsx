@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { Exercise } from '../data/types'
 import { LESSONS } from '../data/lessons'
 import { check, shuffle, tokenize, type Verdict } from '../lib/check'
-import { formatPrice, frenchNumber, frenchPrice, frenchTime } from '../lib/numbers'
+import { formatNumber, formatPrice, frenchNumber, frenchPrice, frenchTime } from '../lib/numbers'
 import { speak } from '../lib/speech'
 import { addMistake, getState, logExercise } from '../store'
 import { CardsIcon, Keyboard, Play, Tiles } from './Icons'
@@ -13,6 +13,7 @@ type Done = (ok: boolean) => void
 export function ExerciseView({ ex, onDone }: { ex: Exercise; onDone: Done }) {
   switch (ex.type) {
     case 'listen': return <Listen ex={ex} onDone={onDone} />
+    case 'build': return <Listen ex={{ type: 'listen', fr: ex.fr, de: ex.de, distract: ex.distract }} build={ex} onDone={onDone} />
     case 'cloze': return <Cloze ex={ex} onDone={onDone} />
     case 'translate': return <Translate ex={ex} onDone={onDone} />
     case 'choose': return <Choose ex={ex} onDone={onDone} />
@@ -78,8 +79,10 @@ function MistakeButton({ onSave }: { onSave: () => void }) {
 
 // ---------------- Listen ----------------
 
-function Listen({ ex, onDone }: { ex: Extract<Exercise, { type: 'listen' }>; onDone: Done }) {
+/** Listening dictation – or, with `build`, assembling the French sentence for a German one. */
+function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' }>; onDone: Done; build?: Extract<Exercise, { type: 'build' }> }) {
   const words = useMemo(() => tokenize(ex.fr), [ex.fr])
+  const solutions = build ? [build.fr, ...(build.alt ?? [])] : [ex.fr]
   const bank = useMemo(() => {
     const extra = [...(ex.distract ?? [])]
     if (extra.length < 3) extra.push(...autoDistract(words, 3 - extra.length + (words.length < 3 ? 1 : 0)))
@@ -94,20 +97,32 @@ function Listen({ ex, onDone }: { ex: Extract<Exercise, { type: 'listen' }>; onD
   const submit = () => {
     if (!answer.trim()) return
     logExercise()
-    const r = check(answer, [ex.fr])
+    const r = check(answer, solutions)
     setResult({ verdict: r.verdict, input: answer })
-    if (r.verdict === 'wrong') addMistake({ kind: 'fr-de', prompt: ex.fr, answers: [ex.de], speak: ex.fr })
+    if (r.verdict === 'wrong') {
+      if (build) addMistake({ kind: 'de-fr', prompt: build.de, answers: solutions, note: build.explain, speak: build.fr })
+      else addMistake({ kind: 'fr-de', prompt: ex.fr, answers: [ex.de], speak: ex.fr })
+    }
   }
   const ok = result && result.verdict !== 'wrong'
 
   return (
     <>
       <div className="ex">
-        <Heading eyebrow="Hören" title="Was hast du gehört?" />
-        <Player text={ex.fr} />
+        {build ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div className="eyebrow blue">Satz bauen · DE → FR</div>
+            <h2 className="title" style={{ fontSize: 26, lineHeight: '32px' }}>{build.de}</h2>
+          </div>
+        ) : (
+          <>
+            <Heading eyebrow="Hören" title="Was hast du gehört?" />
+            <Player text={ex.fr} />
+          </>
+        )}
         {result ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <TypedResult typed={result.input} solution={ex.fr} verdict={result.verdict} />
+            <TypedResult typed={result.input} solution={check(result.input, solutions).best} verdict={result.verdict} />
           </div>
         ) : typing ? (
           <TypeInput value={typed} onChange={setTyped} onSubmit={submit} placeholder="Auf Französisch tippen …" />
@@ -131,10 +146,12 @@ function Listen({ ex, onDone }: { ex: Extract<Exercise, { type: 'listen' }>; onD
         )}
       </div>
       {result ? (
-        <FeedbackSheet ok={!!ok} title={ok ? praise() : almost()} onNext={() => onDone(!!ok)}>
+        <FeedbackSheet ok={!!ok} title={ok ? praise() : almost()} onNext={() => onDone(!!ok)}
+          extra={build ? <SpeakButtonLight text={build.fr} /> : undefined}>
           <div>
             <div className="sol serif" style={{ fontWeight: 700, fontSize: 19 }}>{ex.fr}</div>
             <p style={{ marginTop: 4 }}>{ex.de}</p>
+            {build?.explain && <p style={{ marginTop: 4 }}>{build.explain}</p>}
           </div>
         </FeedbackSheet>
       ) : (
@@ -362,10 +379,10 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
   const task = useMemo(() => {
     if (ex.type === 'number') {
       const n = rnd(ex.min, ex.max)
-      return { say: frenchNumber(n), expect: String(n), shown: String(n), eyebrow: 'Zahlen hören', title: 'Welche Zahl hörst du?', ph: 'z. B. 17' }
+      return { say: frenchNumber(n), expect: String(n), shown: formatNumber(n), eyebrow: 'Zahlen hören', title: 'Welche Zahl hörst du?', ph: ex.max >= 1000 ? 'z. B. 1 500' : 'z. B. 17' }
     }
     if (ex.type === 'price') {
-      const c = rnd(1, 30) * 100 + PRICE_CENTS[rnd(0, PRICE_CENTS.length - 1)]
+      const c = rnd(1, ex.max ?? 30) * 100 + PRICE_CENTS[rnd(0, PRICE_CENTS.length - 1)]
       return { say: `Ça fait ${frenchPrice(c)}.`, expect: String(c), shown: formatPrice(c), eyebrow: 'Preise hören', title: 'Wie viel kostet es?', ph: 'z. B. 7,50' }
     }
     const h = rnd(1, 23), m = MINUTES[rnd(0, MINUTES.length - 1)]
@@ -411,7 +428,7 @@ function parseAnswer(type: 'number' | 'price' | 'time', v: string) {
   const s = v.trim().replace(/€|euros?|uhr|h$/gi, '').trim()
   if (type === 'number') return String(parseInt(s.replace(/\D/g, ''), 10))
   if (type === 'price') {
-    const m = s.match(/^(\d+)(?:[.,](\d{1,2}))?$/)
+    const m = s.replace(/\s/g, '').match(/^(\d+)(?:[.,](\d{1,2}))?$/)
     if (!m) return ''
     return String(parseInt(m[1], 10) * 100 + (m[2] ? parseInt(m[2].padEnd(2, '0'), 10) : 0))
   }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { LESSONS } from '../data/lessons'
+import { LESSONS, lessonNo } from '../data/lessons'
+import { VERBS } from '../data/verbs'
 import { currentStreak, isUnlocked, nextLesson, useAppState } from '../store'
 import { Bolt, Check, Lock } from '../components/Icons'
 import { PageHead } from '../components/ui'
@@ -32,15 +33,17 @@ export default function Lessons() {
               const st = s.lessons[l.id]
               const unlocked = isUnlocked(s, l.id)
               const counts = [
+                l.kind === 'vocab' && 'Wortschatz',
+                l.grammar?.length && 'Grammatik',
                 l.vocab.length && `${l.vocab.length} Wörter`,
                 l.phrases.length && `${l.phrases.length} Phrasen`,
-                ...(l.verbs ?? []).map(([v]) => v).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2),
+                ...(l.verbs ?? []).map(([v]) => VERBS[v].inf).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2),
               ].filter(Boolean) as string[]
               if (current?.id === l.id) {
                 return (
                   <div className="current-card" key={l.id}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                      <div className="dot current">{l.id}</div>
+                      <div className="dot current">{lessonNo(l)}</div>
                       <div className="grow" style={{ display: 'flex', flexDirection: 'column', gap: 2, flex: 1 }}>
                         <div className="serif" style={{ fontSize: 18, fontWeight: 600 }}>{l.title}</div>
                         <div className="small muted">{l.topic}</div>
@@ -55,7 +58,7 @@ export default function Lessons() {
               }
               const inner = (
                 <>
-                  <div className={`dot ${st?.done ? 'done' : 'locked'}`}>{st?.done ? <Check /> : l.id}</div>
+                  <div className={`dot ${st?.done ? 'done' : 'locked'}`}>{st?.done ? <Check /> : lessonNo(l)}</div>
                   <div className="grow">
                     <div className="name">{l.title}</div>
                     <div className="meta">{l.topic}</div>

@@ -1,32 +1,49 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { lessonById, LESSONS } from '../data/lessons'
+import { lessonById, lessonNo, LESSONS, sentenceOptsFor } from '../data/lessons'
 import { formsOf, pronounFor, PERSONS, TENSES, VERBS } from '../data/verbs'
 import { lessonCards } from '../data/cards'
 import type { Exercise, Lesson } from '../data/types'
 import { shuffle } from '../lib/check'
+import { formatNumber } from '../lib/numbers'
+import { sentenceExercise } from '../lib/sentence'
 import { completeLesson, getState, isUnlocked } from '../store'
 import { ExerciseView } from '../components/Exercises'
 import { SessionHeader, SpeakButton } from '../components/ui'
 import { Arrow, Check } from '../components/Icons'
 
-/** Adds a few generated vocabulary questions to the authored exercises. */
+function vocabQuestion(l: Lesson, it: Lesson['vocab'][number], i: number): Exercise {
+  const others = shuffle(l.vocab.filter((v) => v !== it)).slice(0, 2)
+  switch (i % 4) {
+    case 0: {
+      const options = shuffle([it.de, ...others.map((v) => v.de)])
+      return { type: 'choose', prompt: `Was heißt «\u00a0${it.fr}\u00a0»\u00a0?`, options, answer: options.indexOf(it.de), speak: it.fr }
+    }
+    case 1: return { type: 'translate', dir: 'de-fr', src: it.de, answers: [it.fr, ...(it.alt ?? [])], explain: it.note }
+    case 2: {
+      const options = shuffle([it.fr, ...others.map((v) => v.fr)])
+      return { type: 'choose', prompt: `Wie sagt man „${it.de}“?`, options, answer: options.indexOf(it.fr), explain: it.note }
+    }
+    default: return { type: 'translate', dir: 'fr-de', src: it.fr, answers: [it.de, ...(it.deAlt ?? [])], explain: it.note }
+  }
+}
+
+/** Mixes generated vocabulary questions and random sentences into the authored exercises. */
 function buildExercises(l: Lesson): Exercise[] {
+  // pure vocabulary lessons: everything is generated from the word list + phrases
+  if (l.kind === 'vocab') {
+    const words = shuffle(l.vocab).slice(0, 10).map((it, i) => vocabQuestion(l, it, i))
+    const phrases = shuffle(l.phrases).slice(0, 3).map((p, i): Exercise =>
+      i % 2 ? { type: 'listen', fr: p.fr, de: p.de } : { type: 'build', de: p.de, fr: p.fr, alt: p.alt, explain: p.note })
+    return [...l.exercises, ...shuffle([...words, ...phrases])]
+  }
   const authored = [...l.exercises]
-  const pool = shuffle(l.vocab).slice(0, 3)
-  const generated: Exercise[] = pool.map((it, i) =>
-    i % 2 === 0
-      ? {
-          type: 'choose',
-          prompt: `Was heißt «\u00a0${it.fr}\u00a0»\u00a0?`,
-          options: shuffle([it.de, ...shuffle(l.vocab.filter((v) => v !== it)).slice(0, 2).map((v) => v.de)]),
-          answer: -1,
-          speak: it.fr,
-        }
-      : { type: 'translate', dir: 'de-fr', src: it.de, answers: [it.fr, ...(it.alt ?? [])], explain: it.note },
-  )
-  // fix answer index after shuffling options
-  for (const g of generated) if (g.type === 'choose') g.answer = g.options.indexOf(pool[generated.indexOf(g)].de)
+  const generated: Exercise[] = shuffle(l.vocab).slice(0, 3).map((it, i) => vocabQuestion(l, it, i))
+  // lessons with verbs get two random sentences built from everything learned so far
+  if (l.verbs?.length) {
+    const opts = sentenceOptsFor(LESSONS.slice(0, LESSONS.indexOf(l) + 1))
+    generated.push(sentenceExercise(opts, 'build'), sentenceExercise(opts, 'cloze'))
+  }
   const out: Exercise[] = []
   while (authored.length || generated.length) {
     if (generated.length) out.push(generated.shift()!)
@@ -59,7 +76,7 @@ function Run({ lesson }: { lesson: Lesson }) {
       <div className="screen">
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
           <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>
-          <div className="eyebrow">Lektion {lesson.id} geschafft</div>
+          <div className="eyebrow">Lektion {lessonNo(lesson)} geschafft</div>
           <h2 className="display" style={{ color: 'var(--ink)' }}>{score >= 80 ? 'Magnifique !' : score >= 50 ? 'Bien joué !' : 'Courage !'}</h2>
           <p style={{ margin: 0, fontSize: 16, lineHeight: '24px' }}>
             {score}% richtig · {cards} neue Karten in deinen Decks.<br />Ab jetzt fragt dich die Wiederholung danach.
@@ -101,18 +118,43 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
     <div className="screen">
       <SessionHeader done={0} total={1} label="Neu" onClose={() => nav('/lektionen')} />
       <div className="page-head" style={{ paddingBottom: 8 }}>
-        <div className="eyebrow blue">Lektion {lesson.id} · {lesson.unit}</div>
+        <div className="eyebrow blue">Lektion {lessonNo(lesson)} · {lesson.unit}</div>
         <h1 className="display">{lesson.title}</h1>
         <div className="sub">{lesson.topic}</div>
       </div>
 
       {lesson.numbers && (
         <div className="list">
-          <div className="list-head" style={{ marginTop: 16 }}><div className="eyebrow ink">Zahlen {lesson.numbers[0]}–{lesson.numbers[1]}</div></div>
+          <div className="list-head" style={{ marginTop: 16 }}><div className="eyebrow ink">Zahlen {formatNumber(lesson.numbers[0])}–{formatNumber(lesson.numbers[1])}</div></div>
           <p className="muted" style={{ fontSize: 14, lineHeight: '20px' }}>
-            Alle Zahlen in diesem Bereich kommen als Karten in dein Zahlen-Deck – einmal lesen & schreiben, einmal hören.
-            {lesson.numbers[1] >= 70 && ' Merke: 70 = soixante-dix (60+10), 80 = quatre-vingts (4×20), 90 = quatre-vingt-dix.'}
+            {lesson.numberCards
+              ? `${lesson.numberCards.length} wichtige Zahlen kommen als Karten in dein Zahlen-Deck – beim Hören kann jede Zahl im Bereich drankommen.`
+              : 'Alle Zahlen in diesem Bereich kommen als Karten in dein Zahlen-Deck – einmal lesen & schreiben, einmal hören.'}
+            {lesson.numbers[1] >= 70 && lesson.numbers[1] <= 100 && ' Merke: 70 = soixante-dix (60+10), 80 = quatre-vingts (4×20), 90 = quatre-vingt-dix.'}
           </p>
+        </div>
+      )}
+
+      {lesson.grammar && lesson.grammar.length > 0 && (
+        <div className="list">
+          <div className="list-head" style={{ marginTop: 16 }}><div className="eyebrow ink">Grammatik</div><div className="small muted">{lesson.grammar.length} {lesson.grammar.length === 1 ? 'Regel' : 'Regeln'}</div></div>
+          {lesson.grammar.map((g) => (
+            <div className="grammar" key={g.title}>
+              <div className="g-title">{g.title}</div>
+              <p>{g.rule}</p>
+              {g.table && (
+                <div className="g-table">
+                  {g.table.map(([a, b]) => <div key={a}><span>{a}</span><span>{b}</span></div>)}
+                </div>
+              )}
+              {g.examples?.map((e) => (
+                <div className="g-ex" key={e.fr}>
+                  <div className="fr">{e.fr}<SpeakButton text={e.fr} size={30} /></div>
+                  <div className="muted small">{e.de}</div>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       )}
 
@@ -147,7 +189,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
           <div className="list-head" style={{ marginTop: 24 }}><div className="eyebrow ink">Konjugation</div></div>
           {verbs.map(([v, t]) => (
             <div key={v + t} style={{ padding: '14px 0', borderBottom: '1px solid var(--line)' }}>
-              <div className="serif" style={{ fontSize: 20, fontWeight: 700 }}>{v} <span className="muted" style={{ fontFamily: 'var(--sans)', fontSize: 14, fontWeight: 400 }}>· {VERBS[v].de} · {TENSES[t]}</span></div>
+              <div className="serif" style={{ fontSize: 20, fontWeight: 700 }}>{VERBS[v].inf} <span className="muted" style={{ fontFamily: 'var(--sans)', fontSize: 14, fontWeight: 400 }}>· {VERBS[v].de} · {TENSES[t]}</span></div>
               <div className="conj" style={{ marginTop: 6 }}>
                 {formsOf(v, t).map((f, i) => (
                   <div key={i}><span>{pronounFor(i, f) === "j'" ? "j'" : PERSONS[i]}</span><span>{f}</span></div>

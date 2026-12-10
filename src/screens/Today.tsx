@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { LESSONS } from '../data/lessons'
+import { LESSONS, lessonNo } from '../data/lessons'
 import { currentStreak, dueCards, nextLesson, useAppState } from '../store'
-import { Arrow, Bolt, Gaps, Hash, Headphones, Translate } from '../components/Icons'
+import { Arrow, Bolt, Gaps, Hash, Headphones, Shuffle, Translate, VerbIcon } from '../components/Icons'
 
 const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
 const MONTHS = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.']
@@ -58,7 +58,7 @@ export default function Today() {
               {noLessons ? 'Starte mit Lektion 1 – danach landen die Wörter als Karten in deinen Decks.' : 'Keine Karten fällig. Zeit für eine neue Lektion?'}
             </div>
           </div>
-          {lesson && <Link to={`/lektion/${lesson.id}`} className="btn yellow">Lektion {lesson.id} starten <Arrow /></Link>}
+          {lesson && <Link to={`/lektion/${lesson.id}`} className="btn yellow">Lektion {lessonNo(lesson)} starten <Arrow /></Link>}
         </div>
       )}
 
@@ -66,7 +66,7 @@ export default function Today() {
         <div className="section">
           <div className="eyebrow">Weiter lernen</div>
           <Link to={`/lektion/${lesson.id}`} className="lesson-next">
-            <div className="num-badge">{lesson.id}</div>
+            <div className="num-badge">{lessonNo(lesson)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
               <div className="serif" style={{ fontSize: 20, fontWeight: 600 }}>{lesson.title}</div>
               <div className="small muted" style={{ fontSize: 14 }}>{lesson.topic}</div>
@@ -78,6 +78,10 @@ export default function Today() {
 
       <div className="section">
         <div className="eyebrow">Schnell üben</div>
+        <div className="tiles">
+          <Link to="/ueben/satz" className="tile"><Shuffle />Zufallssätze</Link>
+          <Link to="/ueben/verbs" className="tile"><VerbIcon />Verben</Link>
+        </div>
         <div className="tiles">
           <Link to="/ueben/listen" className="tile"><Headphones />Hören</Link>
           <Link to="/ueben/cloze" className="tile"><Gaps />Lücken</Link>

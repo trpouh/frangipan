@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { LESSONS } from '../data/lessons'
+import { LESSONS, sentenceOptsFor } from '../data/lessons'
+import { expandForm, formsOf, PERSONS, pronounFor, TENSES, VERBS } from '../data/verbs'
+import { sentenceExercise } from '../lib/sentence'
 import type { Exercise, ExerciseKind } from '../data/types'
 import { shuffle } from '../lib/check'
 import { getState } from '../store'
@@ -8,7 +10,7 @@ import { ExerciseView } from '../components/Exercises'
 import { SessionHeader } from '../components/ui'
 import { Check } from '../components/Icons'
 
-const TITLES: Record<ExerciseKind, string> = { listen: 'Hören', cloze: 'Lücken', translate: 'Übersetzen', numbers: 'Zahlen & Zeit' }
+const TITLES: Record<ExerciseKind, string> = { listen: 'Hören', cloze: 'Lücken', translate: 'Übersetzen', numbers: 'Zahlen & Zeit', verbs: 'Verben', satz: 'Zufallssätze' }
 const ROUND = 8
 
 function buildRound(kind: ExerciseKind): Exercise[] {
@@ -16,13 +18,43 @@ function buildRound(kind: ExerciseKind): Exercise[] {
   const done = LESSONS.filter((l) => s.lessons[l.id]?.done)
   const lessons = done.length ? done : [LESSONS[0]]
   if (kind === 'numbers') {
-    const max = Math.max(20, ...lessons.map((l) => l.numbers?.[1] ?? 0))
-    const knowsPrices = lessons.some((l) => l.exercises.some((e) => e.type === 'price'))
-    const knowsTime = lessons.some((l) => l.exercises.some((e) => e.type === 'time'))
-    const kinds: Exercise[] = [{ type: 'number', min: 0, max }]
-    if (knowsPrices) kinds.push({ type: 'price' })
-    if (knowsTime) kinds.push({ type: 'time' })
-    return Array.from({ length: ROUND }, (_, i) => kinds[i % kinds.length])
+    // every number / price / time exercise from finished lessons – so big numbers come back too
+    const kinds: Exercise[] = [{ type: 'number', min: 0, max: 20 }]
+    for (const l of lessons) for (const e of l.exercises) {
+      if (e.type === 'number' && !kinds.some((k) => k.type === 'number' && k.min === e.min && k.max === e.max)) kinds.push(e)
+      if ((e.type === 'price' || e.type === 'time') && !kinds.some((k) => k.type === e.type && JSON.stringify(k) === JSON.stringify(e))) kinds.push(e)
+    }
+    return Array.from({ length: ROUND }, () => kinds[Math.floor(Math.random() * kinds.length)])
+  }
+  const opts = sentenceOptsFor(lessons)
+  if (kind === 'satz') {
+    // mostly freshly generated sentences, plus whole phrases from finished lessons
+    const phrases = shuffle(lessons.flatMap((l) => l.phrases).filter((p) => p.fr.split(' ').length >= 3)).slice(0, 2)
+    const gen = Array.from({ length: ROUND - phrases.length }, () => sentenceExercise(opts))
+    return shuffle([...gen, ...phrases.map((p): Exercise => ({ type: 'build', de: p.de, fr: p.fr, alt: p.alt, explain: p.note }))])
+  }
+  if (kind === 'verbs') {
+    const pairs = lessons.flatMap((l) => l.verbs ?? [])
+    const drills: Exercise[] = shuffle(pairs.length ? pairs : [['être', 'present'], ['avoir', 'present']] as typeof pairs)
+      .slice(0, ROUND / 2)
+      .map(([v, t]) => {
+        const p = Math.floor(Math.random() * 6)
+        const variants = expandForm(formsOf(v, t)[p])
+        const words = variants[0].split(' ')
+        const prons = PERSONS[p].split(' / ')
+        const pron = pronounFor(p, variants[0]) === "j'" ? "J'" : prons[Math.floor(Math.random() * prons.length)]
+        const gaps = words.map(() => '___').join(' ')
+        return {
+          type: 'cloze',
+          text: pron === "J'" ? `J'${gaps}` : `${pron[0].toUpperCase()}${pron.slice(1)} ${gaps}`,
+          answers: words.map((_, k) => [...new Set(variants.map((x) => x.split(' ')[k]))]),
+          de: `${VERBS[v].inf} – ${VERBS[v].de}`,
+          hint: `${VERBS[v].inf} · ${TENSES[t]}`,
+          explain: VERBS[v].note,
+        }
+      })
+    const sentences = Array.from({ length: ROUND - drills.length }, () => sentenceExercise(opts, 'cloze'))
+    return shuffle([...drills, ...sentences])
   }
   const pool = lessons.flatMap((l) => l.exercises).filter((e) => e.type === kind)
   // phrases from finished lessons make extra listening / translation tasks
