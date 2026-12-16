@@ -84,6 +84,42 @@ export function diff(typed: string, solution: string): DiffPart[] {
   return out
 }
 
+/**
+ * Marks only what was wrong in the typed text – nothing is inserted, the solution is shown separately.
+ * Sentences are compared word by word, single words letter by letter.
+ */
+export function markTyped(typed: string, solution: string): { t: string; bad: boolean }[] {
+  const words = typed.trim().split(/\s+/)
+  const sentence = words.length > 1 || solution.trim().includes(' ')
+  const a = sentence ? words : [...typed.trim()]
+  const b = sentence ? solution.trim().split(/\s+/) : [...solution.trim()]
+  const key = (x: string) => (sentence ? normalize(x, false) : stripAccents(x.toLowerCase().replace(APOS, "'")))
+  const ka = a.map(key), kb = b.map(key)
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0))
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      dp[i][j] = ka[i] === kb[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
+  // a completely different word: strike it as a whole instead of keeping a few chance letters
+  if (!sentence && dp[0][0] < a.length / 2) return [{ t: typed.trim(), bad: true }]
+  const out: { t: string; bad: boolean }[] = []
+  const push = (t: string, bad: boolean) => {
+    const last = out[out.length - 1]
+    const sep = sentence && last ? ' ' : ''
+    if (last && last.bad === bad) last.t += sep + t
+    else {
+      if (last && sep) last.t += sep
+      out.push({ t, bad })
+    }
+  }
+  let i = 0, j = 0
+  while (i < a.length) {
+    if (j < b.length && ka[i] === kb[j]) { push(a[i++], false); j++ }
+    else if (j < b.length && dp[i][j + 1] > dp[i + 1][j]) j++
+    else push(a[i++], true)
+  }
+  return out
+}
+
 function eqLoose(x: string, y: string) {
   const nx = x.toLowerCase().replace(APOS, "'"), ny = y.toLowerCase().replace(APOS, "'")
   return nx === ny || stripAccents(nx) === stripAccents(ny)

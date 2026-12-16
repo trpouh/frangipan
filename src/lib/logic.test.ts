@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { check, diff, normalize } from './check'
+import { check, diff, markTyped, normalize } from './check'
 import { frenchNumber, frenchPrice, numberSolutions } from './numbers'
 import { newState, schedule } from './srs'
 import { expandForm } from '../data/verbs'
@@ -34,6 +34,14 @@ describe('check', () => {
   it('diffs prennons vs prenons', () => {
     const d = diff('prennons', 'prenons')
     expect(d.filter((p) => p.k === 'del').map((p) => p.t).join('')).toBe('n')
+  })
+  it('marks only the mistakes in the typed answer', () => {
+    const bad = (a: string, b: string) => markTyped(a, b).filter((p) => p.bad).map((p) => p.t.trim())
+    expect(bad('prennons', 'prenons')).toEqual(['n'])
+    expect(bad('Wir nehmen den Zug um acht Stunden.', 'Wir nehmen den Zug um acht Uhr.')).toEqual(['Stunden.'])
+    expect(bad('prennons', 'bonjour')).toEqual(['prennons'])
+    // the typed text itself is never changed
+    for (const [a, b] of [['je suis fatige', 'Je suis très fatigué.'], ['la soeur', 'le frère']]) expect(markTyped(a, b).map((p) => p.t).join('')).toBe(a)
   })
   it('normalizes guillemets', () => expect(normalize('« Ça va ? »')).toBe('ça va'))
 })

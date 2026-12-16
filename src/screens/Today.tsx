@@ -81,16 +81,14 @@ export default function Today() {
       <div className="section">
         <div className="eyebrow">Schnell üben</div>
         <div className="tiles">
-          <Link to="/ueben/satz" className="tile"><Shuffle />Zufallssätze</Link>
-          <Link to="/ueben/verbs" className="tile"><VerbIcon />Verben</Link>
-        </div>
-        <div className="tiles">
+          <Link to="/ueben/satz" className="tile"><Shuffle />Sätze</Link>
           <Link to="/ueben/listen" className="tile"><Headphones />Hören</Link>
-          <Link to="/ueben/cloze" className="tile"><Gaps />Lücken</Link>
+          <Link to="/ueben/translate" className="tile"><Translate />Übersetzen</Link>
         </div>
         <div className="tiles">
-          <Link to="/ueben/translate" className="tile"><Translate />Übersetzen</Link>
-          <Link to="/ueben/numbers" className="tile"><Hash />Zahlen & Zeit</Link>
+          <Link to="/ueben/cloze" className="tile"><Gaps />Lücken</Link>
+          <Link to="/ueben/verbs" className="tile"><VerbIcon />Verben</Link>
+          <Link to="/ueben/numbers" className="tile"><Hash />Zahlen</Link>
         </div>
       </div>
     </div>

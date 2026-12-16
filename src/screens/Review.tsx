@@ -70,7 +70,7 @@ export default function Review() {
 
   return (
     <div className="screen">
-      <SessionHeader done={done} total={Math.max(total, 1)} label={`${done}/${total}`} onClose={() => nav(-1)} />
+      <SessionHeader done={done} total={Math.max(total, 1)} label={`${Math.min(done + 1, total)}/${total}`} onClose={() => nav(-1)} />
       <CardView
         key={`${card.id}:${pos}`}
         card={card}
@@ -115,27 +115,35 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
     : null
 
   const [kindLabel, sideLabel] = KIND_LABEL[card.kind]
+  const typing = mode === 'type' && !revealed
+  const highlight = suggest ?? 'good'
 
   return (
     <>
-      <div className="card">
+      <div className={typing ? 'card open' : 'card'}>
         <div className="card-top">
-          <span className="tag"><b>{DECK_LABEL[card.deck]}</b>{[kindLabel, mode === 'type' && 'Tippen'].filter(Boolean).join(' · ')}</span>
-          <span className="small muted" style={{ textAlign: 'right' }}>
-            {again && 'Nochmal dran · '}{card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
+          <span className="tag"><b>{DECK_LABEL[card.deck]}</b>{[kindLabel, (typing || !kindLabel) && mode === 'type' && 'Tippen'].filter(Boolean).join(' · ')}</span>
+          <span className="card-from">
+            {again && 'Nochmal dran · '}{card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)} · ${lesson.title}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
           </span>
         </div>
 
         <Front card={card} sideLabel={sideLabel} dim={revealed && card.kind !== 'conj' && card.kind !== 'num-listen'} />
 
-        {mode === 'type' && !revealed && (
-          <div style={{ marginTop: 32 }}>
+        {typing && (
+          <div className="type-area">
             <TypeInput
               value={typed}
               onChange={setTyped}
               onSubmit={() => (typed.trim() ? submit() : undefined)}
               numeric={card.kind === 'num-listen'}
               placeholder={card.kind === 'conj' ? 'Form tippen …' : card.kind === 'num-listen' ? 'Zahl tippen …' : 'Antwort tippen …'}
+              actions={
+                <div style={{ display: 'flex', gap: 10 }}>
+                  <button className="btn soft sm" style={{ flex: 1.2, gap: 6 }} onClick={reveal}><Eye size={18} /> Lösung zeigen</button>
+                  <button className="btn primary sm" style={{ flex: 1 }} disabled={!typed.trim()} onClick={submit}>Prüfen</button>
+                </div>
+              }
             />
           </div>
         )}
@@ -159,7 +167,7 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
       {revealed ? (
         <div className="rating">
           {(['again', 'hard', 'good', 'easy'] as Rating[]).map((r) => (
-            <button key={r} className={`r-${r} ${suggest === r ? 'suggest' : ''}`} onClick={() => onRate(r)}>
+            <button key={r} className={`r-${r} ${highlight === r ? 'on' : ''}`} onClick={() => onRate(r)}>
               {{ again: 'Nochmal', hard: 'Schwer', good: 'Gut', easy: 'Leicht' }[r]}
               <span>{previewLabel(srs, r)}</span>
             </button>
@@ -167,14 +175,7 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
         </div>
       ) : (
         <div className="bottom">
-          {mode === 'type' ? (
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button className="btn soft sm" style={{ flex: 1 }} onClick={reveal}><Eye size={20} /> Lösung zeigen</button>
-              <button className="btn primary sm" style={{ flex: 1.4 }} disabled={!typed.trim()} onClick={submit}>Prüfen</button>
-            </div>
-          ) : (
-            <button className="btn primary" onClick={reveal}><Eye /> Lösung zeigen</button>
-          )}
+          {mode !== 'type' && <button className="btn primary" onClick={reveal}><Eye /> Lösung zeigen</button>}
           <button className="link-btn" onClick={onToggleMode} style={{ paddingTop: 0 }}>
             {mode === 'type' ? 'Lieber aufdecken' : 'Lieber selbst tippen'}
           </button>
@@ -213,6 +214,9 @@ function Front({ card, sideLabel, dim }: { card: CardDef; sideLabel: string; dim
       <div className={`q ${dim ? 'small' : ''}`} style={card.kind === 'num-read' && !dim ? { fontSize: 64, lineHeight: '64px' } : undefined}>
         {card.prompt}
       </div>
+      {!dim && card.kind === 'de-fr' && /^(der|die|das|ein|eine) /.test(card.prompt) && /^(le|la|les|un|une|des) |^l['’]/i.test(card.answers[0]) && card.answers[0].split(' ').length <= 3 && (
+        <div className="hint">mit Artikel schreiben</div>
+      )}
     </div>
   )
 }

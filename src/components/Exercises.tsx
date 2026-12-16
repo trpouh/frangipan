@@ -5,8 +5,8 @@ import { check, shuffle, tokenize, type Verdict } from '../lib/check'
 import { formatNumber, formatPrice, frenchNumber, frenchPrice, frenchTime } from '../lib/numbers'
 import { speak } from '../lib/speech'
 import { addMistake, getState, logExercise } from '../store'
-import { CardsIcon, Eye, Keyboard, Play, Tiles } from './Icons'
-import { FeedbackSheet, SpeakButton, TypeInput, TypedResult, almost, praise } from './ui'
+import { Eye, Keyboard, Play, Tiles } from './Icons'
+import { FeedbackSheet, Marked, SpeakButton, TypeInput, TypedResult, almost, praise } from './ui'
 
 type Done = (ok: boolean) => void
 
@@ -88,7 +88,7 @@ function MistakeButton({ onSave }: { onSave: () => void }) {
   const [saved, setSaved] = useState(false)
   return (
     <button className="btn ghost-white" style={{ flex: 1 }} disabled={saved} onClick={() => { onSave(); setSaved(true) }}>
-      <CardsIcon /> {saved ? 'Gemerkt' : 'Als Karte merken'}
+      {saved ? 'Gemerkt' : 'Als Karte merken'}
     </button>
   )
 }
@@ -223,7 +223,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
   return (
     <>
       <div className="ex">
-        <Heading eyebrow="Vervollständigen" title="Setz das fehlende Wort ein." />
+        <Heading eyebrow="Vervollständigen" title="Welches Wort fehlt?" />
         <div className="cloze">
           {parts.map((part, i) => (
             <span key={i}>
@@ -313,7 +313,12 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
             {!toFr && <SpeakButton text={ex.src} auto />}
           </div>
         </div>
-        {res?.revealed ? null : res ? (
+        {res?.revealed ? null : res?.verdict === 'wrong' ? (
+          <div className="textbox">
+            <div className="small faint" style={{ fontWeight: 600 }}>Deine Übersetzung</div>
+            <div className="yours"><Marked typed={val} solution={res.best} /></div>
+          </div>
+        ) : res ? (
           <TypedResult typed={val} solution={res.best} verdict={res.verdict} />
         ) : (
           <div className="textbox">
