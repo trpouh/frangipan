@@ -355,3 +355,29 @@ a { color: inherit; text-decoration: none; }
 .swatch .grow { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: 13px; color: var(--muted); }
 .swatch b { font-size: 15px; color: var(--ink); }
 .swatch code { font-family: var(--sans); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* language choice (start screen, „Sprache wechseln“) */
+.lang { display: flex; align-items: center; gap: 12px; width: 100%; padding: 18px 20px; border-radius: 20px; border: 1.5px solid var(--line); text-align: left; }
+.lang.big { padding: 22px 20px; }
+.lang .grow { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.lang .name { font-family: var(--serif); font-size: 22px; line-height: 28px; font-weight: 700; }
+.lang .sub { font-size: 14px; line-height: 18px; color: var(--muted); }
+.lang.big .name { font-size: 26px; line-height: 32px; }
+.lang.big .sub { font-family: var(--serif); font-size: 17px; line-height: 22px; font-style: italic; }
+.lang .radio { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; border: 2px solid #b9c3d6; }
+.lang.on { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.lang.on .sub { color: var(--white); }
+.lang.on .radio { background: var(--almond); border-color: var(--almond); }
+.lang-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 12px; border-radius: 999px; background: var(--tile); font-size: 14px; line-height: 18px; font-weight: 600; }
+
+/* not signed in: reminder on top of the home screen */
+.save-hint { display: flex; align-items: center; gap: 10px; margin: 12px 24px 0; padding: 10px 8px 10px 14px; border-radius: 14px; background: var(--almond-tint); font-size: 14px; line-height: 18px; }
+.save-hint span { flex: 1; }
+.save-hint button { flex-shrink: 0; padding: 8px 12px; border-radius: 10px; background: var(--almond); font-weight: 700; }
+.save-hint + .page-head { padding-top: 16px; }
+
+.field .password { display: flex; align-items: center; border-radius: 12px; border: 1.5px solid var(--line); padding-right: 14px; }
+.field .password:focus-within { border-color: var(--blue); }
+.field .password.bad { border-color: var(--red); }
+.field .password input { flex: 1; min-width: 0; border: 0; background: none; }
+.field .password button { font-size: 14px; font-weight: 600; color: var(--blue); }

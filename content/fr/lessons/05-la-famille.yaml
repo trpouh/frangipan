@@ -1,0 +1,63 @@
+id: 4
+unit: Au quotidien
+title: La famille
+topic: Familie · parler & habiter
+grammar:
+  - title: Verben auf -er
+    trivia: "Rund 90 % aller französischen Verben enden auf -er. Auch neue landen dort: googler, liker, chatter."
+    rule: Stamm = Infinitiv ohne -er, dann die Endung. Fast alle Verben auf -er gehen so. -e, -es, -e und -ent klingen alle gleich!
+    table:
+      - [ je parl-e, ich spreche ]
+      - [ tu parl-es, du sprichst ]
+      - [ il / elle parl-e, er / sie spricht ]
+      - [ nous parl-ons, wir sprechen ]
+      - [ vous parl-ez, ihr sprecht / Sie sprechen ]
+      - [ ils / elles parl-ent, sie sprechen ]
+  - title: mon, ma, mes
+    trivia: Früher sagte man « m’amie ». Daraus wurde durch falsches Trennen « ma mie » – bis heute ein altmodisches Kosewort für „meine Liebste“.
+    rule: "Der Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer: « sa mère » = seine ODER ihre Mutter. Vor Vokal immer mon / ton / son: mon amie."
+    table:
+      - [ mein, mon père · ma mère · mes parents ]
+      - [ dein, ton père · ta mère · tes parents ]
+      - [ sein / ihr, son père · sa mère · ses parents ]
+      - [ unser / euer, notre · votre (Pl. nos · vos) ]
+      - [ ihr (Pl.), leur · leurs ]
+verbs: [ [ parler, present ], [ habiter, present ] ]
+vocab:
+  - { fr: la mère, de: die Mutter }
+  - { fr: le père, de: der Vater }
+  - { fr: les parents, de: die Eltern }
+  - { fr: l'enfant, de: das Kind }
+  - { fr: le fils, de: der Sohn, note: "Das s wird gesprochen: [fis]." }
+  - { fr: la fille, de: die Tochter, deAlt: [ das Mädchen ] }
+  - { fr: le mari, de: der Ehemann, deAlt: [ der Mann ] }
+  - { fr: la femme, de: die Frau, deAlt: [ die Ehefrau ] }
+  - { fr: les grands-parents, de: die Großeltern }
+phrases:
+  - { fr: Voici ma mère., de: Das ist meine Mutter., alt: [ C'est ma mère. ], deAlt: [ Hier ist meine Mutter. ] }
+  - { fr: J'habite à Vienne., de: Ich wohne in Wien. }
+  - { fr: Tu parles français ?, de: Sprichst du Französisch?, alt: [ Parles-tu français ? ] }
+  - { fr: Mes parents habitent à Berlin., de: Meine Eltern wohnen in Berlin. }
+exercises:
+  - { type: cloze, text: Je ___ français., answers: [ [ parle ] ], de: Ich spreche Französisch. }
+  - { type: cloze, text: Nous ___ à Paris., answers: [ [ habitons ] ], de: Wir wohnen in Paris. }
+  - { type: listen, fr: Mes parents habitent à Berlin., de: Meine Eltern wohnen in Berlin., distract: [ habite, mais ] }
+  - { type: translate, dir: de-fr, src: Das ist meine Mutter., answers: [ Voici ma mère., C'est ma mère. ] }
+  - { type: translate, dir: fr-de, src: Elle a deux enfants., answers: [ Sie hat zwei Kinder. ] }
+  - type: choose
+    prompt: ils ___ (parler)
+    options: [ parlent, parlont, parlez ]
+    answer: 0
+    explain: "Die Endung -ent ist stumm: « ils parlent » klingt wie « il parle »."
+  - type: cloze
+    text: ___ père et ___ mère habitent à Lyon.
+    answers: [ [ mon, ton, son ], [ ma, ta, sa ] ]
+    de: Mein Vater und meine Mutter wohnen in Lyon.
+    explain: père ist maskulin → mon, mère feminin → ma.
+  - type: choose
+    prompt: Paul und ___ sœur (seine Schwester)
+    options: [ sa, son, ses ]
+    answer: 0
+    explain: sœur ist feminin → sa – egal, ob der Besitzer ein Mann ist.
+  - { type: build, de: Wir sprechen Deutsch und Französisch., fr: Nous parlons allemand et français., alt: [ On parle allemand et français. ] }
+  - { type: cloze, text: Vous ___ à Vienne ?, answers: [ [ habitez ] ], de: Wohnt ihr in Wien? }

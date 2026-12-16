@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { formatNumber, frenchNumber, frenchPrice } from './numbers'
 import { everydayExercise, randomSentence, sentenceExercise, SENTENCE_VERBS } from './sentence'
 import { check } from './check'
-import { EVERYDAY } from '../data/everyday'
-import { LESSONS, lessonNo, sentenceOptsFor } from '../data/lessons'
+import { COURSES } from '../course'
+import { lessonNo, sentenceOptsFor } from '../data/lessons'
 import { builtinCards, lessonCards } from '../data/cards'
-import { formsOf, VERBS } from '../data/verbs'
+import { formsOf } from '../data/verbs'
+
+const { lessons: LESSONS, verbs: VERBS, everyday: EVERYDAY } = COURSES.fr
 
 describe('big numbers', () => {
   it.each([

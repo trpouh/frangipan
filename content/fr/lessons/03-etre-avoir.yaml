@@ -1,0 +1,51 @@
+id: 3
+unit: Premiers pas
+title: Être & avoir
+topic: Konjugation · Präsens
+grammar:
+  - title: Personalpronomen
+    trivia: « on » kommt vom lateinischen homo (Mensch) – genau wie das deutsche „man“ von „Mann“ kommt.
+    rule: « on » ist im Alltag das normale Wort für „wir“ – mit der Verbform von il/elle.
+    table: [ [ je (j’), ich ], [ tu, du ], [ il / elle / on, er / sie / man (= wir) ], [ nous, wir ], [ vous, ihr / Sie ], [ ils / elles, sie (Plural) ] ]
+  - title: "Artikel: un, une, le, la"
+    trivia: "Sonne und Mond sind vertauscht: le soleil ist maskulin, la lune feminin."
+    rule: Jedes Nomen ist maskulin oder feminin – lern den Artikel immer mit! Vor Vokal oder stummem h wird le / la zu l’.
+    table: [ [ maskulin, un chien · le chien ], [ feminin, une sœur · la sœur ], [ vor Vokal, l'ami · l'heure ], [ Plural, des chats · les chats ] ]
+  - title: être oder avoir?
+    trivia: "« être » ist aus zwei lateinischen Verben zusammengewachsen: esse (sein) und stare (stehen). Darum sehen suis, est und été so verschieden aus."
+    rule: Wie im Deutschen – aber Alter, Hunger, Durst und Angst gehen mit avoir.
+    examples:
+      - { fr: J'ai faim., de: Ich habe Hunger. }
+      - { fr: Il a vingt ans., de: Er ist zwanzig. }
+      - { fr: Nous sommes français., de: Wir sind Franzosen. }
+verbs: [ [ être, present ], [ avoir, present ] ]
+vocab:
+  - { fr: content, de: froh, deAlt: [ zufrieden ] }
+  - { fr: fatigué, de: müde }
+  - { fr: allemand, de: deutsch, deAlt: [ Deutscher ] }
+  - { fr: français, de: französisch, deAlt: [ Franzose ] }
+  - { fr: le frère, de: der Bruder }
+  - { fr: la sœur, de: die Schwester, alt: [ la soeur ] }
+  - { fr: le chat, de: die Katze, deAlt: [ der Kater ] }
+  - { fr: le chien, de: der Hund }
+phrases:
+  - { fr: Je suis allemand., de: Ich bin Deutscher., alt: [ Je suis allemande. ], deAlt: [ Ich bin Deutsche. ] }
+  - { fr: Tu as un chien ?, de: Hast du einen Hund?, alt: [ As-tu un chien ? ] }
+  - { fr: Nous sommes fatigués., de: Wir sind müde., alt: [ Nous sommes fatiguées. ] }
+  - { fr: Elle a une sœur., de: Sie hat eine Schwester., alt: [ Elle a une soeur. ] }
+exercises:
+  - { type: cloze, text: Nous ___ fatigués., answers: [ [ sommes ] ], de: Wir sind müde. }
+  - { type: cloze, text: Ils ___ un chat., answers: [ [ ont ] ], de: Sie haben eine Katze. }
+  - { type: listen, fr: Elle a une sœur., de: Sie hat eine Schwester., distract: [ est, frère ] }
+  - { type: choose, prompt: vous ___ (être), options: [ êtes, sont, avez, étez ], answer: 0 }
+  - { type: translate, dir: de-fr, src: Ich habe einen Bruder., answers: [ J'ai un frère. ] }
+  - { type: translate, dir: fr-de, src: Tu es content ?, answers: [ Bist du froh?, Bist du zufrieden? ] }
+  - { type: cloze, text: Tu ___ allemand ?, answers: [ [ es ] ], de: Bist du Deutscher? }
+  - type: cloze
+    text: J'ai ___ frère et ___ sœur.
+    answers: [ [ un ], [ une ] ]
+    de: Ich habe einen Bruder und eine Schwester.
+    explain: frère ist maskulin → un, sœur ist feminin → une.
+  - { type: choose, prompt: ___ chien (der Hund), options: [ le, la, l' ], answer: 0 }
+  - { type: build, de: Wir haben eine Katze und einen Hund., fr: Nous avons un chat et un chien., alt: [ On a un chat et un chien. ] }
+  - { type: translate, dir: de-fr, src: Ich habe Hunger., answers: [ J'ai faim. ], explain: "Hunger „hat“ man: avoir faim." }

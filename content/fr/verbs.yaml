@@ -1,0 +1,169 @@
+# Konjugationstabellen: je, tu, il/elle, nous, vous, ils/elles.
+# Futur proche wird automatisch gebildet.
+
+être:
+  inf: être
+  de: sein
+  present: [ suis, es, est, sommes, êtes, sont ]
+  passe: [ ai été, as été, a été, avons été, avez été, ont été ]
+avoir:
+  inf: avoir
+  de: haben
+  present: [ ai, as, a, avons, avez, ont ]
+  passe: [ ai eu, as eu, a eu, avons eu, avez eu, ont eu ]
+aller:
+  inf: aller
+  de: gehen, fahren
+  present: [ vais, vas, va, allons, allez, vont ]
+  passe: [ suis allé(e), es allé(e), est allé(e), sommes allé(e)s, êtes allé(e)(s), sont allé(e)s ]
+  note: Passé composé mit être – das Partizip richtet sich nach dem Subjekt.
+faire:
+  inf: faire
+  de: machen, tun
+  present: [ fais, fais, fait, faisons, faites, font ]
+  passe: [ ai fait, as fait, a fait, avons fait, avez fait, ont fait ]
+  note: vous faites – nicht « faisez ».
+prendre:
+  inf: prendre
+  de: nehmen
+  present: [ prends, prends, prend, prenons, prenez, prennent ]
+  passe: [ ai pris, as pris, a pris, avons pris, avez pris, ont pris ]
+  note: Nur ein n bei nous/vous, doppeltes nn erst bei ils prennent.
+vouloir:
+  inf: vouloir
+  de: wollen
+  present: [ veux, veux, veut, voulons, voulez, veulent ]
+  note: "Höflich bestellen: je voudrais (Konditional)."
+  passe: [ ai voulu, as voulu, a voulu, avons voulu, avez voulu, ont voulu ]
+pouvoir:
+  inf: pouvoir
+  de: können
+  present: [ peux, peux, peut, pouvons, pouvez, peuvent ]
+  passe: [ ai pu, as pu, a pu, avons pu, avez pu, ont pu ]
+parler:
+  inf: parler
+  de: sprechen
+  present: [ parle, parles, parle, parlons, parlez, parlent ]
+  note: "Regelmäßiges Verb auf -er: -e, -es, -e, -ons, -ez, -ent."
+  passe: [ ai parlé, as parlé, a parlé, avons parlé, avez parlé, ont parlé ]
+habiter:
+  inf: habiter
+  de: wohnen
+  present: [ habite, habites, habite, habitons, habitez, habitent ]
+  passe: [ ai habité, as habité, a habité, avons habité, avez habité, ont habité ]
+venir:
+  inf: venir
+  de: kommen
+  present: [ viens, viens, vient, venons, venez, viennent ]
+  passe: [ suis venu(e), es venu(e), est venu(e), sommes venu(e)s, êtes venu(e)(s), sont venu(e)s ]
+manger:
+  inf: manger
+  de: essen
+  present: [ mange, manges, mange, mangeons, mangez, mangent ]
+  passe: [ ai mangé, as mangé, a mangé, avons mangé, avez mangé, ont mangé ]
+  note: nous mangeons – das e bleibt, damit das g weich klingt.
+finir:
+  inf: finir
+  de: beenden
+  present: [ finis, finis, finit, finissons, finissez, finissent ]
+  passe: [ ai fini, as fini, a fini, avons fini, avez fini, ont fini ]
+  note: "Verben auf -ir wie finir: nous fin-iss-ons – das -iss- kommt im Plural dazu."
+aimer:
+  inf: aimer
+  de: lieben, mögen
+  present: [ aime, aimes, aime, aimons, aimez, aiment ]
+  passe: [ ai aimé, as aimé, a aimé, avons aimé, avez aimé, ont aimé ]
+  note: Regelmäßig auf -er. je → j’aime.
+travailler:
+  inf: travailler
+  de: arbeiten
+  present: [ travaille, travailles, travaille, travaillons, travaillez, travaillent ]
+  passe: [ ai travaillé, as travaillé, a travaillé, avons travaillé, avez travaillé, ont travaillé ]
+regarder:
+  inf: regarder
+  de: ansehen, schauen
+  present: [ regarde, regardes, regarde, regardons, regardez, regardent ]
+  passe: [ ai regardé, as regardé, a regardé, avons regardé, avez regardé, ont regardé ]
+acheter:
+  inf: acheter
+  de: kaufen
+  present: [ achète, achètes, achète, achetons, achetez, achètent ]
+  passe: [ ai acheté, as acheté, a acheté, avons acheté, avez acheté, ont acheté ]
+  note: Accent grave (è) überall außer bei nous und vous.
+devoir:
+  inf: devoir
+  de: müssen
+  present: [ dois, dois, doit, devons, devez, doivent ]
+  passe: [ ai dû, as dû, a dû, avons dû, avez dû, ont dû ]
+  note: "Nach devoir, pouvoir, vouloir folgt der Infinitiv: Je dois partir."
+savoir:
+  inf: savoir
+  de: wissen
+  present: [ sais, sais, sait, savons, savez, savent ]
+  passe: [ ai su, as su, a su, avons su, avez su, ont su ]
+voir:
+  inf: voir
+  de: sehen
+  present: [ vois, vois, voit, voyons, voyez, voient ]
+  passe: [ ai vu, as vu, a vu, avons vu, avez vu, ont vu ]
+dire:
+  inf: dire
+  de: sagen
+  present: [ dis, dis, dit, disons, dites, disent ]
+  passe: [ ai dit, as dit, a dit, avons dit, avez dit, ont dit ]
+  note: vous dites – wie vous faites und vous êtes.
+boire:
+  inf: boire
+  de: trinken
+  present: [ bois, bois, boit, buvons, buvez, boivent ]
+  passe: [ ai bu, as bu, a bu, avons bu, avez bu, ont bu ]
+partir:
+  inf: partir
+  de: abfahren, weggehen
+  present: [ pars, pars, part, partons, partez, partent ]
+  passe: [ suis parti(e), es parti(e), est parti(e), sommes parti(e)s, êtes parti(e)(s), sont parti(e)s ]
+  note: Passé composé mit être.
+sortir:
+  inf: sortir
+  de: ausgehen
+  present: [ sors, sors, sort, sortons, sortez, sortent ]
+  passe: [ suis sorti(e), es sorti(e), est sorti(e), sommes sorti(e)s, êtes sorti(e)(s), sont sorti(e)s ]
+  note: Passé composé mit être.
+dormir:
+  inf: dormir
+  de: schlafen
+  present: [ dors, dors, dort, dormons, dormez, dorment ]
+  passe: [ ai dormi, as dormi, a dormi, avons dormi, avez dormi, ont dormi ]
+lire:
+  inf: lire
+  de: lesen
+  present: [ lis, lis, lit, lisons, lisez, lisent ]
+  passe: [ ai lu, as lu, a lu, avons lu, avez lu, ont lu ]
+écrire:
+  inf: écrire
+  de: schreiben
+  present: [ écris, écris, écrit, écrivons, écrivez, écrivent ]
+  passe: [ ai écrit, as écrit, a écrit, avons écrit, avez écrit, ont écrit ]
+mettre:
+  inf: mettre
+  de: legen, anziehen
+  present: [ mets, mets, met, mettons, mettez, mettent ]
+  passe: [ ai mis, as mis, a mis, avons mis, avez mis, ont mis ]
+arriver:
+  inf: arriver
+  de: ankommen
+  present: [ arrive, arrives, arrive, arrivons, arrivez, arrivent ]
+  passe: [ suis arrivé(e), es arrivé(e), est arrivé(e), sommes arrivé(e)s, êtes arrivé(e)(s), sont arrivé(e)s ]
+  note: "Passé composé mit être (Bewegung: aller, venir, arriver, partir …)."
+rester:
+  inf: rester
+  de: bleiben
+  present: [ reste, restes, reste, restons, restez, restent ]
+  passe: [ suis resté(e), es resté(e), est resté(e), sommes resté(e)s, êtes resté(e)(s), sont resté(e)s ]
+  note: Passé composé mit être.
+se_lever:
+  inf: se lever
+  de: aufstehen
+  present: [ me lève, te lèves, se lève, nous levons, vous levez, se lèvent ]
+  passe: [ me suis levé(e), t'es levé(e), s'est levé(e), nous sommes levé(e)s, vous êtes levé(e)(s), se sont levé(e)s ]
+  note: "Reflexiv: das Pronomen (me, te, se …) steht vor dem Verb. Passé composé immer mit être."

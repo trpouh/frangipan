@@ -1,0 +1,61 @@
+id: 6
+unit: Au quotidien
+title: Au café
+topic: Bestellen · vouloir & prendre
+grammar:
+  - title: Teilungsartikel du, de la
+    trivia: "« Avoir du pain sur la planche » – wörtlich „Brot auf dem Brett haben“ – heißt: noch viel zu tun haben."
+    rule: Bei unbestimmten Mengen („etwas Brot“) braucht Französisch einen Artikel – Deutsch nicht. Nach einer Verneinung steht nur « de ».
+    table: [ [ maskulin, du pain ], [ feminin, de la confiture ], [ vor Vokal, de l'eau ], [ Plural, des croissants ], [ verneint, pas de sucre ] ]
+    examples: [ { fr: Je prends du café., de: Ich nehme Kaffee. }, { fr: Je ne prends pas de sucre., de: Ich nehme keinen Zucker. } ]
+  - title: Höflich bestellen
+    trivia: "Ein Café in Nizza wurde 2013 mit Preisen nach Höflichkeit bekannt: « Un café » kostete 7 €, « Bonjour, un café, s’il vous plaît » nur 1,40 €."
+    rule: "« Je veux » klingt fordernd. Besser: « Je voudrais … » (ich hätte gern) oder « Je prends … »."
+verbs: [ [ vouloir, present ], [ prendre, present ] ]
+vocab:
+  - { fr: le café, de: der Kaffee, deAlt: [ das Café ] }
+  - { fr: le thé, de: der Tee }
+  - { fr: l'eau, de: das Wasser, note: "Feminin: une eau minérale." }
+  - { fr: le croissant, de: das Croissant, deAlt: [ das Hörnchen ] }
+  - { fr: le pain, de: das Brot }
+  - { fr: le petit pain, de: das Brötchen }
+  - { fr: l'addition, de: die Rechnung, note: "Feminin: une addition." }
+  - { fr: le serveur, de: der Kellner }
+  - { fr: la carte, de: die Speisekarte, deAlt: [ die Karte ] }
+  - { fr: le verre, de: das Glas }
+  - { fr: le sucre, de: der Zucker }
+phrases:
+  - fr: Je voudrais un café, s'il vous plaît.
+    de: Ich hätte gern einen Kaffee, bitte.
+    deAlt: [ "Ich möchte einen Kaffee, bitte." ]
+    note: voudrais = Konditional von vouloir. Höflicher als « je veux ».
+  - { fr: "L'addition, s'il vous plaît.", de: "Die Rechnung, bitte." }
+  - { fr: Je prends un croissant., de: Ich nehme ein Croissant. }
+  - { fr: "Une table pour deux, s'il vous plaît.", de: "Einen Tisch für zwei, bitte." }
+  - { fr: Avec du sucre ?, de: Mit Zucker? }
+exercises:
+  - { type: listen, fr: "L'addition, s'il vous plaît.", de: "Die Rechnung, bitte.", distract: [ plat, l'édition, nous ] }
+  - type: cloze
+    text: Un café et deux croissants, ça fait ___ euros ___.
+    answers: [ [ sept ], [ cinquante ] ]
+    de: Ein Kaffee und zwei Croissants macht 7,50 €.
+    hint: 7,50 €
+    explain: "Bei Preisen sagt man die Cents einfach hinterher: sept euros cinquante."
+  - type: translate
+    dir: de-fr
+    src: Ich hätte gern einen Tee, bitte.
+    answers: [ "Je voudrais un thé, s'il vous plaît.", "Je voudrais un thé, s'il te plaît." ]
+  - { type: translate, dir: fr-de, src: Nous prenons deux cafés., answers: [ Wir nehmen zwei Kaffee., Wir nehmen zwei Kaffees. ] }
+  - { type: cloze, text: Vous ___ un dessert ?, answers: [ [ voulez, prenez ] ], de: Möchten Sie / Nehmen Sie ein Dessert? }
+  - { type: price }
+  - { type: listen, fr: Je prends un croissant et un café., de: Ich nehme ein Croissant und einen Kaffee., distract: [ prend, thé ] }
+  - type: cloze
+    text: Je prends ___ pain et ___ confiture.
+    answers: [ [ du ], [ de la ] ]
+    de: Ich nehme Brot und Marmelade.
+    explain: pain ist maskulin → du, confiture feminin → de la.
+  - { type: choose, prompt: Je ne prends pas ___ sucre., options: [ de, du, le ], answer: 0, explain: Nach der Verneinung wird du / de la zu de. }
+  - type: build
+    de: Wir möchten zwei Kaffee, bitte.
+    fr: Nous voudrions deux cafés, s'il vous plaît.
+    alt: [ "On voudrait deux cafés, s'il vous plaît." ]

@@ -1,0 +1,38 @@
+id: 11
+unit: Premiers pas
+kind: vocab
+title: Jours & mois
+topic: Wortschatz · Wochentage & Monate
+grammar:
+  - title: Klein geschrieben
+    trivia: "In den Wochentagen stecken Himmelskörper: lundi (Lune, Mond), mardi (Mars), mercredi (Merkur), jeudi (Jupiter), vendredi (Venus)."
+    rule: "Wochentage und Monate schreibt man klein. Ohne Artikel = dieser eine Tag, mit « le » = jedes Mal. Im Monat: en mai."
+    examples: [ { fr: Je viens lundi., de: Ich komme am Montag. }, { fr: Je travaille le lundi., de: Ich arbeite montags. }, { fr: en juillet, de: im Juli } ]
+vocab:
+  - { fr: lundi, de: Montag }
+  - { fr: mardi, de: Dienstag }
+  - { fr: mercredi, de: Mittwoch }
+  - { fr: jeudi, de: Donnerstag }
+  - { fr: vendredi, de: Freitag }
+  - { fr: samedi, de: Samstag, deAlt: [ Sonnabend ] }
+  - { fr: dimanche, de: Sonntag }
+  - { fr: la semaine, de: die Woche }
+  - { fr: le mois, de: der Monat }
+  - { fr: l'année, de: das Jahr, note: "Feminin. « an » bei Zählungen (vingt ans), « année » für den Zeitraum." }
+  - { fr: janvier, de: Januar, deAlt: [ Jänner ] }
+  - { fr: février, de: Februar }
+  - { fr: mars, de: März }
+  - { fr: avril, de: April }
+  - { fr: mai, de: Mai }
+  - { fr: juin, de: Juni }
+  - { fr: juillet, de: Juli }
+  - { fr: août, de: August, alt: [ aout ], note: "Gesprochen [ut]." }
+  - { fr: septembre, de: September }
+  - { fr: octobre, de: Oktober }
+  - { fr: novembre, de: November }
+  - { fr: décembre, de: Dezember }
+phrases:
+  - { fr: On est quel jour ?, de: Welcher Tag ist heute?, alt: [ Quel jour sommes-nous ? ] }
+  - { fr: "Aujourd’hui, on est lundi.", de: Heute ist Montag., alt: [ "Aujourd'hui, nous sommes lundi.", "Aujourd'hui, c'est lundi." ] }
+  - { fr: Mon anniversaire est en mai., de: Mein Geburtstag ist im Mai. }
+exercises: []

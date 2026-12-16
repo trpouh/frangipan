@@ -1,0 +1,72 @@
+id: 20
+unit: Mein Alltag
+title: Raconter
+topic: Erzählen · passé composé mit être
+verbs: [ [ partir, passe ], [ arriver, passe ], [ rester, passe ], [ venir, passe ], [ se_lever, passe ], [ voir, passe ] ]
+grammar:
+  - title: avoir oder être?
+    trivia: "Manche Verben können beides: « Je suis sorti » = Ich bin ausgegangen, aber « J’ai sorti la poubelle » = Ich habe den Müll rausgebracht."
+    rule: "être nehmen Verben, die eine Bewegung oder Veränderung ausdrücken – merk dir die Paare – und alle reflexiven Verben. Alles andere: avoir."
+    table:
+      - [ aller ↔ venir, gehen ↔ kommen ]
+      - [ arriver ↔ partir, ankommen ↔ abfahren ]
+      - [ entrer ↔ sortir, hinein ↔ hinaus ]
+      - [ monter ↔ descendre, hinauf ↔ hinunter ]
+      - [ naître ↔ mourir, geboren werden ↔ sterben ]
+      - [ rester · tomber, bleiben · fallen ]
+  - title: Angleichung
+    trivia: "Manchmal hört man die Endung doch: Bei mort → morte wird das t hörbar: « Il est mort », « Elle est morte »."
+    rule: "Mit être richtet sich das Partizip nach dem Subjekt: +e feminin, +s Plural. Gesprochen hört man es meist nicht."
+    table: [ [ il est parti, elle est partie ], [ ils sont partis, elles sont parties ] ]
+  - title: Reflexiv in der Vergangenheit
+    trivia: "Ein Detail, bei dem auch Franzosen zögern: « Elle s’est lavée », aber « Elle s’est lavé les mains » – ohne e, weil das Objekt erst danach kommt."
+    rule: Pronomen + être + Partizip.
+    examples: [ { fr: Je me suis levé tôt., de: Ich bin früh aufgestanden. }, { fr: Elle ne s’est pas levée., de: Sie ist nicht aufgestanden. } ]
+vocab:
+  - { fr: hier soir, de: gestern Abend }
+  - { fr: ce matin, de: heute Morgen, deAlt: [ heute früh ] }
+  - { fr: le week-end dernier, de: letztes Wochenende }
+  - { fr: il y a, de: vor (zeitlich), deAlt: [ vor, es gibt ], note: "il y a deux jours = vor zwei Tagen; sonst: es gibt." }
+  - { fr: avant, de: vorher, deAlt: [ vor ] }
+  - { fr: après, de: nachher, deAlt: [ nach, danach ] }
+  - { fr: l'ami, de: der Freund }
+  - { fr: l'amie, de: die Freundin }
+phrases:
+  - fr: Je suis parti à huit heures.
+    de: Ich bin um acht Uhr losgefahren.
+    alt: [ Je suis partie à huit heures. ]
+    deAlt: [ Ich bin um acht Uhr gegangen., Ich bin um 8 Uhr losgefahren. ]
+  - { fr: Nous sommes restés à la maison., de: Wir sind zu Hause geblieben., alt: [ Nous sommes restées à la maison., On est restés à la maison. ] }
+  - { fr: Ils sont arrivés hier soir., de: Sie sind gestern Abend angekommen. }
+  - { fr: Je ne suis pas sorti., de: Ich bin nicht ausgegangen., alt: [ Je ne suis pas sortie. ] }
+  - { fr: Il y a deux jours., de: Vor zwei Tagen. }
+exercises:
+  - type: cloze
+    text: Elle est ___ à huit heures.
+    answers: [ [ partie ] ]
+    de: Sie ist um acht Uhr losgefahren.
+    explain: "être → Angleichung: elle → partie."
+  - { type: cloze, text: Nous ___ ___ à la maison., answers: [ [ sommes ], [ restés, restées ] ], de: Wir sind zu Hause geblieben. }
+  - { type: choose, prompt: Elle ___ venue avec son ami., options: [ est, a ], answer: 0, explain: venir → être. }
+  - { type: choose, prompt: J'___ vu un film., options: [ ai, suis ], answer: 0, explain: voir ist keine Bewegung → avoir. }
+  - type: build
+    de: Sie (Plural) sind gestern angekommen.
+    fr: Ils sont arrivés hier.
+    alt: [ Elles sont arrivées hier., "Hier, ils sont arrivés." ]
+  - type: build
+    de: Ich bin nicht ausgegangen.
+    fr: Je ne suis pas sorti.
+    alt: [ Je ne suis pas sortie. ]
+    explain: ne … pas umschließt das Hilfsverb.
+  - { type: translate, dir: fr-de, src: Nous nous sommes levés tôt., answers: [ Wir sind früh aufgestanden. ] }
+  - { type: listen, fr: Ils sont arrivés hier soir., de: Sie sind gestern Abend angekommen., distract: [ partis, matin ] }
+  - type: translate
+    dir: de-fr
+    src: Vor zwei Tagen bin ich nach Paris gefahren.
+    answers:
+      - Il y a deux jours, je suis allé à Paris.
+      - Il y a deux jours, je suis allée à Paris.
+      - Je suis allé à Paris il y a deux jours.
+      - Je suis allée à Paris il y a deux jours.
+      - Il y a deux jours, je suis parti à Paris.
+      - Il y a deux jours, je suis partie à Paris.

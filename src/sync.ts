@@ -52,12 +52,14 @@ function saveMeta(p: Partial<Meta>) {
 // ---------- observable sync state for the UI ----------
 
 export interface SyncInfo {
+  /** false until the stored session has been checked – don't offer the login before that */
+  ready: boolean
   status: SyncStatus
   user: User | null
   error: string | null
   syncedAt: string | null
 }
-let info: SyncInfo = { status: supabase ? 'signed-out' : 'off', user: null, error: null, syncedAt: meta.syncedAt }
+let info: SyncInfo = { ready: false, status: supabase ? 'signed-out' : 'off', user: null, error: null, syncedAt: meta.syncedAt }
 const listeners = new Set<() => void>()
 function setInfo(p: Partial<SyncInfo>) {
   info = { ...info, ...p }
@@ -177,7 +179,7 @@ function flush() {
 async function onUser(next: User | null) {
   const prev = user
   user = next
-  setInfo({ user: next })
+  setInfo({ user: next, ready: true })
   if (!next) {
     setInfo({ status: supabase ? 'signed-out' : 'off' })
     return
@@ -197,7 +199,7 @@ async function onUser(next: User | null) {
   await sync()
 }
 
-/** Email + password login. There is no sign-up in the app: the single user is created in the Supabase dashboard. */
+/** Email + password login. There is no sign-up in the app: users are created in the Supabase dashboard. */
 export async function signIn(email: string, password: string) {
   if (!supabase) throw new Error('Cloud-Sync ist nicht konfiguriert')
   const { error } = await supabase.auth.signInWithPassword({ email, password })

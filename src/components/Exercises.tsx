@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { Exercise } from '../data/types'
-import { LESSONS } from '../data/lessons'
+import type { Exercise, LangId } from '../data/types'
+import { course } from '../course'
 import { check, shuffle, tokenize, type Verdict } from '../lib/check'
-import { formatNumber, formatPrice, frenchNumber, frenchPrice, frenchTime } from '../lib/numbers'
+import { formatNumber, formatPrice } from '../lib/numbers'
 import { countAnswer, resetCombo } from '../lib/combo'
 import { speak } from '../lib/speech'
 import { addMistake, getState, logExercise } from '../store'
@@ -101,7 +101,7 @@ function MistakeButton({ onSave }: { onSave: () => void }) {
 
 // ---------------- Listen ----------------
 
-/** Listening dictation – or, with `build`, assembling the French sentence for a German one. */
+/** Listening dictation – or, with `build`, assembling the sentence for a German one. */
 function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' }>; onDone: Done; build?: Extract<Exercise, { type: 'build' }> }) {
   const words = useMemo(() => tokenize(ex.fr), [ex.fr])
   const solutions = build ? [build.fr, ...(build.alt ?? [])] : [ex.fr]
@@ -140,7 +140,7 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
       <div className="ex">
         {build ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div className="eyebrow blue">Satz bauen · DE → FR</div>
+            <div className="eyebrow blue">Satz bauen · DE → {course().code}</div>
             <h2 className="title" style={{ fontSize: 26, lineHeight: '32px' }}>{build.de}</h2>
           </div>
         ) : (
@@ -154,7 +154,7 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
             <TypedResult typed={result.input} solution={check(result.input, solutions).best} verdict={result.verdict} />
           </div>
         ) : typing ? (
-          <TypeInput value={typed} onChange={setTyped} onSubmit={submit} placeholder="Auf Französisch tippen …" />
+          <TypeInput value={typed} onChange={setTyped} onSubmit={submit} placeholder={`Auf ${course().name} tippen …`} />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
             <div className="answer-line">
@@ -194,11 +194,12 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
   )
 }
 
-let WORD_POOL: string[] | null = null
+const WORD_POOL: Partial<Record<LangId, string[]>> = {}
 function autoDistract(words: string[], n: number) {
-  WORD_POOL ??= [...new Set(LESSONS.flatMap((l) => l.phrases.flatMap((p) => tokenize(p.fr))))]
+  const c = course()
+  const pool = (WORD_POOL[c.id] ??= [...new Set(c.lessons.flatMap((l) => l.phrases.flatMap((p) => tokenize(p.fr))))])
   const have = new Set(words.map((w) => w.toLowerCase()))
-  return shuffle(WORD_POOL.filter((w) => !have.has(w.toLowerCase()))).slice(0, n)
+  return shuffle(pool.filter((w) => !have.has(w.toLowerCase()))).slice(0, n)
 }
 
 // ---------------- Cloze ----------------
@@ -256,7 +257,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
         </div>
         {!res && (
           <div className="accents">
-            {['é', 'è', 'ê', 'à', 'ç', 'ô', 'î', 'û'].map((a) => (
+            {course().clozeAccents.map((a) => (
               <button key={a} onMouseDown={(e) => e.preventDefault()} onClick={() => {
                 const el = document.activeElement as HTMLInputElement | null
                 const idx = el?.tagName === 'INPUT' ? [...document.querySelectorAll('.cloze input')].indexOf(el) : 0
@@ -313,7 +314,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
     <>
       <div className="ex" style={{ gap: 24 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div className="eyebrow blue">Übersetzen · {toFr ? 'DE → FR' : 'FR → DE'}</div>
+          <div className="eyebrow blue">Übersetzen · {toFr ? `DE → ${course().code}` : `${course().code} → DE`}</div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
             <h2 className="title" style={{ fontSize: 28, lineHeight: '34px', flex: 1 }}>{ex.src}</h2>
             {!toFr && <SpeakButton text={ex.src} auto />}
@@ -328,9 +329,9 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
           <TypedResult typed={val} solution={res.best} verdict={res.verdict} />
         ) : (
           <div className="textbox">
-            <div className="small faint" style={{ fontWeight: 600 }}>{toFr ? 'Auf Französisch' : 'Auf Deutsch'}</div>
+            <div className="small faint" style={{ fontWeight: 600 }}>{toFr ? `Auf ${course().name}` : 'Auf Deutsch'}</div>
             <textarea
-              autoFocus value={val} lang={toFr ? 'fr' : 'de'}
+              autoFocus value={val} lang={toFr ? course().id : 'de'}
               autoCapitalize="sentences" autoCorrect="off" spellCheck={false}
               placeholder="Übersetzung tippen …"
               onChange={(e) => setVal(e.target.value)}
@@ -345,7 +346,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
         )}
         {!res && toFr && (
           <div className="accents">
-            {['é', 'è', 'ê', 'à', 'ç', 'ù', 'î', 'ô', 'œ'].map((a) => (
+            {course().accents.map((a) => (
               <button key={a} onMouseDown={(e) => e.preventDefault()} onClick={() => setVal(val + a)}>{a}</button>
             ))}
           </div>
@@ -435,16 +436,17 @@ const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1)
 
 function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'price' | 'time' }>; onDone: Done }) {
   const task = useMemo(() => {
+    const co = course()
     if (ex.type === 'number') {
       const n = rnd(ex.min, ex.max)
-      return { say: frenchNumber(n), expect: String(n), shown: formatNumber(n), eyebrow: 'Zahlen hören', title: 'Welche Zahl hörst du?', ph: ex.max >= 1000 ? 'z. B. 1 500' : 'z. B. 17' }
+      return { say: co.number(n), words: co.number(n), expect: String(n), shown: formatNumber(n), eyebrow: 'Zahlen hören', title: 'Welche Zahl hörst du?', ph: ex.max >= 1000 ? 'z. B. 1 500' : 'z. B. 17' }
     }
     if (ex.type === 'price') {
       const c = rnd(1, ex.max ?? 30) * 100 + PRICE_CENTS[rnd(0, PRICE_CENTS.length - 1)]
-      return { say: `Ça fait ${frenchPrice(c)}.`, expect: String(c), shown: formatPrice(c), eyebrow: 'Preise hören', title: 'Wie viel kostet es?', ph: 'z. B. 7,50' }
+      return { say: co.priceSentence(c), words: co.price(c), expect: String(c), shown: formatPrice(c), eyebrow: 'Preise hören', title: 'Wie viel kostet es?', ph: 'z. B. 7,50' }
     }
     const h = rnd(1, 23), m = MINUTES[rnd(0, MINUTES.length - 1)]
-    return { say: `Il est ${frenchTime(h, m)}.`, expect: `${h}:${String(m).padStart(2, '0')}`, shown: `${h}:${String(m).padStart(2, '0')}`, eyebrow: 'Uhrzeit hören', title: 'Wie spät ist es?', ph: 'z. B. 8:15' }
+    return { say: co.timeSentence!(h, m), words: co.time!(h, m), expect: `${h}:${String(m).padStart(2, '0')}`, shown: `${h}:${String(m).padStart(2, '0')}`, eyebrow: 'Uhrzeit hören', title: 'Wie spät ist es?', ph: 'z. B. 8:15' }
   }, [ex])
   const [val, setVal] = useState('')
   const [ok, setOk] = useState<boolean | null>(null)
@@ -482,7 +484,7 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
       </div>
       {ok !== null ? (
         <FeedbackSheet ok={ok} revealed={revealed} onHide={() => { setRevealed(false); setOk(null) }} title={ok ? praise() : almost()} onNext={() => onDone(ok && !p.peeked)}>
-          <p className="sol"><b>{task.shown}</b> = {task.say.replace(/^Ça fait |^Il est |\.$/g, '')}</p>
+          <p className="sol"><b>{task.shown}</b> = {task.words}</p>
         </FeedbackSheet>
       ) : (
         <Footer disabled={!val.trim()} onCheck={submit} onReveal={reveal} />

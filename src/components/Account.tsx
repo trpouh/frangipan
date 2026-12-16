@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { signIn, signOut, syncNow, useSync, type SyncStatus } from '../sync'
+import { openLogin, skipLogin } from './LoginSheet'
+import { signOut, syncNow, useSync, type SyncStatus } from '../sync'
 
 const LABEL: Record<SyncStatus, string> = {
   off: '',
@@ -12,11 +13,9 @@ const LABEL: Record<SyncStatus, string> = {
 
 const time = (iso: string) => new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })
 
-/** Sign-in (email + password) and sync status. Hidden when Supabase isn't configured. */
+/** Account and sync status; the login itself is in LoginSheet. Hidden when Supabase isn't configured. */
 export default function Account() {
   const { status, user, error, syncedAt } = useSync()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
 
@@ -40,7 +39,7 @@ export default function Account() {
         <div className="eyebrow">Konto</div>
         <div className="setting">
           <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.email}</span>
-          <button className="btn soft sm" style={{ width: 'auto', padding: '8px 12px' }} onClick={() => run(signOut)} disabled={busy}>
+          <button className="btn soft sm" style={{ width: 'auto', padding: '8px 12px' }} onClick={() => { skipLogin(); void run(signOut) }} disabled={busy}>
             Abmelden
           </button>
         </div>
@@ -66,24 +65,7 @@ export default function Account() {
       <p className="small muted" style={{ margin: 0, lineHeight: '18px' }}>
         Melde dich an, um deinen Fortschritt in der Cloud zu speichern und auf allen Geräten zu nutzen.
       </p>
-      <form
-        style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
-        onSubmit={(e) => {
-          e.preventDefault()
-          void run(() => signIn(email.trim(), password))
-        }}
-      >
-        <div className="field">
-          <label htmlFor="acc-email">E-Mail</label>
-          <input id="acc-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor="acc-password">Passwort</label>
-          <input id="acc-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        </div>
-        <button className="btn primary sm" disabled={busy || !email.includes('@') || !password}>Anmelden</button>
-      </form>
-      {msg && <div className="small" style={{ color: 'var(--red)' }}>{msg}</div>}
+      <button className="btn primary sm" onClick={openLogin}>Anmelden</button>
     </div>
   )
 }

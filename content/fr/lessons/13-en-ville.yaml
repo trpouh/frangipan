@@ -1,0 +1,30 @@
+id: 13
+unit: Unterwegs
+kind: vocab
+title: En ville
+topic: Wortschatz · Stadt & Wegbeschreibung
+vocab:
+  - { fr: la rue, de: die Straße }
+  - { fr: la place, de: der Platz }
+  - { fr: la boulangerie, de: die Bäckerei }
+  - { fr: la pharmacie, de: die Apotheke }
+  - { fr: le supermarché, de: der Supermarkt }
+  - { fr: la banque, de: die Bank }
+  - { fr: la poste, de: die Post }
+  - { fr: l'hôpital, de: das Krankenhaus, deAlt: [ das Spital ] }
+  - { fr: l'école, de: die Schule }
+  - { fr: le magasin, de: das Geschäft, deAlt: [ der Laden ] }
+  - { fr: le marché, de: der Markt }
+  - { fr: le parc, de: der Park }
+  - { fr: à gauche, de: links }
+  - { fr: à droite, de: rechts }
+  - { fr: tout droit, de: geradeaus }
+  - { fr: près de, de: in der Nähe von, deAlt: [ nahe bei ] }
+  - { fr: loin, de: weit, deAlt: [ weit weg ] }
+phrases:
+  - { fr: Où est la pharmacie ?, de: Wo ist die Apotheke? }
+  - { fr: C'est à gauche., de: Das ist links., deAlt: [ Es ist links. ] }
+  - { fr: Allez tout droit., de: Gehen Sie geradeaus. }
+  - { fr: C'est loin d'ici ?, de: Ist es weit von hier?, alt: [ C'est loin ? ] }
+  - { fr: La banque est près de la gare., de: Die Bank ist in der Nähe vom Bahnhof., deAlt: [ Die Bank ist in der Nähe des Bahnhofs. ] }
+exercises: []

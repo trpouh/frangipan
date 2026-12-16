@@ -1,0 +1,100 @@
+id: 15
+unit: Mein Alltag
+title: Les grands nombres
+topic: Zahlen 100 bis 1 000 000 · Jahre & Preise
+numbers: [ 100, 1000000 ]
+numberCards:
+  - 100
+  - 101
+  - 150
+  - 200
+  - 201
+  - 250
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+  - 800
+  - 900
+  - 999
+  - 1000
+  - 1001
+  - 1200
+  - 1500
+  - 1995
+  - 2000
+  - 2026
+  - 5000
+  - 10000
+  - 20000
+  - 80000
+  - 100000
+  - 200000
+  - 500000
+  - 1000000
+  - 2000000
+grammar:
+  - title: Hunderter & Tausender
+    trivia: Das Gebäck mille-feuille heißt „tausend Blätter“ – wegen der vielen dünnen Teigschichten.
+    rule: "« cent » bekommt nur ein -s, wenn nichts mehr folgt. « mille » ist unveränderlich. « million » ist ein Nomen: deux millions, mit « de » davor."
+    table:
+      - [ 100 · 101, cent · cent un ]
+      - [ 200 · 201, deux cents · deux cent un ]
+      - [ 1 000 · 2 000, mille · deux mille ]
+      - [ 1 500, mille cinq cents ]
+      - [ 1 000 000, un million ]
+      - [ 2 000 000, deux millions ]
+  - title: Jahreszahlen
+    trivia: Für Jahre vor 2000 hörst du manchmal auch « dix-neuf cent … ». Das ist nicht falsch, klingt heute aber etwas älter.
+    rule: "Jahre liest man als ganze Zahl – nicht „neunzehnhundert“. Im Jahr: en 2026."
+    examples: [ { fr: en mille neuf cent quatre-vingt-quinze, de: "1995" }, { fr: en deux mille vingt-six, de: "2026" } ]
+  - title: Schreibweise
+    trivia: "Abstände gibt es auch vor Satzzeichen: Vor ? ! : und ; steht im Französischen ein Leerzeichen. Ça va ?"
+    rule: Tausender trennt man mit einem Leerzeichen (1 500), das Komma ist das Dezimalzeichen (2,50 €).
+vocab:
+  - { fr: cent, de: hundert }
+  - { fr: mille, de: tausend }
+  - { fr: un million, de: eine Million }
+  - { fr: un milliard, de: eine Milliarde }
+  - { fr: la moitié, de: die Hälfte }
+  - { fr: le chiffre, de: die Ziffer }
+  - { fr: environ, de: ungefähr, deAlt: [ etwa, circa ] }
+  - { fr: plus de, de: mehr als }
+  - { fr: moins de, de: weniger als }
+  - { fr: l'habitant, de: der Einwohner }
+phrases:
+  - fr: Paris a environ deux millions d'habitants.
+    de: Paris hat ungefähr zwei Millionen Einwohner.
+    note: "million ist ein Nomen: deux millions d’habitants."
+  - fr: Je suis né en mille neuf cent quatre-vingt-quinze.
+    de: Ich bin 1995 geboren.
+    alt: [ Je suis née en mille neuf cent quatre-vingt-quinze. ]
+    deAlt: [ Ich bin neunzehnhundertfünfundneunzig geboren. ]
+  - fr: Ça coûte mille deux cents euros.
+    de: Das kostet 1 200 Euro.
+    alt: [ Ça coûte douze cents euros. ]
+    deAlt: [ Das kostet tausendzweihundert Euro., Das kostet 1200 Euro. ]
+exercises:
+  - { type: number, min: 100, max: 999 }
+  - type: choose
+    prompt: Wie schreibt man 200?
+    options: [ deux cents, deux cent, deux-cent ]
+    answer: 0
+    explain: "cent bekommt ein -s, wenn nichts folgt: deux cents – aber deux cent un."
+  - { type: number, min: 1000, max: 9999 }
+  - type: cloze
+    text: Ça coûte deux ___ euros.
+    answers: [ [ mille ] ]
+    de: Das kostet 2 000 Euro.
+    hint: 2 000 €
+    explain: mille ist unveränderlich – nie « milles ».
+  - { type: number, min: 1950, max: 2030 }
+  - { type: price, max: 1500 }
+  - { type: choose, prompt: « trois cent mille » =, options: [ 300 000, 3 100 000, 30 000 ], answer: 0, speak: trois cent mille }
+  - { type: number, min: 10000, max: 999999 }
+  - type: translate
+    dir: de-fr
+    src: Das kostet 1 200 Euro.
+    answers: [ Ça coûte mille deux cents euros., Ça coûte douze cents euros., Ça fait mille deux cents euros. ]
+  - { type: number, min: 1000000, max: 20000000 }

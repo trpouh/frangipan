@@ -3,11 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import { diff, markTyped, type Verdict } from '../lib/check'
 import { comboWithCurrent, isMilestone, resetCombo } from '../lib/combo'
 import { speak } from '../lib/speech'
+import { course } from '../course'
 import { getState } from '../store'
 import { useBurst } from './Almond'
 import { Bolt, Check, Close, Eye, EyeOff, Speaker } from './Icons'
-
-export const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'î', 'ô', 'œ', '’']
 
 export function SessionHeader({ done, total, label, onClose }: { done: number; total: number; label?: string; onClose?: () => void }) {
   const nav = useNavigate()
@@ -84,7 +83,7 @@ export function TypeInput({
           autoCorrect="off"
           autoComplete="off"
           spellCheck={false}
-          lang="fr"
+          lang={course().id}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
@@ -97,7 +96,7 @@ export function TypeInput({
       {actions}
       {accents && !numeric && (
         <div className="accents">
-          {ACCENTS.map((a) => (
+          {course().accents.map((a) => (
             <button key={a} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(a)}>
               {a}
             </button>
@@ -163,7 +162,7 @@ export function FeedbackSheet({ ok, revealed, title, children, onNext, onHide, e
     <div className={`sheet ${revealed ? 'shown' : ok ? 'ok' : 'bad'}`}>
       <div className="head" ref={head}>
         <div className="badge">{revealed ? <Eye size={20} color="#fff" /> : ok ? <Check size={18} /> : <Close size={16} color="#fff" />}</div>
-        <h3>{revealed ? 'La solution' : title}</h3>
+        <h3>{revealed ? course().text.solution : title}</h3>
         {milestone && <span className="combo"><Bolt /> {combo} am Stück</span>}
         {revealed && onHide && (
           <button className="link-btn" style={{ marginLeft: 'auto' }} aria-label="Lösung verbergen" onClick={onHide}><EyeOff size={20} /> Verbergen</button>
@@ -181,10 +180,9 @@ export function FeedbackSheet({ ok, revealed, title, children, onNext, onHide, e
   )
 }
 
-const PRAISE = ['Parfait !', 'Très bien !', 'Super !', 'Bravo !', 'Exactement !']
-const ALMOST = ['Presque !', 'Pas tout à fait…', 'Oups !']
-export const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)]
-export const almost = () => ALMOST[Math.floor(Math.random() * ALMOST.length)]
+const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)]
+export const praise = () => pick(course().text.praise)
+export const almost = () => pick(course().text.almost)
 
 export function PageHead({ eyebrow, title, sub, right }: { eyebrow: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
   return (

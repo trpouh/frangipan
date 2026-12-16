@@ -1,11 +1,11 @@
-# Frangipan – Französisch lernen
+# Frangipan – Französisch und Spanisch lernen
 
-Mobile Web-App zum Französischlernen (DE ⇄ FR): Lektionen, Anki-Karten mit Spaced Repetition
+Mobile Web-App zum Sprachenlernen (DE ⇄ FR, DE ⇄ ES): Lektionen, Anki-Karten mit Spaced Repetition
 (Aufdecken **oder** Tippen), Konjugation, Zahlen, Hören, Lückentexte und Übersetzen.
 
 - React + TypeScript + Vite, deployt als statische Single-Page-App auf **Cloudflare Workers**
-- Fortschritt liegt im `localStorage`; mit Login (E-Mail + Passwort, ein einziger Nutzer) wird er in **Supabase** gespeichert und zwischen Geräten synchronisiert
-- Aussprache über die Web-Speech-API des Browsers (französische Stimme)
+- Fortschritt liegt im `localStorage`; mit Login (E-Mail + Passwort) wird er in **Supabase** gespeichert und zwischen Geräten synchronisiert
+- Aussprache über die Web-Speech-API des Browsers (Stimme der gewählten Sprache)
 
 ## Entwicklung
 
@@ -37,7 +37,7 @@ cp .env.example .env                 # URL + Publishable Key eintragen
 
 Im Supabase-Dashboard:
 - *Authentication → Users → Add user → Create new user*: E-Mail + Passwort, **Auto Confirm User** anhaken (es wird keine Mail verschickt)
-- *Authentication → Sign In / Providers*: **Allow new users to sign up** ausschalten (die App hat keine Registrierung; so kann sich niemand sonst anlegen)
+- *Authentication → Sign In / Providers*: **Allow new users to sign up** ausschalten (die App hat keine Registrierung; Nutzer werden hier angelegt)
 
 Auf dem iPhone: App vom Home-Bildschirm öffnen und dort einmal anmelden – die Home-Bildschirm-App hat einen eigenen Speicher (getrennt von Safari) und bleibt danach angemeldet.
 
@@ -47,7 +47,22 @@ Sync: `src/sync.ts` (versioniertes Speichern über `save_progress()`, bei Konfli
 
 ## Inhalte erweitern
 
-- Lektionen: `src/data/lessons.ts` (Wörter, Phrasen, Verben, Übungen)
-- Verben & Konjugationstabellen: `src/data/verbs.ts`
-- Karten werden automatisch aus den Lektionen erzeugt (`src/data/cards.ts`) und beim
-  Abschließen einer Lektion in die Decks übernommen.
+Alle Kursinhalte sind YAML-Dateien, für eine neue Lektion ist kein TypeScript nötig:
+
+```
+content/fr/lessons/01-bonjour.yaml …   Lektionen – die Dateinamen bestimmen die Reihenfolge
+content/fr/verbs.yaml                  Konjugationstabellen
+content/fr/everyday.yaml               Alltagssätze für „Sätze“ (nur Französisch)
+content/es/…                           dasselbe für Spanisch
+```
+
+Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder Änderung neu. Fehler (fehlende
+Übersetzung, Tippfehler im Feldnamen, falsche Anzahl Lücken …) brechen Build und Deploy mit Datei und Stelle ab.
+
+- **`id` nie ändern**: Daran hängt der gespeicherte Fortschritt. Neue Lektionen bekommen eine neue Nummer (1–999).
+- **Wörter und Phrasen**: Der fremdsprachige Text ist zugleich die Karten-ID. Wer ihn ändert, setzt den Fortschritt
+  dieser Karte zurück; `de`, `alt`, `deAlt` und `note` sind frei änderbar. Für Französisch prüft das
+  `src/lib/course.test.ts` gegen `src/lib/fixtures/fr-card-ids.json`.
+- Texte mit Komma, Doppelpunkt, `?` am Anfang oder nur aus Ziffern in Anführungszeichen setzen.
+- Karten entstehen automatisch aus den Lektionen (`src/data/cards.ts`).
+- Im Code (`src/course.ts`) steht nur, was Sprachlogik ist: Zahlwörter, Stimme, Akzenttasten, kurze Texte.

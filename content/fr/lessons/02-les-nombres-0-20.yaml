@@ -1,0 +1,35 @@
+id: 2
+unit: Premiers pas
+title: Les nombres 0–20
+topic: Zahlen · Hören & Schreiben
+grammar:
+  - title: Alter mit avoir
+    trivia: "Auch Spanisch und Italienisch „haben“ ihr Alter: tengo 20 años, ho 20 anni."
+    rule: "Auf Französisch „hat“ man sein Alter: avoir + Zahl + ans. Das Wort « ans » darf nie fehlen."
+    examples: [ { fr: J'ai dix-neuf ans., de: Ich bin 19. }, { fr: Elle a douze ans., de: Sie ist 12. } ]
+  - title: Stolpersteine 11–19
+    trivia: "onze bis seize stammen direkt aus dem Latein (undecim … sedecim). Erst ab 17 wurde neu gebaut: zehn-sieben."
+    rule: "11–16 sind eigene Wörter, ab 17 wird zusammengesetzt: dix + sept."
+    table: [ [ 11 · 12 · 13, onze · douze · treize ], [ 14 · 15 · 16, quatorze · quinze · seize ], [ 17 · 18 · 19, dix-sept · dix-huit · dix-neuf ] ]
+numbers: [ 0, 20 ]
+vocab:
+  - { fr: le nombre, de: die Zahl }
+  - { fr: compter, de: zählen }
+  - { fr: combien, de: wie viel, deAlt: [ wie viele ] }
+  - { fr: l'âge, de: das Alter, note: "Maskulin: un âge." }
+  - { fr: l'an, de: das Jahr, note: "Bei Altersangaben: vingt ans." }
+phrases:
+  - fr: J'ai vingt ans.
+    de: Ich bin zwanzig Jahre alt.
+    deAlt: [ Ich bin 20 Jahre alt., Ich bin 20. ]
+    note: "Alter mit avoir: « j’ai … ans », nie « je suis … »."
+  - { fr: Quel âge as-tu ?, de: Wie alt bist du?, alt: [ Tu as quel âge ?, Quel âge tu as ? ] }
+  - { fr: Combien ça coûte ?, de: Wie viel kostet das?, alt: [ Ça coûte combien ? ] }
+exercises:
+  - { type: number, min: 0, max: 20 }
+  - { type: number, min: 0, max: 20 }
+  - { type: cloze, text: J'ai ___ ans., answers: [ [ vingt ] ], de: Ich bin 20 Jahre alt. }
+  - { type: number, min: 11, max: 20 }
+  - { type: translate, dir: de-fr, src: Wie alt bist du?, answers: [ Quel âge as-tu ?, Tu as quel âge ?, Quel âge tu as ? ] }
+  - { type: choose, prompt: Welche Zahl ist « seize » ?, options: [ "6", "16", "17" ], answer: 1, speak: seize }
+  - { type: number, min: 0, max: 20 }

@@ -1,0 +1,31 @@
+id: 12
+unit: Au quotidien
+kind: vocab
+title: Manger & boire
+topic: Wortschatz · Lebensmittel & Getränke
+vocab:
+  - { fr: la pomme, de: der Apfel }
+  - { fr: la banane, de: die Banane }
+  - { fr: la tomate, de: die Tomate }
+  - { fr: la pomme de terre, de: die Kartoffel, deAlt: [ der Erdapfel ], note: Wörtlich „Erdapfel“. }
+  - { fr: les légumes, de: das Gemüse }
+  - { fr: les fruits, de: das Obst }
+  - { fr: la viande, de: das Fleisch }
+  - { fr: le poulet, de: das Hähnchen, deAlt: [ das Huhn ] }
+  - { fr: le poisson, de: der Fisch }
+  - { fr: le fromage, de: der Käse }
+  - { fr: l'œuf, de: das Ei, alt: [ l'oeuf ] }
+  - { fr: le lait, de: die Milch }
+  - { fr: le beurre, de: die Butter }
+  - { fr: la confiture, de: die Marmelade, deAlt: [ die Konfitüre ] }
+  - { fr: le riz, de: der Reis }
+  - { fr: le jus, de: der Saft }
+  - { fr: le vin, de: der Wein }
+  - { fr: la bière, de: das Bier }
+phrases:
+  - { fr: J'ai faim., de: Ich habe Hunger. }
+  - { fr: J'ai soif., de: Ich habe Durst. }
+  - { fr: C'est délicieux !, de: Das ist köstlich!, deAlt: [ Das ist lecker! ] }
+  - { fr: Bon appétit !, de: Guten Appetit!, deAlt: [ Mahlzeit! ] }
+  - { fr: Je ne mange pas de viande., de: Ich esse kein Fleisch., note: "Nach der Verneinung: de statt de la." }
+exercises: []

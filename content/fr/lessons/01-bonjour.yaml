@@ -1,0 +1,52 @@
+id: 1
+unit: Premiers pas
+title: Bonjour !
+topic: Begrüßen, vorstellen, danke sagen
+grammar:
+  - title: tu oder vous?
+    trivia: "Für beides gibt es eigene Verben: tutoyer (duzen) und vouvoyer (siezen). In der Französischen Revolution sollte sogar jeder jeden duzen – durchgesetzt hat es sich nicht."
+    rule: « tu » für Freunde, Familie und Kinder. « vous » für Fremde, im Geschäft – und immer für mehrere Personen.
+    examples: [ { fr: Comment tu t’appelles ?, de: Wie heißt du? }, { fr: Comment vous appelez-vous ?, de: Wie heißen Sie? } ]
+  - title: Fragen stellen
+    trivia: « Est-ce que » heißt wörtlich „Ist es, dass …“. Und bei « Parle-t-il français ? » steht das t nur da, damit es sich flüssiger spricht.
+    rule: "Im Alltag reicht die Stimme: Aussagesatz + Frageton. Neutral: « Est-ce que » davor. Formell: Verb und Pronomen tauschen (mit Bindestrich)."
+    examples:
+      - { fr: Tu parles français ?, de: Sprichst du Französisch? (Alltag) }
+      - { fr: Est-ce que tu parles français ?, de: (neutral) }
+      - { fr: Parles-tu français ?, de: (formell) }
+vocab:
+  - { fr: bonjour, de: guten Tag, deAlt: [ hallo, guten Morgen ] }
+  - { fr: salut, de: hallo, deAlt: [ hi, tschüss ], note: Locker unter Freunden – zur Begrüßung und zum Abschied. }
+  - { fr: au revoir, de: auf Wiedersehen, deAlt: [ tschüss ] }
+  - { fr: bonsoir, de: guten Abend }
+  - { fr: merci, de: danke }
+  - { fr: s'il vous plaît, de: bitte (Sie), deAlt: [ bitte ], note: "Höflich, zu Fremden oder mehreren Personen." }
+  - { fr: s'il te plaît, de: bitte (du), deAlt: [ bitte ] }
+  - { fr: oui, de: ja }
+  - { fr: non, de: nein }
+  - { fr: pardon, de: Entschuldigung, deAlt: [ Verzeihung ] }
+phrases:
+  - { fr: Ça va ?, de: Wie geht's?, deAlt: [ Wie geht es dir?, Alles gut? ] }
+  - { fr: "Ça va bien, merci.", de: "Mir geht's gut, danke.", deAlt: [ "Es geht mir gut, danke.", "Gut, danke." ] }
+  - { fr: Je m'appelle Paul., de: Ich heiße Paul. }
+  - { fr: Comment tu t'appelles ?, de: Wie heißt du?, alt: [ Tu t'appelles comment ?, Comment t'appelles-tu ? ] }
+  - fr: Enchanté !
+    de: Freut mich!
+    alt: [ Enchantée ! ]
+    deAlt: [ Sehr erfreut! ]
+    note: Als Frau schreibt man « enchantée » – gesprochen gleich.
+  - { fr: De rien., de: Gern geschehen., deAlt: [ Keine Ursache., Bitte. ] }
+exercises:
+  - { type: listen, fr: "Bonjour, ça va ?", de: "Hallo, wie geht's?", distract: [ bonsoir, vas ] }
+  - { type: cloze, text: Je m'___ Paul., answers: [ [ appelle ] ], de: Ich heiße Paul. }
+  - { type: choose, prompt: Wie sagt man „Gern geschehen“?, options: [ De rien., Pardon., Merci. ], answer: 0 }
+  - { type: translate, dir: fr-de, src: "Merci, au revoir !", answers: [ "Danke, auf Wiedersehen!", "Danke, tschüss!" ] }
+  - { type: translate, dir: de-fr, src: Wie heißt du?, answers: [ Comment tu t'appelles ?, Tu t'appelles comment ?, Comment t'appelles-tu ? ] }
+  - { type: listen, fr: "Ça va bien, merci.", de: "Mir geht's gut, danke.", distract: [ vas, mercredi ] }
+  - { type: cloze, text: Merci ! – De ___., answers: [ [ rien ] ], de: Danke! – Gern geschehen. }
+  - { type: build, de: "Hallo, ich heiße Paul. Und du?", fr: "Bonjour, je m'appelle Paul. Et toi ?", alt: [ "Salut, je m'appelle Paul. Et toi ?" ] }
+  - type: choose
+    prompt: Du sprichst eine fremde Dame an. Was sagst du?
+    options: [ Comment vous appelez-vous ?, Comment tu t'appelles ? ]
+    answer: 0
+    explain: "Fremde siezt man: vous."

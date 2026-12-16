@@ -7,6 +7,10 @@ import Review from './screens/Review'
 import Practice from './screens/Practice'
 import Cards, { DeckDetail } from './screens/Cards'
 import Progress from './screens/Progress'
+import Start from './screens/Start'
+import LoginSheet from './components/LoginSheet'
+import { setLang, useLang } from './course'
+import { inferLang, useAppState } from './store'
 import { TabBook, TabCards, TabHome, TabStats } from './components/Icons'
 
 const DesignSheet = lazy(() => import('./screens/DesignSheet'))
@@ -29,11 +33,23 @@ function TabBar() {
 
 export default function App() {
   const { pathname } = useLocation()
+  const lang = useLang()
+  const state = useAppState()
+  // devices from before there was a choice: continue with the course that has progress
+  const known = lang ? null : inferLang(state)
+  useEffect(() => {
+    if (known) setLang(known)
+  }, [known])
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+  if (!lang) {
+    if (known) return null
+    return <div className="app"><Start /><LoginSheet auto={false} /></div>
+  }
+  // key: every screen starts fresh in the other language
   return (
-    <div className="app">
+    <div className="app" key={lang}>
       <Routes>
         <Route path="/" element={<Today />} />
         <Route path="/lektionen" element={<Lessons />} />
@@ -47,6 +63,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <TabBar />
+      <LoginSheet auto={pathname === '/'} />
     </div>
   )
 }

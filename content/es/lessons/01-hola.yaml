@@ -1,0 +1,46 @@
+id: 1
+unit: Primeros pasos
+title: ¡Hola!
+topic: Begrüßen, vorstellen, danke sagen
+grammar:
+  - title: Umgekehrte Satzzeichen
+    trivia: Die Zeichen ¿ und ¡ hat die spanische Sprachakademie im 18. Jahrhundert eingeführt, damit man beim Vorlesen gleich weiß, dass eine Frage kommt.
+    rule: Fragen und Ausrufe haben auch am Anfang ein Zeichen. Beim Tippen darfst du sie weglassen.
+    examples:
+      - { es: "¿Qué tal?", de: "Wie geht's?" }
+      - { es: "¡Hasta luego!", de: Bis später! }
+  - title: Pronomen weglassen
+    trivia: Im Französischen muss das Pronomen stehen, im Spanischen nicht – die Verbendung verrät schon, wer gemeint ist.
+    rule: yo, tú, él … lässt man meistens weg. Man sagt sie nur, um etwas zu betonen.
+    examples:
+      - { es: Me llamo Ana., de: Ich heiße Ana. }
+      - { es: "Yo me llamo Ana, ¿y tú?", de: "Ich heiße Ana, und du?" }
+verbs: [ [ llamarse, present ] ]
+vocab:
+  - { es: hola, de: hallo, deAlt: [ hi ] }
+  - { es: buenos días, de: guten Morgen, deAlt: [ guten Tag ], note: Bis zum Mittagessen. }
+  - { es: buenas tardes, de: guten Tag (nachmittags), deAlt: [ guten Tag, guten Nachmittag, guten Abend ], note: Vom Mittagessen bis es dunkel wird. }
+  - { es: buenas noches, de: gute Nacht, deAlt: [ guten Abend ], note: Zur Begrüßung am späten Abend und zum Abschied. }
+  - { es: adiós, de: auf Wiedersehen, deAlt: [ tschüss ] }
+  - { es: hasta luego, de: bis später, deAlt: [ tschüss, bis dann ] }
+  - { es: gracias, de: danke }
+  - { es: por favor, de: bitte (Bitte um etwas), deAlt: [ bitte ] }
+  - { es: de nada, de: gern geschehen, deAlt: [ bitte, keine Ursache ], note: Antwort auf gracias. }
+  - { es: sí, de: ja, note: Mit Akzent – si ohne Akzent heißt „wenn“. }
+  - { es: no, de: nein, deAlt: [ nicht ] }
+  - { es: perdón, de: Entschuldigung, deAlt: [ Verzeihung ] }
+phrases:
+  - { es: "¿Qué tal?", de: "Wie geht's?", alt: [ "¿Cómo estás?" ], deAlt: [ "Wie geht es dir?" ] }
+  - { es: "Muy bien, gracias.", de: "Sehr gut, danke." }
+  - { es: "¿Cómo te llamas?", de: "Wie heißt du?" }
+  - { es: Me llamo Ana., de: Ich heiße Ana., alt: [ Yo me llamo Ana., Soy Ana. ] }
+  - { es: Mucho gusto., de: Freut mich., alt: [ Encantado., Encantada. ], deAlt: [ Sehr erfreut. ] }
+exercises:
+  - { type: listen, es: "Hola, ¿qué tal?", de: "Hallo, wie geht's?", distract: [ gracias, luego ] }
+  - { type: cloze, text: "¿Cómo te ___?", answers: [ [ llamas ] ], de: "Wie heißt du?" }
+  - { type: choose, prompt: Was antwortest du auf „Gracias“?, options: [ De nada., Por favor., Perdón. ], answer: 0 }
+  - { type: cloze, text: Me ___ Pablo., answers: [ [ llamo ] ], de: Ich heiße Pablo. }
+  - { type: build, de: "Sehr gut, danke, und du?", es: "Muy bien, gracias, ¿y tú?", distract: [ noches, nada ] }
+  - { type: translate, dir: es-de, src: "Buenos días, me llamo Ana.", answers: [ "Guten Morgen, ich heiße Ana.", "Guten Tag, ich heiße Ana." ] }
+  - { type: translate, dir: de-es, src: Bis später!, answers: [ "¡Hasta luego!" ] }
+  - { type: cloze, text: Buenas ___., answers: [ [ noches ] ], de: Gute Nacht., explain: noche und tarde sind feminin → buenas; día ist maskulin → buenos. }

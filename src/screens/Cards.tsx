@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { DECKS } from '../data/cards'
+import { course } from '../course'
+import { decks } from '../data/cards'
 import type { CardDef, DeckId } from '../data/types'
 import { normalize } from '../lib/check'
 import { maturity, formatDelay } from '../lib/srs'
@@ -40,7 +41,7 @@ export default function Cards() {
     <div className="screen with-tabs">
       <PageHead
         eyebrow="Deine Decks"
-        title="Cartes"
+        title={course().text.cards}
         sub={`${cards.length.toLocaleString('de-DE')} Karten · ${due.length} heute fällig`}
         right={streak > 0 ? <span className="streak"><Bolt /> {streak} {streak === 1 ? 'Tag' : 'Tage'}</span> : undefined}
       />
@@ -77,7 +78,7 @@ export default function Cards() {
             <div className="eyebrow ink">Decks</div>
             <div className="eyebrow">Fällig</div>
           </div>
-          {DECKS.map((d) => {
+          {decks().map((d) => {
             const dc = cards.filter((c) => c.deck === d.id)
             const n = { new: 0, learning: 0, mature: 0 }
             for (const c of dc) n[maturity(s.srs[c.id]?.reps ? s.srs[c.id] : undefined)]++
@@ -142,7 +143,7 @@ export function DeckDetail() {
   const { deck } = useParams() as { deck: DeckId }
   const nav = useNavigate()
   const s = useAppState()
-  const info = DECKS.find((d) => d.id === deck)
+  const info = decks().find((d) => d.id === deck)
   const cards = useMemo(() => activeCards(s).filter((c) => c.deck === deck), [s, deck])
   const tick = useNow()
   const due = useMemo(() => dueCards(s, deck), [s, deck, tick])
@@ -168,7 +169,7 @@ export function DeckDetail() {
       </div>
       <div className="list">
         {shown.slice(0, 300).map((c) => <CardRow key={c.id} c={c} s={s} now={now} />)}
-        {shown.length === 0 && <div className="empty">{deck === 'mistakes' ? 'Noch keine Fehler gesammelt – très bien !' : 'Keine Karten.'}</div>}
+        {shown.length === 0 && <div className="empty">{deck === 'mistakes' ? 'Noch keine Fehler gesammelt – ' + course().text.noMistakes : 'Keine Karten.'}</div>}
       </div>
     </div>
   )
@@ -196,10 +197,10 @@ function AddCard({ onClose }: { onClose: () => void }) {
           <button className={deck === 'vocab' ? 'on' : ''} onClick={() => setDeck('vocab')}>Vokabel</button>
           <button className={deck === 'phrase' ? 'on' : ''} onClick={() => setDeck('phrase')}>Phrase</button>
         </div>
-        <div className="field"><label>Französisch</label><input autoFocus lang="fr" value={fr} onChange={(e) => setFr(e.target.value)} placeholder="la boulangerie" /></div>
-        <div className="field"><label>Deutsch</label><input value={de} onChange={(e) => setDe(e.target.value)} placeholder="die Bäckerei" /></div>
+        <div className="field"><label>{course().name}</label><input autoFocus lang={course().id} value={fr} onChange={(e) => setFr(e.target.value)} placeholder={course().text.sampleCard[0]} /></div>
+        <div className="field"><label>Deutsch</label><input value={de} onChange={(e) => setDe(e.target.value)} placeholder={course().text.sampleCard[1]} /></div>
         <div className="field"><label>Notiz (optional)</label><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="z. B. Merkhilfe" onKeyDown={(e) => e.key === 'Enter' && save()} /></div>
-        <p className="small muted" style={{ margin: 0 }}>Wird in beide Richtungen abgefragt: DE → FR und FR → DE.</p>
+        <p className="small muted" style={{ margin: 0 }}>Wird in beide Richtungen abgefragt: DE → {course().code} und {course().code} → DE.</p>
         <button className="btn primary" disabled={!ok} onClick={save}>Karte anlegen</button>
       </div>
     </div>

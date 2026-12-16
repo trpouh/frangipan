@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { LESSONS, sentenceOptsFor } from '../data/lessons'
-import { expandForm, formsOf, PERSONS, pronounFor, TENSES, VERBS } from '../data/verbs'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { course } from '../course'
+import { sentenceOptsFor } from '../data/lessons'
+import { expandForm, formsOf, pronounFor } from '../data/verbs'
 import { everydayExercises, sentenceExercise } from '../lib/sentence'
 import type { Exercise, ExerciseKind } from '../data/types'
 import { shuffle } from '../lib/check'
@@ -15,8 +16,9 @@ const ROUND = 8
 
 function buildRound(kind: ExerciseKind): Exercise[] {
   const s = getState()
-  const done = LESSONS.filter((l) => s.lessons[l.id]?.done)
-  const lessons = done.length ? done : [LESSONS[0]]
+  const co = course()
+  const done = co.lessons.filter((l) => s.lessons[l.id]?.done)
+  const lessons = done.length ? done : [co.lessons[0]]
   if (kind === 'numbers') {
     // every number / price / time exercise from finished lessons – so big numbers come back too
     const kinds: Exercise[] = [{ type: 'number', min: 0, max: 20 }]
@@ -28,6 +30,7 @@ function buildRound(kind: ExerciseKind): Exercise[] {
   }
   const opts = sentenceOptsFor(lessons)
   if (kind === 'satz') {
+    if (!co.sentences) return []
     // half real conversation sentences, half freshly generated ones with everyday words (très, aussi, en fait, qui …)
     const everyday = everydayExercises(ROUND / 2)
     const gen = Array.from({ length: ROUND - everyday.length }, () => sentenceExercise({ ...opts, fillers: true }))
@@ -35,24 +38,27 @@ function buildRound(kind: ExerciseKind): Exercise[] {
   }
   if (kind === 'verbs') {
     const pairs = lessons.flatMap((l) => l.verbs ?? [])
-    const drills: Exercise[] = shuffle(pairs.length ? pairs : [['être', 'present'], ['avoir', 'present']] as typeof pairs)
-      .slice(0, ROUND / 2)
+    const pool = shuffle(pairs.length ? pairs : co.starterVerbs)
+    // without generated sentences the whole round consists of drills (verbs may repeat with another person)
+    const picked = co.sentences ? pool.slice(0, ROUND / 2) : Array.from({ length: ROUND }, (_, i) => pool[i % pool.length])
+    const drills: Exercise[] = picked
       .map(([v, t]) => {
         const p = Math.floor(Math.random() * 6)
         const variants = expandForm(formsOf(v, t)[p])
         const words = variants[0].split(' ')
-        const prons = PERSONS[p].split(' / ')
+        const prons = co.persons[p].split(' / ')
         const pron = pronounFor(p, variants[0]) === "j'" ? "J'" : prons[Math.floor(Math.random() * prons.length)]
         const gaps = words.map(() => '___').join(' ')
         return {
           type: 'cloze',
           text: pron === "J'" ? `J'${gaps}` : `${pron[0].toUpperCase()}${pron.slice(1)} ${gaps}`,
           answers: words.map((_, k) => [...new Set(variants.map((x) => x.split(' ')[k]))]),
-          de: `${VERBS[v].inf} – ${VERBS[v].de}`,
-          hint: `${VERBS[v].inf} · ${TENSES[t]}`,
-          explain: VERBS[v].note,
+          de: `${co.verbs[v].inf} – ${co.verbs[v].de}`,
+          hint: `${co.verbs[v].inf} · ${co.tenses[t]}`,
+          explain: co.verbs[v].note,
         }
       })
+    if (!co.sentences) return drills
     const sentences = Array.from({ length: ROUND - drills.length }, () => sentenceExercise(opts, 'cloze'))
     return shuffle([...drills, ...sentences])
   }
@@ -77,7 +83,7 @@ export default function Practice() {
   const [i, setI] = useState(0)
   const [correct, setCorrect] = useState(0)
 
-  if (!TITLES[kind]) return null
+  if (!TITLES[kind] || (kind === 'satz' && !course().sentences)) return <Navigate to="/" replace />
 
   if (i >= round.length) {
     return (

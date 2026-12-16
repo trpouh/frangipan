@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { lessonById, lessonNo, LESSONS, sentenceOptsFor } from '../data/lessons'
-import { formsOf, pronounFor, PERSONS, TENSES, VERBS } from '../data/verbs'
+import { course } from '../course'
+import { lessonById, lessonNo, sentenceOptsFor } from '../data/lessons'
+import { formsOf, pronounFor } from '../data/verbs'
 import { lessonCards } from '../data/cards'
 import type { Exercise, Lesson } from '../data/types'
 import { shuffle } from '../lib/check'
@@ -41,8 +42,9 @@ function buildExercises(l: Lesson): Exercise[] {
   const authored = [...l.exercises]
   const generated: Exercise[] = shuffle(l.vocab).slice(0, 3).map((it, i) => vocabQuestion(l, it, i))
   // lessons with verbs get two random sentences built from everything learned so far
-  if (l.verbs?.length) {
-    const opts = sentenceOptsFor(LESSONS.slice(0, LESSONS.indexOf(l) + 1))
+  if (l.verbs?.length && course().sentences) {
+    const lessons = course().lessons
+    const opts = sentenceOptsFor(lessons.slice(0, lessons.indexOf(l) + 1))
     generated.push(sentenceExercise(opts, 'build'), sentenceExercise(opts, 'cloze'))
   }
   const out: Exercise[] = []
@@ -71,14 +73,15 @@ function Run({ lesson }: { lesson: Lesson }) {
   if (phase === 'intro') return <Intro lesson={lesson} onStart={() => setPhase('ex')} />
 
   if (phase === 'done') {
-    const next = LESSONS[LESSONS.indexOf(lesson) + 1]
+    const next = course().lessons[lessonNo(lesson)]
+    const [great, good, low] = course().text.lessonDone
     const cards = lessonCards(lesson).length
     return (
       <div className="screen">
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
           <AlmondCrack power={score / 100} />
           <div className="eyebrow">Lektion {lessonNo(lesson)} geschafft</div>
-          <h2 className="display" style={{ color: 'var(--ink)' }}>{score >= 80 ? 'Magnifique !' : score >= 50 ? 'Bien joué !' : 'Courage !'}</h2>
+          <h2 className="display" style={{ color: 'var(--ink)' }}>{score >= 80 ? great : score >= 50 ? good : low}</h2>
           <p style={{ margin: 0, fontSize: 16, lineHeight: '24px' }}>
             {score}% richtig · {cards} neue Karten in deinen Decks.<br />Ab jetzt fragt dich die Wiederholung danach.
           </p>
@@ -131,7 +134,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
             {lesson.numberCards
               ? `${lesson.numberCards.length} wichtige Zahlen kommen als Karten in dein Zahlen-Deck – beim Hören kann jede Zahl im Bereich drankommen.`
               : 'Alle Zahlen in diesem Bereich kommen als Karten in dein Zahlen-Deck – einmal lesen & schreiben, einmal hören.'}
-            {lesson.numbers[1] >= 70 && lesson.numbers[1] <= 100 && ' Merke: 70 = soixante-dix (60+10), 80 = quatre-vingts (4×20), 90 = quatre-vingt-dix.'}
+            {course().id === 'fr' && lesson.numbers[1] >= 70 && lesson.numbers[1] <= 100 && ' Merke: 70 = soixante-dix (60+10), 80 = quatre-vingts (4×20), 90 = quatre-vingt-dix.'}
           </p>
         </div>
       )}
@@ -196,10 +199,10 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
           <div className="list-head" style={{ marginTop: 24 }}><div className="eyebrow ink">Konjugation</div></div>
           {verbs.map(([v, t]) => (
             <div key={v + t} style={{ padding: '14px 0', borderBottom: '1px solid var(--line)' }}>
-              <div className="serif" style={{ fontSize: 20, fontWeight: 700 }}>{VERBS[v].inf} <span className="muted" style={{ fontFamily: 'var(--sans)', fontSize: 14, fontWeight: 400 }}>· {VERBS[v].de} · {TENSES[t]}</span></div>
+              <div className="serif" style={{ fontSize: 20, fontWeight: 700 }}>{course().verbs[v].inf} <span className="muted" style={{ fontFamily: 'var(--sans)', fontSize: 14, fontWeight: 400 }}>· {course().verbs[v].de} · {course().tenses[t]}</span></div>
               <div className="conj" style={{ marginTop: 6 }}>
                 {formsOf(v, t).map((f, i) => (
-                  <div key={i}><span>{pronounFor(i, f) === "j'" ? "j'" : PERSONS[i]}</span><span>{f}</span></div>
+                  <div key={i}><span>{pronounFor(i, f) === "j'" ? "j'" : course().persons[i]}</span><span>{f}</span></div>
                 ))}
               </div>
             </div>

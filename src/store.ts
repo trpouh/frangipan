@@ -1,13 +1,17 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { newState, schedule, type Rating, type SrsState } from './lib/srs'
 import { shuffle } from './lib/check'
-import { setPreferredVoice } from './lib/speech'
+import { setSpeech } from './lib/speech'
 import { builtinCards, itemCards, lessonCards } from './data/cards'
-import { LESSONS } from './data/lessons'
-import type { CardDef, DeckId, Item } from './data/types'
+import { cardPrefix, course, langOfCard, langOfLesson, onLangChange, type Course } from './course'
+import type { CardDef, DeckId, Item, LangId } from './data/types'
 
 export type CardMode = 'mix' | 'type' | 'reveal'
 
+/**
+ * Progress of all courses in one record: French ids are plain, Spanish cards start with „es:“ and Spanish
+ * lessons count from 1001. Streak, days and the limit of new cards per day are shared.
+ */
 export interface AppState {
   v: 1
   srs: Record<string, SrsState>
@@ -15,7 +19,7 @@ export interface AppState {
   custom: CardDef[]
   days: Record<string, { reviews: number; fresh: number; ex: number }>
   streak: { last: string; count: number }
-  settings: { mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null }
+  settings: { mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null; voiceEs?: string | null }
 }
 
 const KEY = 'franigpan:v1'
@@ -41,7 +45,9 @@ function load(): AppState {
 }
 
 let state: AppState = typeof localStorage !== 'undefined' ? load() : initial()
-setPreferredVoice(state.settings.voice)
+const applyVoice = () => setSpeech(course().locale, voiceOf(state))
+applyVoice()
+onLangChange(applyVoice)
 const listeners = new Set<() => void>()
 
 const changeListeners = new Set<(s: AppState) => void>()
@@ -72,9 +78,8 @@ export function onLocalChange(l: (s: AppState) => void) {
 
 /** Replace the whole state from the server without triggering a sync. */
 export function applyRemoteState(s: Partial<AppState> | null) {
-  const next = normalize(s)
-  setPreferredVoice(next.settings.voice)
-  commit(next)
+  commit(normalize(s))
+  applyVoice()
 }
 
 function normalize(s: Partial<AppState> | null | undefined): AppState {
@@ -132,23 +137,23 @@ export function currentStreak(s: AppState) {
 
 // ---------- cards ----------
 
-export function allCards(s: AppState): Map<string, CardDef> {
-  const m = new Map(builtinCards())
-  for (const c of s.custom) m.set(c.id, c)
+export function allCards(s: AppState, co: Course = course()): Map<string, CardDef> {
+  const m = new Map(builtinCards(co))
+  for (const c of s.custom) if (langOfCard(c.id) === co.id) m.set(c.id, c)
   return m
 }
 
-/** cards the learner has unlocked (have an SRS state) */
-export function activeCards(s: AppState): CardDef[] {
-  const all = allCards(s)
+/** cards of a course the learner has unlocked (have an SRS state) */
+export function activeCards(s: AppState, co: Course = course()): CardDef[] {
+  const all = allCards(s, co)
   return Object.keys(s.srs).map((id) => all.get(id)).filter((c): c is CardDef => !!c)
 }
 
-export function dueCards(s: AppState, deck?: DeckId, now = Date.now()): CardDef[] {
+export function dueCards(s: AppState, deck?: DeckId, now = Date.now(), co: Course = course()): CardDef[] {
   const freshLeft = Math.max(0, s.settings.newPerDay - (s.days[dayKey()]?.fresh ?? 0))
   const due: CardDef[] = []
   const fresh: CardDef[] = []
-  for (const c of activeCards(s)) {
+  for (const c of activeCards(s, co)) {
     if (deck && c.deck !== deck) continue
     const st = s.srs[c.id]
     if (st.due > now) continue
@@ -158,7 +163,7 @@ export function dueCards(s: AppState, deck?: DeckId, now = Date.now()): CardDef[
   due.sort((a, b) => s.srs[a.id].due - s.srs[b.id].due)
   // bury siblings: only one direction of the same word per day (like Anki) – otherwise the other
   // direction would pop up as a new card right after the session is finished
-  const sib = (id: string) => id.replace(/:(df|fd)$/, '').replace(/^(n:\d+):(read|listen)$/, '$1')
+  const sib = (id: string) => id.replace(/:(df|fd)$/, '').replace(/^((?:\w+:)?n:\d+):(read|listen)$/, '$1')
   const today = dayKey(new Date(now))
   const taken = new Set(due.map((c) => sib(c.id)))
   for (const [id, st] of Object.entries(s.srs)) if (st.last && dayKey(new Date(st.last)) === today) taken.add(sib(id))
@@ -189,7 +194,7 @@ function introduce(s: AppState, cards: CardDef[]): AppState {
 }
 
 export function completeLesson(id: number, score: number) {
-  const l = LESSONS.find((x) => x.id === id)!
+  const l = course().lessons.find((x) => x.id === id)!
   set((s) => {
     const prev = s.lessons[id]
     const s2 = introduce(s, lessonCards(l))
@@ -202,13 +207,13 @@ export function logExercise() {
 }
 
 export function addCustom(item: Item, deck: 'vocab' | 'phrase') {
-  const cards = itemCards(item, deck, undefined, `u${Date.now().toString(36)}:`).map((c) => ({ ...c, custom: true }))
+  const cards = itemCards(item, deck, undefined, `${cardPrefix(course().id)}u${Date.now().toString(36)}:`).map((c) => ({ ...c, custom: true }))
   set((s) => introduce({ ...s, custom: [...s.custom, ...cards] }, cards))
 }
 
 /** Store a mistake from an exercise as a card in the "Aus Fehlern" deck. */
 export function addMistake(card: Omit<CardDef, 'id' | 'deck'>) {
-  const id = `m:${card.kind}:${card.prompt.toLowerCase().replace(/\s+/g, '-').slice(0, 60)}`
+  const id = `${cardPrefix(course().id)}m:${card.kind}:${card.prompt.toLowerCase().replace(/\s+/g, '-').slice(0, 60)}`
   set((s) => {
     if (s.custom.some((c) => c.id === id)) {
       // already collected – just make it due again
@@ -229,8 +234,23 @@ export function deleteCustom(id: string) {
 }
 
 export function updateSettings(p: Partial<AppState['settings']>) {
-  if ('voice' in p) setPreferredVoice(p.voice ?? null)
   set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
+}
+
+/** chosen voice of the active course (null = automatic) */
+export function voiceOf(s: AppState) {
+  return (course().id === 'es' ? s.settings.voiceEs : s.settings.voice) ?? null
+}
+
+export function setVoice(name: string | null) {
+  updateSettings(course().id === 'es' ? { voiceEs: name } : { voice: name })
+  applyVoice()
+}
+
+/** Which course the stored progress belongs to – for devices that never chose one. */
+export function inferLang(s: AppState): LangId | null {
+  const langs = new Set([...Object.keys(s.srs).map(langOfCard), ...Object.keys(s.lessons).map((id) => langOfLesson(+id))])
+  return langs.has('fr') ? 'fr' : langs.has('es') ? 'es' : null
 }
 
 export function exportData() {
@@ -248,11 +268,12 @@ export function resetAll() {
 }
 
 export function isUnlocked(s: AppState, lessonId: number) {
-  const idx = LESSONS.findIndex((l) => l.id === lessonId)
+  const lessons = course().lessons
+  const idx = lessons.findIndex((l) => l.id === lessonId)
   // a lesson stays open once done, even if new lessons get inserted before it
-  return idx === 0 || !!s.lessons[lessonId]?.done || !!s.lessons[LESSONS[idx - 1].id]?.done
+  return idx === 0 || !!s.lessons[lessonId]?.done || !!s.lessons[lessons[idx - 1].id]?.done
 }
 
-export function nextLesson(s: AppState) {
-  return LESSONS.find((l) => !s.lessons[l.id]?.done) ?? null
+export function nextLesson(s: AppState, co: Course = course()) {
+  return co.lessons.find((l) => !s.lessons[l.id]?.done) ?? null
 }

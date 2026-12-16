@@ -1,0 +1,65 @@
+id: 14
+unit: Mein Alltag
+title: Ma journée
+topic: Tagesablauf · reflexive Verben
+verbs: [ [ se_lever, present ], [ travailler, present ], [ aimer, present ], [ dormir, present ] ]
+grammar:
+  - title: Reflexive Verben
+    trivia: "Das kleine Pronomen kann die Bedeutung drehen: ennuyer = jemanden nerven oder langweilen, s’ennuyer = sich langweilen."
+    rule: "Das Reflexivpronomen steht vor dem Verb und passt zur Person. Vor Vokal: m’, t’, s’ (je m’appelle)."
+    table:
+      - [ je me lève, ich stehe auf ]
+      - [ tu te lèves, du stehst auf ]
+      - [ il / elle se lève, er / sie steht auf ]
+      - [ nous nous levons, wir stehen auf ]
+      - [ vous vous levez, ihr steht auf ]
+      - [ ils / elles se lèvent, sie stehen auf ]
+  - title: Wie oft?
+    trivia: "Ohne ne kann « jamais » auch „je“ heißen: « si jamais tu viens » = „falls du kommst“. Und « à jamais » bedeutet „für immer“."
+    rule: "toujours, souvent, parfois stehen direkt nach dem Verb. « jamais » ersetzt « pas »: ne … jamais."
+    examples: [ { fr: Je travaille souvent le samedi., de: Ich arbeite oft samstags. }, { fr: Il ne regarde jamais la télé., de: Er sieht nie fern. } ]
+  - title: aimer + Artikel
+    trivia: "Bei Menschen schwächt « bien » ab: « Je t’aime » = Ich liebe dich, « Je t’aime bien » = Ich mag dich. Nicht verwechseln!"
+    rule: "Nach aimer, adorer, détester steht der bestimmte Artikel – auch verneint: Je n’aime pas le café."
+vocab:
+  - { fr: se réveiller, de: aufwachen }
+  - { fr: se doucher, de: duschen, deAlt: [ sich duschen ] }
+  - { fr: le petit-déjeuner, de: das Frühstück }
+  - { fr: le déjeuner, de: das Mittagessen }
+  - { fr: le dîner, de: das Abendessen }
+  - { fr: le travail, de: die Arbeit }
+  - { fr: le bureau, de: das Büro }
+  - { fr: tôt, de: früh }
+  - { fr: tard, de: spät }
+  - { fr: d'abord, de: zuerst }
+  - { fr: ensuite, de: dann, deAlt: [ danach ] }
+  - { fr: toujours, de: immer }
+  - { fr: souvent, de: oft }
+  - { fr: parfois, de: manchmal }
+  - { fr: ne … jamais, de: nie, deAlt: [ niemals ] }
+phrases:
+  - { fr: Je me lève à sept heures., de: Ich stehe um sieben Uhr auf., deAlt: [ Ich stehe um 7 Uhr auf. ] }
+  - { fr: "D'abord, je prends le petit-déjeuner.", de: Zuerst frühstücke ich., deAlt: [ Zuerst esse ich Frühstück. ] }
+  - { fr: Je travaille dans un bureau., de: Ich arbeite in einem Büro. }
+  - { fr: J'aime le chocolat., de: Ich mag Schokolade., note: aimer + bestimmter Artikel. }
+  - { fr: Je ne dors jamais tard., de: Ich schlafe nie lange., deAlt: [ Ich schlafe nie spät. ] }
+exercises:
+  - { type: cloze, text: Je ___ lève à sept heures., answers: [ [ me ] ], de: Ich stehe um sieben Uhr auf. }
+  - type: cloze
+    text: Nous ___ ___ tôt.
+    answers: [ [ nous ], [ levons ] ]
+    de: Wir stehen früh auf.
+    explain: "Bei nous steht das Pronomen doppelt: nous nous levons."
+  - { type: choose, prompt: ils ___ (se lever), options: [ se lèvent, se lèvont, se levent ], answer: 0 }
+  - type: build
+    de: Ich arbeite nie am Sonntag.
+    fr: Je ne travaille jamais le dimanche.
+    explain: ne … jamais umschließt das Verb wie ne … pas.
+  - { type: build, de: Sie steht um acht Uhr auf., fr: Elle se lève à huit heures. }
+  - type: translate
+    dir: de-fr
+    src: Ich mag keinen Kaffee.
+    answers: [ Je n'aime pas le café. ]
+    explain: Nach aimer bleibt der bestimmte Artikel – auch in der Verneinung.
+  - { type: listen, fr: "Ensuite, je me douche.", de: Dann dusche ich., distract: [ dors, tard ] }
+  - { type: cloze, text: Tu ___ bien ?, answers: [ [ dors ] ], de: Schläfst du gut? }

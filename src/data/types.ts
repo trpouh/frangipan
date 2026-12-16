@@ -1,6 +1,11 @@
 export type DeckId = 'vocab' | 'phrase' | 'conj' | 'numbers' | 'mistakes'
 
-/** A word or phrase pair. `alt` = further accepted French answers, `deAlt` = further accepted German answers. */
+export type LangId = 'fr' | 'es'
+
+// In all these types `fr` stands for the language being learned, whichever course it is (stored progress
+// and card kinds rely on the name). The YAML files use the real code: `es:`, `dir: de-es` …
+
+/** A word or phrase pair. `alt` = further accepted answers in the learned language, `deAlt` = further accepted German answers. */
 export interface Item {
   fr: string
   de: string
@@ -76,4 +81,32 @@ export interface CardDef {
   conj?: { verb: string; meaning: string; tense: TenseId; person: number }
   /** user-created or collected from mistakes */
   custom?: boolean
+}
+
+export interface Verb {
+  inf: string
+  de: string
+  present: string[]
+  passe?: string[]
+  /** futur proche is generated from aller + infinitive */
+  note?: string
+}
+
+/** Conversation sentence; [brackets] mark the word that becomes the gap in cloze exercises. */
+export interface Everyday {
+  fr: string
+  de: string
+  /** what the bracketed word means / how it is used */
+  tip: string
+  /** other accepted words for the gap */
+  or?: string[]
+  /** other accepted complete sentences */
+  alt?: string[]
+}
+
+/** Everything that comes from content/<lang>/*.yaml */
+export interface CourseContent {
+  lessons: Lesson[]
+  verbs: Record<string, Verb>
+  everyday: Everyday[]
 }

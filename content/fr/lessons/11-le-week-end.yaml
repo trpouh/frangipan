@@ -1,0 +1,53 @@
+id: 9
+unit: Unterwegs
+title: Le week-end
+topic: Freizeit · faire & pouvoir
+grammar:
+  - title: "Verneinung: ne … pas"
+    trivia: "« pas » heißt eigentlich „Schritt“: « Je ne marche pas » war „Ich gehe keinen Schritt“. Später galt es für alle Verben."
+    rule: « ne » steht vor, « pas » nach dem konjugierten Verb. Vor Vokal wird ne zu n’. Gesprochen fällt « ne » oft weg.
+    examples:
+      - { fr: Je ne peux pas., de: Ich kann nicht. }
+      - { fr: Il n'est pas là., de: Er ist nicht da. }
+      - { fr: Je n'ai pas de voiture., de: Ich habe kein Auto. }
+  - title: Modalverb + Infinitiv
+    trivia: « Vouloir, c’est pouvoir » – wörtlich „Wollen ist Können“ – ist das französische „Wo ein Wille ist, ist auch ein Weg“.
+    rule: Nach pouvoir, vouloir und devoir folgt der Infinitiv direkt – nicht am Satzende wie im Deutschen.
+    examples: [ { fr: Je peux venir demain., de: Ich kann morgen kommen. }, { fr: Tu veux aller au cinéma ?, de: Willst du ins Kino gehen? } ]
+  - title: « on » = wir
+    trivia: "Oft hört man beides zusammen: « Nous, on va au cinéma. » Das nous betont, das on macht den Satz."
+    rule: Im Alltag sagt man « on » statt « nous » – mit der Verbform von il / elle.
+    examples: [ { fr: On va à la plage ?, de: Gehen wir an den Strand? } ]
+verbs: [ [ faire, present ], [ pouvoir, present ] ]
+vocab:
+  - { fr: le week-end, de: das Wochenende }
+  - { fr: le cinéma, de: das Kino }
+  - { fr: la plage, de: der Strand }
+  - { fr: le musée, de: das Museum }
+  - { fr: les courses, de: die Einkäufe }
+  - { fr: ensemble, de: zusammen }
+  - { fr: ce soir, de: heute Abend }
+  - { fr: avec, de: mit }
+phrases:
+  - { fr: Qu'est-ce que tu fais ce soir ?, de: Was machst du heute Abend?, alt: [ Tu fais quoi ce soir ? ] }
+  - { fr: On va au cinéma ?, de: Gehen wir ins Kino? }
+  - { fr: Je ne peux pas., de: Ich kann nicht. }
+  - { fr: Je fais les courses., de: Ich gehe einkaufen., deAlt: [ Ich kaufe ein., Ich mache die Einkäufe. ] }
+exercises:
+  - { type: cloze, text: Tu ___ venir ce soir ?, answers: [ [ peux ] ], de: Kannst du heute Abend kommen? }
+  - type: cloze
+    text: Qu'est-ce que vous ___ ?
+    answers: [ [ faites ] ]
+    de: Was macht ihr?
+    explain: vous faites – unregelmäßig, nicht « faisez ».
+  - { type: listen, fr: On va au cinéma ce soir ?, de: Gehen wir heute Abend ins Kino?, distract: [ vas, matin ] }
+  - { type: translate, dir: de-fr, src: Ich kann nicht., answers: [ Je ne peux pas. ] }
+  - { type: translate, dir: fr-de, src: Nous faisons les courses., answers: [ Wir gehen einkaufen., Wir kaufen ein., Wir machen die Einkäufe. ] }
+  - { type: choose, prompt: ils ___ (pouvoir), options: [ peuvent, pouvent, peux ], answer: 0 }
+  - { type: cloze, text: Je ___ fais ___ les courses., answers: [ [ ne ], [ pas ] ], de: Ich gehe nicht einkaufen. }
+  - type: build
+    de: Ich kann heute Abend nicht kommen.
+    fr: Je ne peux pas venir ce soir.
+    explain: ne … pas um das Modalverb, der Infinitiv steht danach.
+  - { type: build, de: Gehen wir zusammen an den Strand?, fr: On va à la plage ensemble ?, alt: [ Nous allons à la plage ensemble ? ] }
+  - { type: translate, dir: de-fr, src: Er ist nicht da., answers: [ Il n'est pas là. ] }

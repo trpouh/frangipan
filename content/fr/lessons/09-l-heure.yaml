@@ -1,0 +1,49 @@
+id: 7
+unit: Unterwegs
+title: L'heure
+topic: Uhrzeit · heute, morgen, gestern
+grammar:
+  - title: Uhrzeiten
+    trivia: "Nach der Revolution führte Frankreich kurz eine Dezimalzeit ein: 10 Stunden pro Tag, 100 Minuten pro Stunde. 1795 war damit wieder Schluss."
+    rule: Immer « Il est … heures ». Viertel und halb werden an die Stunde angehängt; für Fahrpläne zählt man einfach die Minuten (24-Stunden-System).
+    table:
+      - [ 8:00, huit heures ]
+      - [ 8:15, huit heures et quart ]
+      - [ 8:30, huit heures et demie ]
+      - [ 8:45, neuf heures moins le quart ]
+      - [ 12:00 · 0:00, midi · minuit ]
+      - [ 20:10, vingt heures dix ]
+vocab:
+  - { fr: l'heure, de: die Uhrzeit, deAlt: [ die Stunde, die Uhr ], note: "Feminin: une heure. Bei Uhrzeiten = „Uhr“." }
+  - { fr: la minute, de: die Minute }
+  - { fr: midi, de: Mittag, deAlt: [ zwölf Uhr mittags ] }
+  - { fr: minuit, de: Mitternacht }
+  - { fr: le matin, de: der Morgen, deAlt: [ der Vormittag ] }
+  - { fr: le soir, de: der Abend }
+  - { fr: aujourd'hui, de: heute }
+  - { fr: demain, de: morgen }
+  - { fr: hier, de: gestern }
+phrases:
+  - { fr: Quelle heure est-il ?, de: Wie spät ist es?, alt: [ Il est quelle heure ? ] }
+  - { fr: Il est huit heures., de: Es ist acht Uhr., deAlt: [ Es ist 8 Uhr. ] }
+  - fr: Il est huit heures et demie.
+    de: Es ist halb neun.
+    deAlt: [ Es ist acht Uhr dreißig., Es ist 8:30 Uhr. ]
+    note: et demie = „und eine halbe Stunde“ – also halb neun, nicht halb acht!
+  - { fr: À demain !, de: Bis morgen! }
+exercises:
+  - { type: time }
+  - { type: cloze, text: Il est huit ___., answers: [ [ heures ] ], de: Es ist acht Uhr. }
+  - type: translate
+    dir: fr-de
+    src: Nous prenons le train de huit heures.
+    answers: [ Wir nehmen den Zug um acht Uhr., Wir nehmen den Zug um 8 Uhr., Wir nehmen den Acht-Uhr-Zug. ]
+    explain: heure heißt hier „Uhr“, nicht „Stunde“.
+  - { type: time }
+  - { type: translate, dir: de-fr, src: Wie spät ist es?, answers: [ Quelle heure est-il ?, Il est quelle heure ? ] }
+  - type: choose
+    prompt: « Il est neuf heures et demie » =
+    options: [ halb neun, halb zehn, neun Uhr dreißig nachmittags ]
+    answer: 1
+    speak: Il est neuf heures et demie.
+  - { type: listen, fr: À demain matin !, de: Bis morgen früh!, distract: [ soir, hier ] }

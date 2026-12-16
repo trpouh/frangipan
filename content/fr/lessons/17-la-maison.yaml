@@ -1,0 +1,33 @@
+id: 17
+unit: Mein Alltag
+kind: vocab
+title: La maison
+topic: Wortschatz · Wohnung & Möbel
+grammar:
+  - title: Wo ist was?
+    trivia: « chez » (bei) kommt vom lateinischen casa, Haus. « Chez moi » heißt also im Kern „in meinem Haus“.
+    rule: "Präpositionen des Ortes – « à côté de » und « près de » verschmelzen mit le / les: à côté du lit."
+    table: [ [ dans, in ], [ sur, auf ], [ sous, unter ], [ devant, vor ], [ derrière, hinter ], [ à côté de, neben ] ]
+vocab:
+  - { fr: la maison, de: das Haus }
+  - { fr: l'appartement, de: die Wohnung }
+  - { fr: la pièce, de: das Zimmer, deAlt: [ der Raum ] }
+  - { fr: la chambre, de: das Schlafzimmer }
+  - { fr: la cuisine, de: die Küche }
+  - { fr: la salle de bains, de: das Badezimmer, deAlt: [ das Bad ] }
+  - { fr: le salon, de: das Wohnzimmer }
+  - { fr: la porte, de: die Tür }
+  - { fr: la fenêtre, de: das Fenster }
+  - { fr: la table, de: der Tisch }
+  - { fr: la chaise, de: der Stuhl }
+  - { fr: le lit, de: das Bett }
+  - { fr: le canapé, de: das Sofa, deAlt: [ die Couch ] }
+  - { fr: le frigo, de: der Kühlschrank }
+  - { fr: la clé, de: der Schlüssel }
+  - { fr: le jardin, de: der Garten }
+phrases:
+  - { fr: J'habite dans un appartement., de: Ich wohne in einer Wohnung. }
+  - { fr: La cuisine est petite., de: Die Küche ist klein. }
+  - { fr: Où sont mes clés ?, de: Wo sind meine Schlüssel? }
+  - { fr: Les clés sont sur la table., de: Die Schlüssel sind auf dem Tisch., deAlt: [ Die Schlüssel liegen auf dem Tisch. ] }
+exercises: []

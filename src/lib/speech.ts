@@ -1,4 +1,4 @@
-// Text-to-speech via the Web Speech API, preferring a working French voice.
+// Text-to-speech via the Web Speech API, preferring a working voice of the active course's language.
 //
 // Some installed voices are silent (e.g. macOS "Daniel (Französisch (Frankreich))" when its
 // data is not downloaded): they fire `end` almost immediately without producing audio.
@@ -6,7 +6,7 @@
 // Not on iOS: there every speak() outside a tap fails ("not-allowed"), the retries happen outside
 // the tap too, and so every French voice used to end up blacklisted — leaving the app mute.
 
-const GOOD = /^(thomas|marie|amélie|audrey|aurélie|google français|microsoft (denise|henri|julie|paul|eloise|remy|vivienne))/i
+const GOOD = /^(thomas|marie|amélie|audrey|aurélie|google français|microsoft (denise|henri|julie|paul|eloise|remy|vivienne)|mónica|marisol|jorge|google español$|microsoft (elvira|alvaro|helena|laura))/i
 const NOVELTY = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bubbles|jester|superstar|bad news|good news|bells|boing|cellos|organ|trinoids|whisper|wobble|zarvox)\b/i
 // v2: the old list may have blacklisted all voices on iPhones (see above), so start over
 const BROKEN_KEY = 'franigpan:broken-voices-v2'
@@ -31,12 +31,13 @@ const broken = new Set<string>(
 )
 
 let preferred: string | null = null
+let locale = 'fr-FR'
 
 export const canSpeak = () => typeof speechSynthesis !== 'undefined'
 
 function rank(v: SpeechSynthesisVoice) {
   let r = 0
-  if (v.lang.replace('_', '-') === 'fr-FR') r += 4
+  if (v.lang.replace('_', '-') === locale) r += 4
   if (GOOD.test(v.name)) r += 10
   if (NOVELTY.test(v.name)) r -= 10
   if (/\(.*\)/.test(v.name)) r -= 3
@@ -45,17 +46,18 @@ function rank(v: SpeechSynthesisVoice) {
   return r
 }
 
-/** French voices, best first (broken ones excluded). */
-export function frenchVoices(includeBroken = false): SpeechSynthesisVoice[] {
+/** Voices of the active language, best first (broken ones excluded). */
+export function courseVoices(includeBroken = false): SpeechSynthesisVoice[] {
   if (!canSpeak()) return []
   return speechSynthesis
     .getVoices()
-    .filter((v) => v.lang.toLowerCase().startsWith('fr'))
+    .filter((v) => v.lang.toLowerCase().startsWith(locale.slice(0, 2)))
     .filter((v) => includeBroken || !broken.has(v.name))
     .sort((a, b) => rank(b) - rank(a))
 }
 
-export function setPreferredVoice(name: string | null) {
+export function setSpeech(loc: string, name: string | null) {
+  locale = loc
   preferred = name
   if (name) {
     broken.delete(name)
@@ -72,7 +74,7 @@ function saveBroken() {
 }
 
 function candidates(): SpeechSynthesisVoice[] {
-  const list = frenchVoices()
+  const list = courseVoices()
   if (preferred) {
     const p = list.find((v) => v.name === preferred)
     if (p) return [p, ...list.filter((v) => v !== p)]
@@ -104,7 +106,7 @@ function attempt(
 ) {
   const u = new SpeechSynthesisUtterance(text)
   const voice = voices[idx]
-  u.lang = voice?.lang ?? 'fr-FR'
+  u.lang = voice?.lang ?? locale
   if (voice) u.voice = voice
   const base = opts.rate ?? 0.95
   u.rate = opts.slow ? base * 0.7 : base

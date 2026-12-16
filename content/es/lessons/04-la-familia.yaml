@@ -1,0 +1,43 @@
+id: 4
+unit: Mi vida
+title: La familia
+topic: Familie · tener
+grammar:
+  - title: mi, tu, su
+    trivia: su ist sehr sparsam – es kann „sein“, „ihr“ und „Ihr“ heißen. Wer gemeint ist, zeigt nur der Zusammenhang.
+    rule: "Die Wörter sind für beide Geschlechter gleich. Vor einem Plural kommt ein -s dazu."
+    table: [ [ mi hermano · mi hermana, mein Bruder · meine Schwester ], [ tu padre, dein Vater ], [ su madre, seine / ihre Mutter ], [ mis hermanos, meine Geschwister ] ]
+  - title: Männliche Mehrzahl für alle
+    trivia: Für „Geschwister“ und „Eltern“ gibt es kein eigenes Wort – los padres heißt wörtlich „die Väter“.
+    rule: "Bei gemischten Gruppen nimmt man die maskuline Form."
+    examples:
+      - { es: Tengo dos hermanos., de: Ich habe zwei Geschwister. }
+      - { es: Mis padres viven en Madrid., de: Meine Eltern wohnen in Madrid. }
+verbs: [ [ tener, present ] ]
+vocab:
+  - { es: la familia, de: die Familie }
+  - { es: la madre, de: die Mutter }
+  - { es: el padre, de: der Vater }
+  - { es: los padres, de: die Eltern }
+  - { es: el hermano, de: der Bruder }
+  - { es: la hermana, de: die Schwester }
+  - { es: el hijo, de: der Sohn }
+  - { es: la hija, de: die Tochter }
+  - { es: el abuelo, de: der Großvater, deAlt: [ der Opa ] }
+  - { es: la abuela, de: die Großmutter, deAlt: [ die Oma ] }
+  - { es: el perro, de: der Hund }
+  - { es: el gato, de: die Katze, deAlt: [ der Kater ] }
+phrases:
+  - { es: "¿Tienes hermanos?", de: "Hast du Geschwister?", deAlt: [ "Hast du Brüder?" ] }
+  - { es: Tengo una hermana., de: Ich habe eine Schwester. }
+  - { es: Mi madre se llama Carmen., de: Meine Mutter heißt Carmen. }
+  - { es: No tengo hijos., de: Ich habe keine Kinder., note: "Verneinen ist leicht – no kommt einfach vor das Verb." }
+exercises:
+  - { type: cloze, text: ___ dos hermanos., answers: [ [ Tengo ] ], de: Ich habe zwei Geschwister. }
+  - { type: cloze, text: Ana ___ un perro., answers: [ [ tiene ] ], de: Ana hat einen Hund. }
+  - { type: choose, prompt: "___ padres (meine Eltern)", options: [ mis, mi, me ], answer: 0, explain: "padres ist Plural → mis." }
+  - { type: listen, es: Mi abuela tiene un gato., de: Meine Großmutter hat eine Katze., distract: [ perro, abuelo ] }
+  - { type: build, de: Wir haben einen Hund und eine Katze., es: Tenemos un perro y un gato., distract: [ una, tienen ] }
+  - { type: translate, dir: de-es, src: Mein Vater heißt Luis., answers: [ Mi padre se llama Luis. ] }
+  - { type: translate, dir: es-de, src: "¿Tienes hijos?", answers: [ "Hast du Kinder?", "Hast du Söhne?" ] }
+  - { type: cloze, text: "___ tengo hermanos.", answers: [ [ "No" ] ], de: Ich habe keine Geschwister. }

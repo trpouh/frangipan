@@ -1,0 +1,37 @@
+id: 2
+unit: Primeros pasos
+title: Los números
+topic: Zahlen von 0 bis 20
+grammar:
+  - title: Von 16 bis 19
+    trivia: Früher schrieb man „diez y seis“ in drei Wörtern. Daraus ist dieciséis geworden – die 10 steckt also vorne drin, anders als bei sechzehn.
+    rule: Bis 15 hat jede Zahl ihren eigenen Namen. Ab 16 setzt sie sich aus „dieci-“ und der Einerzahl zusammen.
+    table: [ [ 11 · 12 · 13, once · doce · trece ], [ 14 · 15, catorce · quince ], [ 16 · 17, dieciséis · diecisiete ], [ 18 · 19, dieciocho · diecinueve ] ]
+  - title: uno, un, una
+    trivia: Das ñ in años ist wichtig, denn ano ohne Tilde heißt „After“.
+    rule: Vor einem maskulinen Nomen wird uno zu un, vor einem femininen zu una. Das Alter sagt man mit tener.
+    examples:
+      - { es: Tengo un hermano., de: Ich habe einen Bruder. }
+      - { es: Tengo veinte años., de: Ich bin zwanzig Jahre alt. }
+numbers: [ 0, 20 ]
+vocab:
+  - { es: el número, de: die Zahl, deAlt: [ die Nummer ] }
+  - { es: el año, de: das Jahr }
+  - { es: cuánto, de: wie viel }
+  - { es: cuántos, de: wie viele, alt: [ cuántas ], note: Feminin cuántas. }
+  - { es: el teléfono, de: das Telefon }
+  - { es: más, de: mehr, deAlt: [ plus ] }
+phrases:
+  - { es: "¿Cuántos años tienes?", de: "Wie alt bist du?", note: Wörtlich „Wie viele Jahre hast du?“ }
+  - { es: Tengo veinte años., de: Ich bin zwanzig Jahre alt., deAlt: [ Ich bin 20 Jahre alt., Ich bin zwanzig., Ich bin 20. ] }
+  - { es: "¿Cuánto cuesta?", de: "Wie viel kostet das?", alt: [ "¿Cuánto es?" ], deAlt: [ "Was kostet das?", "Wie viel kostet es?" ] }
+exercises:
+  - { type: number, min: 0, max: 10 }
+  - { type: number, min: 0, max: 20 }
+  - { type: cloze, text: Tengo ___ años., answers: [ [ quince ] ], de: Ich bin 15 Jahre alt. }
+  - { type: number, min: 11, max: 20 }
+  - { type: choose, prompt: "Welche Zahl ist „catorce“?", options: [ "4", "14", "40" ], answer: 1, speak: catorce }
+  - { type: translate, dir: de-es, src: "Wie alt bist du?", answers: [ "¿Cuántos años tienes?", "¿Qué edad tienes?" ] }
+  - { type: build, de: Ich bin achtzehn Jahre alt., es: Tengo dieciocho años., distract: [ soy, ocho ], explain: "Beim Alter immer tener, nie ser." }
+  - { type: listen, es: "¿Cuánto cuesta?", de: "Wie viel kostet das?", distract: [ cuántos, años ] }
+  - { type: number, min: 0, max: 20 }

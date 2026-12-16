@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LESSONS } from '../data/lessons'
+import { course } from '../course'
 import { maturity } from '../lib/srs'
-import { canSpeak, frenchVoices, speak } from '../lib/speech'
-import { activeCards, currentStreak, dayKey, exportData, importData, resetAll, updateSettings, useAppState, type CardMode } from '../store'
+import { canSpeak, courseVoices, speak } from '../lib/speech'
+import { activeCards, currentStreak, dayKey, exportData, importData, resetAll, setVoice, updateSettings, useAppState, voiceOf, type CardMode } from '../store'
 import { PageHead } from '../components/ui'
 import Account from '../components/Account'
 import { useSync } from '../sync'
 
 export default function Progress() {
   const s = useAppState()
+  const { lessons: LESSONS, code, text } = course()
   const sync = useSync()
   const cards = useMemo(() => activeCards(s), [s])
   const mature = cards.filter((c) => maturity(s.srs[c.id]) === 'mature' && s.srs[c.id].reps > 0).length
@@ -17,10 +18,10 @@ export default function Progress() {
   const done = LESSONS.filter((l) => s.lessons[l.id]?.done).length
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
-  const [voices, setVoices] = useState(() => frenchVoices())
+  const [voices, setVoices] = useState(() => courseVoices())
   useEffect(() => {
     if (!canSpeak()) return
-    const upd = () => setVoices(frenchVoices())
+    const upd = () => setVoices(courseVoices())
     speechSynthesis.addEventListener('voiceschanged', upd)
     const t = setTimeout(upd, 400)
     return () => {
@@ -63,7 +64,7 @@ export default function Progress() {
 
   return (
     <div className="screen with-tabs">
-      <PageHead eyebrow="Dein Fortschritt" title="Progrès" sub={`${done} von ${LESSONS.length} Lektionen · ${cards.length} Karten`} />
+      <PageHead eyebrow="Dein Fortschritt" title={text.progress} sub={`${done} von ${LESSONS.length} Lektionen · ${cards.length} Karten`} />
       <div className="stats">
         <div className="stat"><span className="small muted">Streak</span><b>{currentStreak(s)}</b><span className="small muted">Tage am Stück</span></div>
         <div className="stat"><span className="small muted">Heute</span><b>{(today?.reviews ?? 0) + (today?.fresh ?? 0)}</b><span className="small muted">Karten · {today?.ex ?? 0} Übungen</span></div>
@@ -96,7 +97,7 @@ export default function Progress() {
             </div>
           </div>
           <div className="small muted" style={{ padding: '8px 0 4px', lineHeight: '18px' }}>
-            Gemischt: DE → FR, Konjugation und Zahlen tippst du, FR → DE deckst du auf.
+            Gemischt: DE → {code}, Konjugation und Zahlen tippst du, {code} → DE deckst du auf.
           </div>
           <div className="setting">
             <span>Neue Karten pro Tag</span>
@@ -110,7 +111,7 @@ export default function Progress() {
             <span>Audio langsamer</span>
             <div className="seg">
               <button className={!s.settings.slowAudio ? 'on' : ''} onClick={() => updateSettings({ slowAudio: false })}>Normal</button>
-              <button className={s.settings.slowAudio ? 'on' : ''} onClick={() => { updateSettings({ slowAudio: true }); speak('Bonjour, ça va ?', { slow: true }) }}>Langsam</button>
+              <button className={s.settings.slowAudio ? 'on' : ''} onClick={() => { updateSettings({ slowAudio: true }); speak(text.voiceTest, { slow: true }) }}>Langsam</button>
             </div>
           </div>
           <div className="setting">
@@ -118,16 +119,16 @@ export default function Progress() {
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0 }}>
               <select
                 className="select"
-                value={s.settings.voice ?? ''}
+                value={voiceOf(s) ?? ''}
                 onChange={(e) => {
-                  updateSettings({ voice: e.target.value || null })
-                  speak('Bonjour, je suis votre voix.')
+                  setVoice(e.target.value || null)
+                  speak(text.voiceHello)
                 }}
               >
                 <option value="">Automatisch{voices[0] ? ` (${voices[0].name})` : ''}</option>
                 {voices.map((v) => <option key={v.name} value={v.name}>{v.name}</option>)}
               </select>
-              <button className="btn soft sm" style={{ width: 'auto', padding: '8px 12px' }} onClick={() => speak('Bonjour, ça va ?')}>Test</button>
+              <button className="btn soft sm" style={{ width: 'auto', padding: '8px 12px' }} onClick={() => speak(text.voiceTest)}>Test</button>
             </div>
           </div>
           {!canSpeak() && <div className="small" style={{ color: 'var(--red)', paddingTop: 8 }}>Dein Browser unterstützt keine Sprachausgabe.</div>}

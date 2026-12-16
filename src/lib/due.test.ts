@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { completeLesson, dueCards, getState, rateCard } from '../store'
-import { LESSONS } from '../data/lessons'
+import { COURSES } from '../course'
+
+const LESSONS = COURSES.fr.lessons
 
 describe('due cards', () => {
   it('does not bring up the other direction of a word after the session is finished', () => {

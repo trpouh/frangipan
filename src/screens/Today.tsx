@@ -1,14 +1,20 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { LESSONS, lessonNo } from '../data/lessons'
+import { course } from '../course'
+import LangPicker from '../components/LangPicker'
+import { openLogin } from '../components/LoginSheet'
+import { lessonNo } from '../data/lessons'
+import { useSync } from '../sync'
 import { currentStreak, dueCards, nextLesson, useAppState, useNow } from '../store'
 import { Arrow, Bolt, Gaps, Hash, Headphones, Shuffle, Translate, VerbIcon } from '../components/Icons'
 
-const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
+const WEEKDAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
 const MONTHS = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.']
 
 export default function Today() {
   const s = useAppState()
+  const { lessons: LESSONS, text, sentences } = course()
+  const { status, ready } = useSync()
   const now = useNow()
   // `now` only triggers the recount; the count itself always uses the current time
   const due = useMemo(() => dueCards(s), [s, now])
@@ -21,17 +27,26 @@ export default function Today() {
   const streak = currentStreak(s)
   const d = new Date()
   const hour = d.getHours()
-  const greet = hour < 5 || hour >= 18 ? 'Bonsoir,' : 'Bonjour,'
-  const noLessons = Object.keys(s.lessons).length === 0
+  const greet = hour < 5 || hour >= 18 ? text.evening : text.morning
+  const noLessons = !LESSONS.some((l) => s.lessons[l.id]?.done)
 
   return (
     <div className="screen with-tabs">
+      {ready && status === 'signed-out' && (
+        <div className="save-hint">
+          <span>Nur auf diesem Gerät gespeichert</span>
+          <button onClick={openLogin}>Sichern</button>
+        </div>
+      )}
       <div className="page-head">
         <div className="head-row">
           <div className="eyebrow">{WEEKDAYS[d.getDay()]}, {d.getDate()}. {MONTHS[d.getMonth()]}</div>
-          {streak > 0 && <span className="streak"><Bolt /> {streak} {streak === 1 ? 'Tag' : 'Tage'}</span>}
+          <div style={{ display: 'flex', gap: 8 }}>
+            {streak > 0 && <span className="streak" title={`${streak} ${streak === 1 ? 'Tag' : 'Tage'} am Stück`}><Bolt /> {streak}</span>}
+            <LangPicker />
+          </div>
         </div>
-        <h1 className="display">{greet}<br /><em>on y va ?</em></h1>
+        <h1 className="display">{greet}<br /><em>{text.go}</em></h1>
       </div>
 
       {due.length > 0 ? (
@@ -81,7 +96,7 @@ export default function Today() {
       <div className="section">
         <div className="eyebrow">Schnell üben</div>
         <div className="tiles">
-          <Link to="/ueben/satz" className="tile"><Shuffle />Sätze</Link>
+          {sentences && <Link to="/ueben/satz" className="tile"><Shuffle />Sätze</Link>}
           <Link to="/ueben/listen" className="tile"><Headphones />Hören</Link>
           <Link to="/ueben/translate" className="tile"><Translate />Übersetzen</Link>
         </div>

@@ -1,0 +1,42 @@
+id: 3
+unit: Primeros pasos
+title: Ser y estar
+topic: Zweimal „sein“ · Präsens
+grammar:
+  - title: Personalpronomen
+    trivia: In Lateinamerika benutzt man vosotros nicht. Dort sagt man auch unter Freunden ustedes.
+    rule: usted (Sie) steht mit der Form von él/ella, ustedes (Sie, Mehrzahl) mit der von ellos/ellas.
+    table: [ [ yo, ich ], [ tú, du ], [ él / ella / usted, er / sie / Sie ], [ nosotros / nosotras, wir ], [ vosotros / vosotras, ihr ], [ ellos / ellas / ustedes, sie / Sie ] ]
+  - title: ser oder estar?
+    trivia: Der Unterschied kann viel ausmachen – „es aburrido“ heißt „er ist langweilig“, „está aburrido“ heißt „ihm ist langweilig“.
+    rule: ser sagt, was oder wie jemand grundsätzlich ist. estar sagt, wo etwas ist und wie es gerade geht.
+    table: [ [ "Herkunft, Beruf", "ser: Soy de Austria." ], [ Eigenschaft, "ser: Ana es simpática." ], [ Ort, "estar: Estoy en casa." ], [ Befinden, "estar: Estoy cansado." ] ]
+  - title: Maskulin und feminin
+    trivia: Ausnahmen gibt es auch – el día und el problema sind maskulin, la mano ist feminin.
+    rule: Wörter auf -o sind meist maskulin (el), auf -a meist feminin (la). Adjektive richten sich danach.
+    table: [ [ maskulin, el chico cansado ], [ feminin, la chica cansada ], [ Plural, los chicos cansados ] ]
+verbs: [ [ ser, present ], [ estar, present ] ]
+vocab:
+  - { es: cansado, de: müde, alt: [ cansada ] }
+  - { es: contento, de: froh, alt: [ contenta ], deAlt: [ zufrieden ] }
+  - { es: simpático, de: nett, alt: [ simpática ], deAlt: [ sympathisch ] }
+  - { es: alto, de: groß (Person), alt: [ alta ], deAlt: [ groß, hoch ] }
+  - { es: aquí, de: hier }
+  - { es: la casa, de: das Haus, note: "en casa = zu Hause" }
+  - { es: el chico, de: der Junge }
+  - { es: la chica, de: das Mädchen }
+  - { es: dónde, de: wo }
+phrases:
+  - { es: "¿De dónde eres?", de: "Woher kommst du?", deAlt: [ "Woher bist du?" ] }
+  - { es: Soy de Austria., de: Ich komme aus Österreich., deAlt: [ Ich bin aus Österreich. ] }
+  - { es: Estoy en casa., de: Ich bin zu Hause., deAlt: [ Ich bin daheim. ] }
+  - { es: Estamos cansados., de: Wir sind müde., alt: [ Estamos cansadas. ] }
+exercises:
+  - { type: cloze, text: ___ de Austria., answers: [ [ Soy ] ], de: Ich komme aus Österreich., explain: Herkunft → ser. }
+  - { type: cloze, text: "¿Dónde ___ Ana?", answers: [ [ está ] ], de: "Wo ist Ana?", explain: Ort → estar. }
+  - { type: choose, prompt: Ana ___ muy simpática., options: [ es, está, eres ], answer: 0, explain: Eigenschaft → ser. }
+  - { type: choose, prompt: Hoy ___ cansado., options: [ estoy, soy, es ], answer: 0, explain: Befinden → estar. }
+  - { type: listen, es: "¿De dónde eres?", de: "Woher kommst du?", distract: [ estás, aquí ] }
+  - { type: build, de: Wir sind zu Hause., es: Estamos en casa., distract: [ somos, la ] }
+  - { type: translate, dir: es-de, src: Los chicos están contentos., answers: [ Die Jungen sind froh., Die Jungs sind froh., Die Kinder sind froh., Die Jungen sind zufrieden., Die Jungs sind zufrieden. ] }
+  - { type: translate, dir: de-es, src: Ich bin müde., answers: [ Estoy cansado., Estoy cansada., Yo estoy cansado., Yo estoy cansada. ] }

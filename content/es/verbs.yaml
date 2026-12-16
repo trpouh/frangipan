@@ -1,0 +1,43 @@
+# Konjugationstabellen (Präsens): yo, tú, él/ella, nosotros, vosotros, ellos/ellas.
+
+ser:
+  inf: ser
+  de: sein
+  present: [ soy, eres, es, somos, sois, son ]
+  note: ser = was jemand ist (Name, Beruf, Herkunft, Eigenschaft).
+estar:
+  inf: estar
+  de: sein, sich befinden
+  present: [ estoy, estás, está, estamos, estáis, están ]
+  note: estar = wo jemand ist und wie es gerade geht.
+llamarse:
+  inf: llamarse
+  de: heißen
+  present: [ me llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman ]
+  note: Wörtlich „sich nennen“ – das Pronomen steht vor dem Verb.
+tener:
+  inf: tener
+  de: haben
+  present: [ tengo, tienes, tiene, tenemos, tenéis, tienen ]
+  note: Auch beim Alter – tengo veinte años.
+querer:
+  inf: querer
+  de: wollen, möchten
+  present: [ quiero, quieres, quiere, queremos, queréis, quieren ]
+  note: e wird zu ie, außer bei nosotros und vosotros.
+hablar:
+  inf: hablar
+  de: sprechen
+  present: [ hablo, hablas, habla, hablamos, habláis, hablan ]
+trabajar:
+  inf: trabajar
+  de: arbeiten
+  present: [ trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan ]
+comer:
+  inf: comer
+  de: essen
+  present: [ como, comes, come, comemos, coméis, comen ]
+vivir:
+  inf: vivir
+  de: wohnen, leben
+  present: [ vivo, vives, vive, vivimos, vivís, viven ]

@@ -1,0 +1,38 @@
+id: 5
+unit: Au quotidien
+title: Les nombres 21–100
+topic: Zahlen · Alter & Preise
+grammar:
+  - title: 70, 80, 90 – rechnen!
+    trivia: "In Belgien und der Schweiz ist es einfacher: septante (70) und nonante (90). In Teilen der Schweiz sagt man auch huitante (80)."
+    rule: Ab 70 zählt man in Zwanzigern weiter. « et » nur bei 21, 31, 41, 51, 61 und 71.
+    table:
+      - [ "70", soixante-dix (60 + 10) ]
+      - [ "71", soixante et onze (60 + 11) ]
+      - [ "80", quatre-vingts (4 × 20) ]
+      - [ "81", "quatre-vingt-un (kein s, kein et)" ]
+      - [ "90", quatre-vingt-dix (4 × 20 + 10) ]
+      - [ "99", quatre-vingt-dix-neuf ]
+numbers: [ 21, 100 ]
+vocab:
+  - { fr: le prix, de: der Preis }
+  - { fr: l'euro, de: der Euro }
+  - { fr: le numéro, de: die Nummer }
+  - { fr: cher, de: teuer }
+  - { fr: pas cher, de: günstig, deAlt: [ billig, nicht teuer ] }
+phrases:
+  - { fr: Ça fait combien ?, de: Wie viel macht das?, deAlt: [ Was macht das? ] }
+  - { fr: J'ai trente-deux ans., de: Ich bin zweiunddreißig Jahre alt., deAlt: [ Ich bin 32 Jahre alt., Ich bin 32. ] }
+  - { fr: Ça coûte quatre-vingts euros., de: Das kostet achtzig Euro., deAlt: [ Das kostet 80 Euro. ] }
+exercises:
+  - { type: number, min: 21, max: 69 }
+  - type: choose
+    prompt: Wie sagt man 90?
+    options: [ soixante-dix, quatre-vingt-dix, quatre-vingts ]
+    answer: 1
+    explain: 70 = 60+10, 80 = 4×20, 90 = 4×20+10.
+  - { type: number, min: 70, max: 99 }
+  - { type: price }
+  - { type: translate, dir: de-fr, src: Ich bin 32 Jahre alt., answers: [ J'ai trente-deux ans., J'ai trente deux ans. ] }
+  - { type: number, min: 70, max: 100 }
+  - { type: price }

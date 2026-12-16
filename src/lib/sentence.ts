@@ -1,9 +1,13 @@
 // Random sentence generator: subject + conjugated verb + complement, in présent / passé composé /
 // futur proche, optionally negated – with a matching German translation.
-import { expandForm, formsOf, TENSES, VERBS } from '../data/verbs'
-import { EVERYDAY, type Everyday } from '../data/everyday'
-import type { Exercise, TenseId } from '../data/types'
+import { COURSES } from '../course'
+import { expandForm, formsOf } from '../data/verbs'
+import type { Everyday, Exercise, TenseId } from '../data/types'
 import { shuffle } from './check'
+
+// the generator knows French grammar only
+const FR = COURSES.fr
+const { verbs: VERBS, tenses: TENSES, everyday: EVERYDAY } = FR
 
 interface Subject { fr: string; de: string; p: number; fem?: boolean }
 
@@ -295,7 +299,7 @@ export function randomSentence(opts: SentenceOpts = {}): Sentence {
   // « un ami qui … » – the relative pronoun is the subject: third person singular
   if (f?.fr.endsWith(' qui')) s = SUBJECTS.find((x) => x.fr === (f.fr.includes('amie') ? 'elle' : 'il'))!
 
-  const raw = formsOf(t.verb, tense)[s.p]
+  const raw = formsOf(t.verb, tense, FR)[s.p]
   const main = agree(raw, s)
   // je / tu / nous / vous can be either gender – accept every agreement variant
   const ambiguous = !['il', 'elle', 'ils', 'elles', 'Marie', 'Paul', 'mes parents'].includes(s.fr)

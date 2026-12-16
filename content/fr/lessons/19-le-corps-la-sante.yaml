@@ -1,0 +1,32 @@
+id: 19
+unit: Mein Alltag
+kind: vocab
+title: Le corps & la santé
+topic: Wortschatz · Körper & beim Arzt
+grammar:
+  - title: avoir mal à
+    trivia: "Falle: « J’ai mal au cœur » heißt nicht, dass das Herz wehtut, sondern „Mir ist übel“."
+    rule: „Mir tut … weh“ = j’ai mal + à + Körperteil. Achtung auf die Verschmelzung.
+    table: [ [ à la tête, Kopfschmerzen ], [ au ventre, Bauchschmerzen (à + le) ], [ à l'oreille, Ohrenschmerzen ], [ aux dents, Zahnschmerzen (à + les) ] ]
+vocab:
+  - { fr: la tête, de: der Kopf }
+  - { fr: le bras, de: der Arm }
+  - { fr: la main, de: die Hand }
+  - { fr: la jambe, de: das Bein }
+  - { fr: le pied, de: der Fuß }
+  - { fr: le ventre, de: der Bauch }
+  - { fr: le dos, de: der Rücken }
+  - { fr: les yeux, de: die Augen, note: "Singular: un œil." }
+  - { fr: la bouche, de: der Mund }
+  - { fr: le nez, de: die Nase }
+  - { fr: l'oreille, de: das Ohr }
+  - { fr: les dents, de: die Zähne }
+  - { fr: le médecin, de: der Arzt, deAlt: [ die Ärztin ] }
+  - { fr: malade, de: krank }
+  - { fr: le médicament, de: das Medikament }
+phrases:
+  - { fr: J'ai mal à la tête., de: Ich habe Kopfschmerzen., deAlt: [ Mir tut der Kopf weh. ] }
+  - { fr: J'ai mal au ventre., de: Ich habe Bauchschmerzen., deAlt: [ Mir tut der Bauch weh. ] }
+  - { fr: Je suis malade., de: Ich bin krank. }
+  - { fr: Je dois aller chez le médecin., de: Ich muss zum Arzt gehen., note: "Zu einer Person: chez." }
+exercises: []

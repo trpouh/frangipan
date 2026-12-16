@@ -1,0 +1,46 @@
+id: 5
+unit: Mi vida
+title: En el café
+topic: Bestellen, bezahlen · querer
+grammar:
+  - title: Höflich bestellen
+    trivia: Ein cortado ist ein Espresso mit wenig Milch. Der Name kommt von cortar (schneiden) – die Milch „schneidet“ den Kaffee.
+    rule: "quiero ist direkt, quería klingt höflicher. Im Café reicht auch die Sache selbst mit por favor."
+    examples:
+      - { es: "Quería un café, por favor.", de: "Ich hätte gern einen Kaffee, bitte." }
+      - { es: "Un agua, por favor.", de: "Ein Wasser, bitte." }
+  - title: hay
+    trivia: "hay spricht man wie das deutsche „Ei“, denn das h ist im Spanischen immer stumm."
+    rule: "hay heißt „es gibt“ und bleibt immer gleich, egal ob eine Sache oder viele."
+    examples:
+      - { es: "¿Hay un baño aquí?", de: "Gibt es hier eine Toilette?" }
+      - { es: Hay dos mesas., de: Es gibt zwei Tische. }
+verbs: [ [ querer, present ] ]
+vocab:
+  - { es: el café, de: der Kaffee, deAlt: [ das Café ] }
+  - { es: la leche, de: die Milch }
+  - { es: el agua, de: das Wasser, note: "Feminin, aber wegen des betonten a mit el – el agua fría." }
+  - { es: el té, de: der Tee }
+  - { es: la cerveza, de: das Bier }
+  - { es: el pan, de: das Brot }
+  - { es: el bocadillo, de: das belegte Brötchen, deAlt: [ das Sandwich, das Brötchen ] }
+  - { es: la mesa, de: der Tisch }
+  - { es: la cuenta, de: die Rechnung }
+  - { es: con, de: mit }
+  - { es: sin, de: ohne }
+  - { es: el baño, de: die Toilette, deAlt: [ das Bad, das Badezimmer, das WC ] }
+phrases:
+  - { es: "Quería un café con leche, por favor.", de: "Ich hätte gern einen Milchkaffee, bitte.", alt: [ "Quiero un café con leche, por favor." ], deAlt: [ "Ich möchte einen Milchkaffee, bitte.", "Ich hätte gern einen Kaffee mit Milch, bitte." ] }
+  - { es: "La cuenta, por favor.", de: "Die Rechnung, bitte." }
+  - { es: "¿Algo más?", de: "Noch etwas?", deAlt: [ "Sonst noch etwas?" ] }
+  - { es: Nada más., de: Das ist alles., deAlt: [ Nichts weiter., Sonst nichts. ] }
+exercises:
+  - { type: cloze, text: "Un café ___ leche, por favor.", answers: [ [ con ] ], de: "Einen Kaffee mit Milch, bitte." }
+  - { type: listen, es: "La cuenta, por favor.", de: "Die Rechnung, bitte.", distract: [ mesa, leche ] }
+  - { type: cloze, text: "¿___ una cerveza?", answers: [ [ Quieres ] ], de: "Willst du ein Bier?" }
+  - { type: price, max: 20 }
+  - { type: choose, prompt: "___ dos mesas. (Es gibt zwei Tische.)", options: [ Hay, Son, Están ], answer: 0 }
+  - { type: build, de: Wir möchten ein Wasser ohne Eis., es: Queremos un agua sin hielo., distract: [ con, quieren ], explain: "el hielo = das Eis (Eiswürfel)." }
+  - { type: translate, dir: de-es, src: "Einen Tee, bitte.", answers: [ "Un té, por favor." ] }
+  - { type: price, max: 20 }
+  - { type: translate, dir: es-de, src: Quiero un bocadillo., answers: [ Ich möchte ein belegtes Brötchen., Ich will ein belegtes Brötchen., Ich möchte ein Sandwich., Ich will ein Sandwich., Ich möchte ein Brötchen., Ich will ein Brötchen. ] }

@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
-import { LESSONS, lessonNo } from '../data/lessons'
-import { VERBS } from '../data/verbs'
+import { course } from '../course'
+import { lessonNo } from '../data/lessons'
 import { currentStreak, isUnlocked, nextLesson, useAppState } from '../store'
 import { Bolt, Check, Lock } from '../components/Icons'
 import { PageHead } from '../components/ui'
 
 export default function Lessons() {
   const s = useAppState()
+  const { lessons: LESSONS, verbs, name, text } = course()
   const done = LESSONS.filter((l) => s.lessons[l.id]?.done).length
   const current = nextLesson(s)
   const streak = currentStreak(s)
@@ -15,8 +16,8 @@ export default function Lessons() {
   return (
     <div className="screen with-tabs">
       <PageHead
-        eyebrow="Kurs Französisch"
-        title="Leçons"
+        eyebrow={`Kurs ${name}`}
+        title={text.lessons}
         sub={`Niveau A1 · ${done} von ${LESSONS.length} erledigt`}
         right={streak > 0 ? <span className="streak"><Bolt /> {streak} {streak === 1 ? 'Tag' : 'Tage'}</span> : undefined}
       />
@@ -37,7 +38,7 @@ export default function Lessons() {
                 l.grammar?.length && 'Grammatik',
                 l.vocab.length && `${l.vocab.length} Wörter`,
                 l.phrases.length && `${l.phrases.length} Phrasen`,
-                ...(l.verbs ?? []).map(([v]) => VERBS[v].inf).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2),
+                ...(l.verbs ?? []).map(([v]) => verbs[v].inf).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2),
               ].filter(Boolean) as string[]
               if (current?.id === l.id) {
                 return (

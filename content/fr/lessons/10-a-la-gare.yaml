@@ -1,0 +1,46 @@
+id: 8
+unit: Unterwegs
+title: À la gare
+topic: Bahnhof · aller & venir
+grammar:
+  - title: à + le = au
+    trivia: Im Altfranzösischen hieß es noch « al ». Das l wurde mit der Zeit zu u – genau wie bei cheval → chevaux.
+    rule: à (nach, zu, in) und de (von, aus) verschmelzen mit le und les.
+    table:
+      - [ à + le, au cinéma ]
+      - [ à + la, à la gare ]
+      - [ à + l', à l'hôtel ]
+      - [ à + les, aux toilettes ]
+      - [ de + le, du bureau ]
+      - [ de + les, des États-Unis ]
+  - title: Städte & Länder
+    trivia: "Ein paar Länder auf -e sind trotzdem maskulin: le Mexique, le Cambodge, le Mozambique. Also: au Mexique!"
+    rule: "Städte: à Paris / de Paris. Feminine Länder (meist auf -e): en France / de France. Maskuline: au Canada / du Canada."
+verbs: [ [ aller, present ], [ venir, present ] ]
+vocab:
+  - { fr: la gare, de: der Bahnhof }
+  - { fr: le train, de: der Zug }
+  - { fr: le billet, de: die Fahrkarte, deAlt: [ das Ticket ] }
+  - { fr: le quai, de: der Bahnsteig }
+  - { fr: l'aller simple, de: die einfache Fahrt }
+  - { fr: l'aller-retour, de: die Hin- und Rückfahrt }
+  - { fr: le départ, de: die Abfahrt }
+  - { fr: l'arrivée, de: die Ankunft }
+  - { fr: en retard, de: verspätet, deAlt: [ zu spät ] }
+  - { fr: à l'heure, de: pünktlich }
+phrases:
+  - { fr: "Un aller-retour pour Lyon, s'il vous plaît.", de: "Eine Hin- und Rückfahrkarte nach Lyon, bitte." }
+  - { fr: Le train est en retard., de: Der Zug hat Verspätung., deAlt: [ Der Zug ist verspätet. ] }
+  - { fr: Je vais à Paris., de: Ich fahre nach Paris., deAlt: [ Ich gehe nach Paris. ] }
+  - { fr: D'où viens-tu ?, de: Woher kommst du?, alt: [ Tu viens d'où ? ] }
+exercises:
+  - { type: cloze, text: Nous ___ à Paris demain., answers: [ [ allons ] ], de: Wir fahren morgen nach Paris. }
+  - { type: listen, fr: Le train est en retard., de: Der Zug hat Verspätung., distract: [ trente, retour, l'heure ] }
+  - { type: choose, prompt: ils ___ (aller), options: [ allent, vont, vais ], answer: 1 }
+  - { type: translate, dir: fr-de, src: Je vais à la gare., answers: [ Ich gehe zum Bahnhof., Ich fahre zum Bahnhof. ] }
+  - { type: translate, dir: de-fr, src: Wo ist der Bahnsteig?, answers: [ Où est le quai ? ] }
+  - { type: cloze, text: Je ___ d'Allemagne., answers: [ [ viens ] ], de: Ich komme aus Deutschland. }
+  - { type: cloze, text: "Ce soir, je vais ___ cinéma.", answers: [ [ au ] ], de: Heute Abend gehe ich ins Kino., explain: à + le = au. }
+  - { type: cloze, text: Nous allons ___ gare., answers: [ [ à la ] ], de: Wir gehen zum Bahnhof. }
+  - { type: build, de: Der Zug nach Lyon fährt um acht Uhr ab., fr: Le train pour Lyon part à huit heures. }
+  - { type: time }

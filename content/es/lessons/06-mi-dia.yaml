@@ -1,0 +1,42 @@
+id: 6
+unit: Mi vida
+title: Mi día
+topic: Alltag · Verben auf -ar, -er, -ir
+grammar:
+  - title: Drei Verbgruppen
+    trivia: "Neue Verben kommen fast immer in die erste Gruppe – chatear (chatten) oder googlear (googeln)."
+    rule: "Die Endung des Infinitivs entscheidet. Nimm -ar, -er oder -ir weg und häng die passende Endung an."
+    table: [ [ hablar, "hablo, hablas, habla, hablamos, habláis, hablan" ], [ comer, "como, comes, come, comemos, coméis, comen" ], [ vivir, "vivo, vives, vive, vivimos, vivís, viven" ] ]
+  - title: Verneinen mit no
+    trivia: "Doppelt verneinen ist im Spanischen richtig – „No como nada“ heißt „Ich esse nichts“."
+    rule: "no steht direkt vor dem Verb."
+    examples:
+      - { es: No trabajo hoy., de: Ich arbeite heute nicht. }
+      - { es: No hablo alemán., de: Ich spreche kein Deutsch. }
+verbs: [ [ hablar, present ], [ trabajar, present ], [ comer, present ], [ vivir, present ] ]
+vocab:
+  - { es: hoy, de: heute }
+  - { es: mañana, de: morgen, note: "la mañana = der Morgen" }
+  - { es: siempre, de: immer }
+  - { es: mucho, de: viel }
+  - { es: un poco, de: ein bisschen, deAlt: [ ein wenig, etwas ] }
+  - { es: el día, de: der Tag, note: "Endet auf -a, ist aber maskulin." }
+  - { es: el trabajo, de: die Arbeit, deAlt: [ der Job ] }
+  - { es: la ciudad, de: die Stadt }
+  - { es: alemán, de: Deutsch (Sprache), deAlt: [ Deutsch ] }
+  - { es: español, de: Spanisch (Sprache), deAlt: [ Spanisch ] }
+phrases:
+  - { es: "¿Dónde vives?", de: "Wo wohnst du?", deAlt: [ "Wo lebst du?" ] }
+  - { es: Vivo en Viena., de: Ich wohne in Wien., deAlt: [ Ich lebe in Wien. ] }
+  - { es: Hablo un poco de español., de: Ich spreche ein bisschen Spanisch., alt: [ Hablo un poco español. ], deAlt: [ Ich spreche ein wenig Spanisch. ] }
+  - { es: Hoy no trabajo., de: Heute arbeite ich nicht., alt: [ No trabajo hoy. ], deAlt: [ Ich arbeite heute nicht. ] }
+  - { es: No entiendo., de: Ich verstehe nicht., deAlt: [ Das verstehe ich nicht. ] }
+exercises:
+  - { type: cloze, text: "¿___ español?", answers: [ [ Hablas ] ], de: "Sprichst du Spanisch?" }
+  - { type: cloze, text: Ana ___ en una ciudad., answers: [ [ vive ] ], de: Ana wohnt in einer Stadt. }
+  - { type: choose, prompt: "nosotros ___ (comer)", options: [ comemos, comen, comimos, comamos ], answer: 0 }
+  - { type: listen, es: Hablo un poco de español., de: Ich spreche ein bisschen Spanisch., distract: [ mucho, alemán ] }
+  - { type: build, de: Meine Eltern arbeiten viel., es: Mis padres trabajan mucho., distract: [ trabajamos, muy ] }
+  - { type: translate, dir: de-es, src: Ich wohne in Madrid., answers: [ Vivo en Madrid., Yo vivo en Madrid. ] }
+  - { type: translate, dir: es-de, src: Siempre comemos en casa., answers: [ Wir essen immer zu Hause., Wir essen immer daheim. ] }
+  - { type: cloze, text: Hoy ___ trabajo., answers: [ [ "no" ] ], de: Heute arbeite ich nicht. }

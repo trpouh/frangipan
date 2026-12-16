@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { DECKS } from '../data/cards'
-import { formsOf, pronounFor, PERSONS, TENSES } from '../data/verbs'
+import { course } from '../course'
+import { formsOf, pronounFor } from '../data/verbs'
 import { lessonById, lessonNo } from '../data/lessons'
 import type { CardDef, DeckId } from '../data/types'
 import { check, type Verdict } from '../lib/check'
@@ -13,13 +13,13 @@ import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../component
 import { Play } from '../components/Icons'
 import { speak } from '../lib/speech'
 
-const KIND_LABEL: Record<CardDef['kind'], [string, string]> = {
-  'de-fr': ['DE → FR', 'Deutsch'],
-  'fr-de': ['FR → DE', 'Français'],
+const kindLabels = (): Record<CardDef['kind'], [string, string]> => ({
+  'de-fr': [`DE → ${course().code}`, 'Deutsch'],
+  'fr-de': [`${course().code} → DE`, course().ownName],
   conj: ['', ''],
   'num-read': ['Zahl → Wort', 'Zahl'],
   'num-listen': ['Hören → Zahl', 'Hören'],
-}
+})
 const DECK_LABEL: Record<DeckId, string> = { vocab: 'Vokabel', phrase: 'Phrase', conj: 'Konjugation', numbers: 'Zahl', mistakes: 'Aus Fehlern' }
 
 export default function Review() {
@@ -43,7 +43,7 @@ export default function Review() {
         <SessionHeader done={1} total={1} label={`${total}/${total}`} onClose={() => nav('/')} />
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
           {total ? <AlmondCrack /> : <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>}
-          <h2 className="display" style={{ color: 'var(--ink)' }}>{total ? 'C’est fait !' : 'Rien à faire.'}</h2>
+          <h2 className="display" style={{ color: 'var(--ink)' }}>{total ? course().text.reviewDone : course().text.reviewEmpty}</h2>
           <p style={{ margin: 0, fontSize: 16 }}>
             {total ? `${total} ${total === 1 ? 'Karte' : 'Karten'} wiederholt.` : 'Gerade sind keine Karten fällig.'}
           </p>
@@ -115,7 +115,7 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
     ? result.verdict === 'correct' && !peeked ? 'good' : result.verdict === 'wrong' ? 'again' : 'hard'
     : null
 
-  const [kindLabel, sideLabel] = KIND_LABEL[card.kind]
+  const [kindLabel, sideLabel] = kindLabels()[card.kind]
   const typing = mode === 'type' && !revealed
   const highlight = suggest ?? 'good'
 
@@ -125,7 +125,7 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
         <div className="card-top">
           <span className="tag"><b>{DECK_LABEL[card.deck]}</b>{[kindLabel, (typing || !kindLabel) && mode === 'type' && 'Tippen'].filter(Boolean).join(' · ')}</span>
           <span className="card-from">
-            {again && 'Nochmal dran · '}{card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)} · ${lesson.title}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
+            {again && 'Nochmal dran · '}{card.conj ? course().tenses[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)} · ${lesson.title}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
           </span>
         </div>
 
@@ -215,7 +215,7 @@ function Front({ card, sideLabel, dim }: { card: CardDef; sideLabel: string; dim
       <div className={`q ${dim ? 'small' : ''}`} style={card.kind === 'num-read' && !dim ? { fontSize: 64, lineHeight: '64px' } : undefined}>
         {card.prompt}
       </div>
-      {!dim && card.kind === 'de-fr' && /^(der|die|das|ein|eine) /.test(card.prompt) && /^(le|la|les|un|une|des) |^l['’]/i.test(card.answers[0]) && card.answers[0].split(' ').length <= 3 && (
+      {!dim && card.kind === 'de-fr' && /^(der|die|das|ein|eine) /.test(card.prompt) && course().article.test(card.answers[0]) && card.answers[0].split(' ').length <= 3 && (
         <div className="hint">mit Artikel schreiben</div>
       )}
     </div>
@@ -230,7 +230,7 @@ function Back({ card }: { card: CardDef }) {
         <div className="conj">
           {forms.map((f, i) => (
             <div key={i} className={i === card.conj!.person ? 'hl' : ''}>
-              <span>{pronounFor(i, f) === "j'" ? "j'" : PERSONS[i]}</span>
+              <span>{pronounFor(i, f) === "j'" ? "j'" : course().persons[i]}</span>
               <span>{f}</span>
             </div>
           ))}
@@ -244,7 +244,7 @@ function Back({ card }: { card: CardDef }) {
     <div className="answer">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="eyebrow" style={{ color: isFrAnswer ? 'var(--blue)' : undefined }}>
-          {card.kind === 'num-listen' ? 'Zahl' : isFrAnswer ? 'Français' : 'Deutsch'}
+          {card.kind === 'num-listen' ? 'Zahl' : isFrAnswer ? course().ownName : 'Deutsch'}
         </div>
         {card.speak && isFrAnswer && <SpeakButton text={card.speak} />}
       </div>
@@ -256,8 +256,4 @@ function Back({ card }: { card: CardDef }) {
       {card.note && <div className="note"><span>{card.note}</span></div>}
     </div>
   )
-}
-
-export function deckName(id: DeckId) {
-  return DECKS.find((d) => d.id === id)?.name ?? id
 }

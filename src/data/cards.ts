@@ -1,11 +1,13 @@
-import { LESSONS } from './lessons'
-import { formsOf, pronounFor, expandForm, VERBS, TENSES, PERSONS } from './verbs'
-import { formatNumber, frenchNumber, numberSolutions } from '../lib/numbers'
-import type { CardDef, DeckId, Item, Lesson, TenseId } from './types'
+import { cardPrefix, course, type Course } from '../course'
+import { formsOf, pronounFor, expandForm } from './verbs'
+import { formatNumber } from '../lib/numbers'
+import type { CardDef, DeckId, Item, LangId, Lesson, TenseId } from './types'
 
-export const DECKS: { id: DeckId; name: string; meta: string }[] = [
-  { id: 'vocab', name: 'Vokabeln', meta: 'DE ⇄ FR' },
-  { id: 'phrase', name: 'Phrasen', meta: 'DE ⇄ FR · Hören' },
+// Card ids are the key of the stored progress: never change how they are built.
+
+export const decks = (c: Course = course()): { id: DeckId; name: string; meta: string }[] => [
+  { id: 'vocab', name: 'Vokabeln', meta: `DE ⇄ ${c.code}` },
+  { id: 'phrase', name: 'Phrasen', meta: `DE ⇄ ${c.code} · Hören` },
   { id: 'conj', name: 'Konjugation', meta: 'Tippen' },
   { id: 'numbers', name: 'Zahlen', meta: 'Zahl ⇄ Wort · Hören' },
   { id: 'mistakes', name: 'Aus Fehlern', meta: 'automatisch gesammelt' },
@@ -28,18 +30,18 @@ export function itemCards(it: Item, deck: 'vocab' | 'phrase', lesson?: number, i
   ]
 }
 
-export function conjCards(verb: string, tense: TenseId, lesson?: number): CardDef[] {
-  const v = VERBS[verb]
-  return formsOf(verb, tense).map((form, person) => {
+export function conjCards(verb: string, tense: TenseId, lesson?: number, c: Course = course()): CardDef[] {
+  const v = c.verbs[verb]
+  return formsOf(verb, tense, c).map((form, person) => {
     const variants = expandForm(form)
-    const pron = pronounFor(person, variants[0])
-    const pronouns = pron === "j'" ? ["j'"] : PERSONS[person].split(' / ')
+    const pron = pronounFor(person, variants[0], c)
+    const pronouns = pron === "j'" ? ["j'"] : c.persons[person].split(' / ')
     const withPron = (f: string, p = pronouns[0]) => (p === "j'" ? `j'${f}` : `${p} ${f}`)
     return {
-      id: `c:${slug(verb)}:${tense}:${person}`,
+      id: `${cardPrefix(c.id)}c:${slug(verb)}:${tense}:${person}`,
       deck: 'conj' as const,
       kind: 'conj' as const,
-      prompt: `${pron === "j'" ? 'je' : PERSONS[person]} — ?`,
+      prompt: `${pron === "j'" ? 'je' : c.persons[person]} — ?`,
       answers: [form, ...variants.filter((x) => x !== form), ...variants.flatMap((f) => pronouns.map((p) => withPron(f, p)))],
       speak: withPron(variants[0]),
       note: v.note,
@@ -49,30 +51,33 @@ export function conjCards(verb: string, tense: TenseId, lesson?: number): CardDe
   })
 }
 
-export function numberCards(n: number, lesson?: number): CardDef[] {
+export function numberCards(n: number, lesson?: number, c: Course = course()): CardDef[] {
+  const id = `${cardPrefix(c.id)}n:${n}`
   return [
-    { id: `n:${n}:read`, deck: 'numbers', kind: 'num-read', prompt: formatNumber(n), answers: numberSolutions(n), speak: frenchNumber(n), lesson },
-    { id: `n:${n}:listen`, deck: 'numbers', kind: 'num-listen', prompt: '', answers: n >= 10000 ? [formatNumber(n), String(n)] : [String(n)], speak: frenchNumber(n), lesson },
+    { id: `${id}:read`, deck: 'numbers', kind: 'num-read', prompt: formatNumber(n), answers: c.numberSolutions(n), speak: c.number(n), lesson },
+    { id: `${id}:listen`, deck: 'numbers', kind: 'num-listen', prompt: '', answers: n >= 10000 ? [formatNumber(n), String(n)] : [String(n)], speak: c.number(n), lesson },
   ]
 }
 
-export function lessonCards(l: Lesson): CardDef[] {
+export function lessonCards(l: Lesson, c: Course = course()): CardDef[] {
+  const prefix = cardPrefix(c.id)
   const out: CardDef[] = []
-  for (const it of l.vocab) out.push(...itemCards(it, 'vocab', l.id))
-  for (const it of l.phrases) out.push(...itemCards(it, 'phrase', l.id))
-  for (const [verb, tense] of l.verbs ?? []) out.push(...conjCards(verb, tense, l.id))
-  if (l.numberCards) for (const n of l.numberCards) out.push(...numberCards(n, l.id))
-  else if (l.numbers) for (let n = l.numbers[0]; n <= l.numbers[1]; n++) out.push(...numberCards(n, l.id))
+  for (const it of l.vocab) out.push(...itemCards(it, 'vocab', l.id, prefix))
+  for (const it of l.phrases) out.push(...itemCards(it, 'phrase', l.id, prefix))
+  for (const [verb, tense] of l.verbs ?? []) out.push(...conjCards(verb, tense, l.id, c))
+  if (l.numberCards) for (const n of l.numberCards) out.push(...numberCards(n, l.id, c))
+  else if (l.numbers) for (let n = l.numbers[0]; n <= l.numbers[1]; n++) out.push(...numberCards(n, l.id, c))
   return out
 }
 
-let builtin: Map<string, CardDef> | null = null
-export function builtinCards(): Map<string, CardDef> {
-  if (!builtin) {
-    builtin = new Map()
-    for (const l of LESSONS) for (const c of lessonCards(l)) if (!builtin.has(c.id)) builtin.set(c.id, c)
+const builtin: Partial<Record<LangId, Map<string, CardDef>>> = {}
+export function builtinCards(c: Course = course()): Map<string, CardDef> {
+  let m = builtin[c.id]
+  if (!m) {
+    m = builtin[c.id] = new Map()
+    for (const l of c.lessons) for (const card of lessonCards(l, c)) if (!m.has(card.id)) m.set(card.id, card)
   }
-  return builtin
+  return m
 }
 
-export const tenseLabel = (t: TenseId) => TENSES[t]
+export const tenseLabel = (t: TenseId) => course().tenses[t]

@@ -1,0 +1,45 @@
+id: 18
+unit: Mein Alltag
+title: Le futur proche
+topic: Pläne · aller + Infinitiv
+verbs: [ [ aller, futur ], [ faire, futur ], [ partir, present ], [ sortir, present ] ]
+grammar:
+  - title: aller + Infinitiv
+    trivia: "Englisch und Spanisch machen es genauso: I’m going to eat, voy a comer – je vais manger."
+    rule: "Was bald passiert: aller im Präsens + Infinitiv. Wie „ich werde …“ – oder deutsches Präsens mit Zeitangabe."
+    table:
+      - [ je vais partir, ich werde abfahren ]
+      - [ tu vas partir, du wirst abfahren ]
+      - [ il / elle va partir, er / sie wird abfahren ]
+      - [ nous allons partir, wir werden abfahren ]
+      - [ vous allez partir, ihr werdet abfahren ]
+      - [ ils / elles vont partir, sie werden abfahren ]
+  - title: Verneinung
+    trivia: « Ça va pas, non ? » ist keine Frage nach dem Befinden, sondern heißt „Spinnst du?“.
+    rule: ne … pas umschließt aller, der Infinitiv bleibt dahinter.
+    examples: [ { fr: Je ne vais pas travailler demain., de: Ich werde morgen nicht arbeiten. } ]
+vocab:
+  - { fr: la semaine prochaine, de: nächste Woche }
+  - { fr: l'année prochaine, de: nächstes Jahr }
+  - { fr: bientôt, de: bald }
+  - { fr: plus tard, de: später }
+  - { fr: les vacances, de: der Urlaub, deAlt: [ die Ferien ], note: "Immer Plural: les vacances." }
+  - { fr: le voyage, de: die Reise }
+  - { fr: la fête, de: die Party, deAlt: [ das Fest, die Feier ] }
+  - { fr: l'anniversaire, de: der Geburtstag }
+  - { fr: l'avion, de: das Flugzeug }
+  - { fr: la valise, de: der Koffer }
+phrases:
+  - { fr: Je vais partir en vacances., de: Ich werde in den Urlaub fahren., deAlt: [ Ich fahre in den Urlaub. ] }
+  - { fr: Qu'est-ce que tu vas faire demain ?, de: Was wirst du morgen machen?, alt: [ Tu vas faire quoi demain ? ], deAlt: [ Was machst du morgen? ] }
+  - { fr: On va sortir ce soir., de: Wir gehen heute Abend aus., alt: [ Nous allons sortir ce soir. ], deAlt: [ Wir werden heute Abend ausgehen. ] }
+  - { fr: Il va pleuvoir., de: Es wird regnen. }
+exercises:
+  - { type: cloze, text: Je ___ partir demain., answers: [ [ vais ] ], de: Ich werde morgen abfahren. }
+  - { type: cloze, text: Nous ___ ___ un gâteau., answers: [ [ allons ], [ faire ] ], de: Wir werden einen Kuchen backen. }
+  - { type: build, de: Wir werden ins Kino gehen., fr: Nous allons aller au cinéma., alt: [ On va aller au cinéma. ] }
+  - { type: build, de: Ich werde nicht arbeiten., fr: Je ne vais pas travailler., explain: "ne … pas um aller, der Infinitiv danach." }
+  - { type: choose, prompt: Welcher Satz steht im futur proche?, options: [ Je vais manger., Je mange., J'ai mangé. ], answer: 0 }
+  - { type: translate, dir: fr-de, src: Elle va partir en vacances., answers: [ Sie wird in den Urlaub fahren., Sie fährt in den Urlaub. ] }
+  - { type: listen, fr: Qu'est-ce que tu vas faire demain ?, de: Was wirst du morgen machen?, distract: [ vais, fais ] }
+  - { type: cloze, text: Ils ___ ce soir ?, answers: [ [ sortent ] ], de: Gehen sie heute Abend aus? }

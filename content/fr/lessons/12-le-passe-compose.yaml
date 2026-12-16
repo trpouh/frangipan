@@ -1,0 +1,60 @@
+id: 10
+unit: Unterwegs
+title: Le passé composé
+topic: Vergangenheit · Partizipien
+grammar:
+  - title: avoir + Partizip
+    trivia: In Romanen triffst du auf eine andere Vergangenheit, das passé simple (il mangea). Im Gespräch benutzt es heute fast niemand mehr.
+    rule: "Das passé composé ist die normale Vergangenheit: Hilfsverb im Präsens + Partizip. Die meisten Verben nehmen avoir."
+    table:
+      - [ -er → -é, manger → mangé ]
+      - [ -ir → -i, finir → fini ]
+      - [ avoir · être, eu · été ]
+      - [ faire · prendre, fait · pris ]
+      - [ voir · boire · lire, vu · bu · lu ]
+  - title: être bei Bewegung
+    trivia: "Eselsbrücke « la maison d’être »: Stell dir ein Haus vor, in das man kommt, hineingeht, hinaufsteigt, bleibt und aus dem man wieder geht – diese Verben nehmen être."
+    rule: "Verben der Bewegung / Veränderung (aller, venir, arriver, partir, rester, sortir …) und alle reflexiven Verben nehmen être. Dann passt sich das Partizip an: +e feminin, +s Plural."
+    examples: [ { fr: Il est allé à Lyon., de: Er ist nach Lyon gefahren. }, { fr: Elles sont allées à Lyon., de: Sie (fem. Pl.) sind nach Lyon gefahren. } ]
+  - title: Verneinung
+    trivia: "Im Alltag verschwindet das ne: « J’ai pas mangé. » Und aus « Je ne sais pas » wird gesprochen oft « Chais pas »."
+    rule: ne … pas umschließt nur das Hilfsverb.
+    examples: [ { fr: Je n'ai pas mangé., de: Ich habe nicht gegessen. } ]
+verbs: [ [ avoir, passe ], [ être, passe ], [ faire, passe ], [ prendre, passe ], [ manger, passe ], [ aller, passe ] ]
+vocab:
+  - { fr: la semaine dernière, de: letzte Woche }
+  - { fr: déjà, de: schon, deAlt: [ bereits ] }
+  - { fr: pas encore, de: noch nicht }
+  - { fr: manger, de: essen }
+  - { fr: voir, de: sehen }
+  - { fr: acheter, de: kaufen }
+  - { fr: le film, de: der Film }
+phrases:
+  - { fr: J'ai mangé une pizza., de: Ich habe eine Pizza gegessen. }
+  - fr: Elle est allée à Lyon.
+    de: Sie ist nach Lyon gefahren.
+    deAlt: [ Sie ist nach Lyon gegangen. ]
+    note: "aller bildet das passé composé mit être – das Partizip passt sich an: allée."
+  - { fr: Tu as déjà vu ce film ?, de: Hast du diesen Film schon gesehen?, alt: [ As-tu déjà vu ce film ? ] }
+  - { fr: Nous avons pris le train., de: Wir haben den Zug genommen., alt: [ On a pris le train. ] }
+exercises:
+  - { type: cloze, text: "Hier, j'___ mangé une crêpe.", answers: [ [ ai ] ], de: Gestern habe ich eine Crêpe gegessen. }
+  - type: cloze
+    text: Elle est ___ à Lyon.
+    answers: [ [ allée ] ]
+    de: Sie ist nach Lyon gefahren.
+    explain: "Mit être passt sich das Partizip an: elle → allée."
+  - { type: choose, prompt: Partizip von prendre?, options: [ prendu, pris, prit ], answer: 1 }
+  - { type: translate, dir: de-fr, src: Wir haben den Zug genommen., answers: [ Nous avons pris le train., On a pris le train. ] }
+  - { type: listen, fr: Tu as déjà vu ce film ?, de: Hast du diesen Film schon gesehen?, distract: [ vous, fini ] }
+  - { type: translate, dir: fr-de, src: Je n'ai pas encore mangé., answers: [ Ich habe noch nicht gegessen. ] }
+  - type: cloze
+    text: Ils ___ ___ à Paris.
+    answers: [ [ sont ], [ allés, allées ] ]
+    de: Sie sind nach Paris gefahren.
+    explain: aller → être, Plural → allés.
+  - { type: choose, prompt: J'___ fini le travail., options: [ ai, suis ], answer: 0, explain: finir ist keine Bewegung → avoir. }
+  - type: build
+    de: Wir sind ins Kino gegangen.
+    fr: Nous sommes allés au cinéma.
+    alt: [ Nous sommes allées au cinéma., On est allés au cinéma., On est allées au cinéma. ]

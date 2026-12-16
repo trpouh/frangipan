@@ -1,0 +1,48 @@
+id: 16
+unit: Mein Alltag
+title: Les courses
+topic: Einkaufen · Mengen · acheter & devoir
+verbs: [ [ acheter, present ], [ devoir, present ], [ boire, present ] ]
+grammar:
+  - title: Menge + de
+    trivia: « beaucoup » ist aus « beau coup » entstanden – wörtlich ein „schöner Schlag“.
+    rule: Nach Mengenangaben steht nur « de » (vor Vokal d’) – nie du, de la oder des.
+    table: [ [ un kilo de, pommes ], [ une bouteille de, vin ], [ un paquet de, café ], [ beaucoup de, pain ], [ un peu de, sucre ], [ une bouteille d', eau ] ]
+  - title: devoir + Infinitiv
+    trivia: "Als Nomen kennt es jedes Schulkind: les devoirs sind die Hausaufgaben."
+    rule: "„müssen“: devoir konjugiert, das zweite Verb im Infinitiv direkt danach."
+    examples: [ { fr: Je dois acheter du lait., de: Ich muss Milch kaufen. }, { fr: Nous devons partir., de: Wir müssen gehen. } ]
+  - title: "acheter: è"
+    trivia: "Andere Verben lösen dasselbe Problem mit einem Doppelkonsonanten: appeler → j’appelle, aber nous appelons."
+    rule: "Wo die Endung stumm ist, bekommt der Stamm einen accent grave: j’achète, ils achètent – aber nous achetons, vous achetez."
+vocab:
+  - { fr: le kilo, de: das Kilo }
+  - { fr: le gramme, de: das Gramm }
+  - { fr: la bouteille, de: die Flasche }
+  - { fr: le paquet, de: die Packung, deAlt: [ das Paket ] }
+  - { fr: la boîte, de: die Dose, deAlt: [ die Schachtel ], alt: [ la boite ] }
+  - { fr: un peu de, de: ein bisschen, deAlt: [ ein wenig ] }
+  - { fr: beaucoup de, de: viel, deAlt: [ viele ] }
+  - { fr: trop de, de: zu viel, deAlt: [ zu viele ] }
+  - { fr: le sac, de: die Tüte, deAlt: [ die Tasche, das Sackerl ] }
+  - { fr: la caisse, de: die Kasse }
+  - { fr: payer, de: zahlen, deAlt: [ bezahlen ] }
+phrases:
+  - { fr: "Un kilo de pommes, s'il vous plaît.", de: "Ein Kilo Äpfel, bitte." }
+  - { fr: Je dois acheter du lait., de: Ich muss Milch kaufen. }
+  - { fr: C'est tout ?, de: Ist das alles?, deAlt: [ Sonst noch etwas? ] }
+  - { fr: Je paie par carte., de: Ich zahle mit Karte., alt: [ Je paye par carte. ] }
+exercises:
+  - type: cloze
+    text: Un kilo ___ tomates, s’il vous plaît.
+    answers: [ [ de ] ]
+    de: Ein Kilo Tomaten, bitte.
+    explain: Nach Mengenangaben nur de.
+  - { type: choose, prompt: Il y a beaucoup ___ pain., options: [ de, du, des ], answer: 0 }
+  - { type: cloze, text: Nous ___ acheter du lait., answers: [ [ devons ] ], de: Wir müssen Milch kaufen. }
+  - { type: cloze, text: Tu ___ du pain ?, answers: [ [ achètes ] ], de: Kaufst du Brot?, explain: "tu achètes – mit è, weil die Endung stumm ist." }
+  - { type: build, de: Ich muss eine Flasche Wasser kaufen., fr: Je dois acheter une bouteille d'eau. }
+  - { type: listen, fr: "Un kilo de pommes, s'il vous plaît.", de: "Ein Kilo Äpfel, bitte.", distract: [ du, poires ] }
+  - { type: price, max: 100 }
+  - { type: translate, dir: fr-de, src: Elle achète une bouteille de vin., answers: [ Sie kauft eine Flasche Wein. ] }
+  - { type: choose, prompt: vous ___ (boire), options: [ buvez, boivez, boirez ], answer: 0 }
