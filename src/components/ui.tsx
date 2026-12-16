@@ -124,7 +124,7 @@ export function TypedResult({ typed, solution, verdict }: { typed: string; solut
       {verdict === 'correct' ? (
         <span className="dot done" style={{ width: 22, height: 22 }}><Check size={12} /></span>
       ) : verdict === 'wrong' ? (
-        <Close size={18} color="#D6453D" />
+        <Close size={18} color="var(--red)" />
       ) : null}
       <span>
         {verdict === 'correct'

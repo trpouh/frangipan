@@ -38,9 +38,9 @@ export default function Today() {
         <div className="hero">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <div className="eyebrow" style={{ color: 'var(--yellow)' }}>Heute fällig</div>
+              <div className="eyebrow" style={{ color: 'var(--white)' }}>Heute fällig</div>
               <div className="big">{due.length}</div>
-              <div style={{ fontSize: 15, color: 'var(--blue-tint)' }}>Karten · ca. {Math.max(1, Math.round(due.length * 0.2))} Min.</div>
+              <div style={{ fontSize: 15, color: 'var(--white)' }}>Karten · ca. {Math.max(1, Math.round(due.length * 0.2))} Min.</div>
             </div>
             <div className="split">
               {split.vocab > 0 && <div>Vokabeln <b>{split.vocab}</b></div>}
@@ -50,17 +50,17 @@ export default function Today() {
               {split.mistakes > 0 && <div>Fehler <b>{split.mistakes}</b></div>}
             </div>
           </div>
-          <Link to="/lernen" className="btn yellow">Wiederholen starten <Arrow /></Link>
+          <Link to="/lernen" className="btn almond">Wiederholen starten <Arrow /></Link>
         </div>
       ) : (
         <div className="hero">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="eyebrow" style={{ color: 'var(--yellow)' }}>{noLessons ? 'Willkommen' : 'Alles wiederholt'}</div>
+            <div className="eyebrow" style={{ color: 'var(--white)' }}>{noLessons ? 'Willkommen' : 'Alles wiederholt'}</div>
             <div className="done">
               {noLessons ? 'Starte mit Lektion 1 – danach landen die Wörter als Karten in deinen Decks.' : 'Keine Karten fällig. Zeit für eine neue Lektion?'}
             </div>
           </div>
-          {lesson && <Link to={`/lektion/${lesson.id}`} className="btn yellow">Lektion {lessonNo(lesson)} starten <Arrow /></Link>}
+          {lesson && <Link to={`/lektion/${lesson.id}`} className="btn almond">Lektion {lessonNo(lesson)} starten <Arrow /></Link>}
         </div>
       )}
 

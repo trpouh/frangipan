@@ -49,7 +49,7 @@ export default function Cards() {
           <label className="search">
             <Search />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Wort oder Phrase suchen" />
-            {q && <button onClick={() => setQ('')} aria-label="Leeren"><Close size={16} color="#8A8F9E" /></button>}
+            {q && <button onClick={() => setQ('')} aria-label="Leeren"><Close size={16} color="var(--faint)" /></button>}
           </label>
           <button className="icon-btn" aria-label="Karte hinzufügen" onClick={() => setAdding(true)}><Plus /></button>
         </div>

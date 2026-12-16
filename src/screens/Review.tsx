@@ -7,6 +7,7 @@ import type { CardDef, DeckId } from '../data/types'
 import { check, type Verdict } from '../lib/check'
 import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, rateCard, useAppState } from '../store'
+import { AlmondCrack } from '../components/Almond'
 import { Check, Eye, EyeOff } from '../components/Icons'
 import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
 import { Play } from '../components/Icons'
@@ -41,7 +42,7 @@ export default function Review() {
       <div className="screen">
         <SessionHeader done={1} total={1} label={`${total}/${total}`} onClose={() => nav('/')} />
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
-          <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>
+          {total ? <AlmondCrack /> : <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>}
           <h2 className="display" style={{ color: 'var(--ink)' }}>{total ? 'C’est fait !' : 'Rien à faire.'}</h2>
           <p style={{ margin: 0, fontSize: 16 }}>
             {total ? `${total} ${total === 1 ? 'Karte' : 'Karten'} wiederholt.` : 'Gerade sind keine Karten fällig.'}

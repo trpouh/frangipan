@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { LESSONS } from '../data/lessons'
 import { maturity } from '../lib/srs'
 import { canSpeak, frenchVoices, speak } from '../lib/speech'
@@ -151,6 +152,7 @@ export default function Progress() {
         <button className="link-btn" style={{ color: 'var(--red)' }} onClick={() => confirm('Wirklich alles zurücksetzen? Das kann nicht rückgängig gemacht werden.') && resetAll()}>
           Fortschritt zurücksetzen
         </button>
+        <Link to="/design" className="link-btn">Design-Sheet</Link>
       </div>
     </div>
   )

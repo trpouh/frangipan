@@ -1,5 +1,5 @@
 import { NavLink, Route, Routes, useLocation, Navigate } from 'react-router-dom'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import Today from './screens/Today'
 import Lessons from './screens/Lessons'
 import LessonRun from './screens/LessonRun'
@@ -8,6 +8,8 @@ import Practice from './screens/Practice'
 import Cards, { DeckDetail } from './screens/Cards'
 import Progress from './screens/Progress'
 import { TabBook, TabCards, TabHome, TabStats } from './components/Icons'
+
+const DesignSheet = lazy(() => import('./screens/DesignSheet'))
 
 const TAB_ROUTES = ['/', '/lektionen', '/karten', '/fortschritt']
 
@@ -41,6 +43,7 @@ export default function App() {
         <Route path="/karten" element={<Cards />} />
         <Route path="/karten/:deck" element={<DeckDetail />} />
         <Route path="/fortschritt" element={<Progress />} />
+        <Route path="/design" element={<Suspense fallback={null}><DesignSheet /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <TabBar />

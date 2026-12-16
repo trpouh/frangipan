@@ -10,7 +10,8 @@ import { sentenceExercise } from '../lib/sentence'
 import { completeLesson, getState, isUnlocked } from '../store'
 import { ExerciseView } from '../components/Exercises'
 import { SessionHeader, SpeakButton } from '../components/ui'
-import { Arrow, Bulb, Check } from '../components/Icons'
+import { AlmondCrack } from '../components/Almond'
+import { Arrow, Bulb } from '../components/Icons'
 
 function vocabQuestion(l: Lesson, it: Lesson['vocab'][number], i: number): Exercise {
   const others = shuffle(l.vocab.filter((v) => v !== it)).slice(0, 2)
@@ -75,7 +76,7 @@ function Run({ lesson }: { lesson: Lesson }) {
     return (
       <div className="screen">
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
-          <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>
+          <AlmondCrack power={score / 100} />
           <div className="eyebrow">Lektion {lessonNo(lesson)} geschafft</div>
           <h2 className="display" style={{ color: 'var(--ink)' }}>{score >= 80 ? 'Magnifique !' : score >= 50 ? 'Bien joué !' : 'Courage !'}</h2>
           <p style={{ margin: 0, fontSize: 16, lineHeight: '24px' }}>
