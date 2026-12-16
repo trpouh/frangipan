@@ -10,9 +10,11 @@ const ALL: Lesson[] = [
   {
     id: 1, unit: U1, title: 'Bonjour !', topic: 'Begrüßen, vorstellen, danke sagen',
     grammar: [
-      { title: 'tu oder vous?', rule: '« tu » für Freunde, Familie und Kinder. « vous » für Fremde, im Geschäft – und immer für mehrere Personen.',
+      { title: 'tu oder vous?', trivia: 'Für beides gibt es eigene Verben: tutoyer (duzen) und vouvoyer (siezen). In der Französischen Revolution sollte sogar jeder jeden duzen – durchgesetzt hat es sich nicht.',
+        rule: '« tu » für Freunde, Familie und Kinder. « vous » für Fremde, im Geschäft – und immer für mehrere Personen.',
         examples: [{ fr: 'Comment tu t’appelles ?', de: 'Wie heißt du?' }, { fr: 'Comment vous appelez-vous ?', de: 'Wie heißen Sie?' }] },
-      { title: 'Fragen stellen', rule: 'Im Alltag reicht die Stimme: Aussagesatz + Frageton. Neutral: « Est-ce que » davor. Formell: Verb und Pronomen tauschen (mit Bindestrich).',
+      { title: 'Fragen stellen', trivia: '« Est-ce que » heißt wörtlich „Ist es, dass …“. Und bei « Parle-t-il français ? » steht das t nur da, damit es sich flüssiger spricht.',
+        rule: 'Im Alltag reicht die Stimme: Aussagesatz + Frageton. Neutral: « Est-ce que » davor. Formell: Verb und Pronomen tauschen (mit Bindestrich).',
         examples: [{ fr: 'Tu parles français ?', de: 'Sprichst du Französisch? (Alltag)' }, { fr: 'Est-ce que tu parles français ?', de: '(neutral)' }, { fr: 'Parles-tu français ?', de: '(formell)' }] },
     ],
     vocab: [
@@ -50,9 +52,11 @@ const ALL: Lesson[] = [
   {
     id: 2, unit: U1, title: 'Les nombres 0–20', topic: 'Zahlen · Hören & Schreiben',
     grammar: [
-      { title: 'Alter mit avoir', rule: 'Auf Französisch „hat“ man sein Alter: avoir + Zahl + ans. Das Wort « ans » darf nie fehlen.',
+      { title: 'Alter mit avoir', trivia: 'Auch Spanisch und Italienisch „haben“ ihr Alter: tengo 20 años, ho 20 anni.',
+        rule: 'Auf Französisch „hat“ man sein Alter: avoir + Zahl + ans. Das Wort « ans » darf nie fehlen.',
         examples: [{ fr: "J'ai dix-neuf ans.", de: 'Ich bin 19.' }, { fr: 'Elle a douze ans.', de: 'Sie ist 12.' }] },
-      { title: 'Stolpersteine 11–19', rule: '11–16 sind eigene Wörter, ab 17 wird zusammengesetzt: dix + sept.',
+      { title: 'Stolpersteine 11–19', trivia: 'onze bis seize stammen direkt aus dem Latein (undecim … sedecim). Erst ab 17 wurde neu gebaut: zehn-sieben.',
+        rule: '11–16 sind eigene Wörter, ab 17 wird zusammengesetzt: dix + sept.',
         table: [['11 · 12 · 13', 'onze · douze · treize'], ['14 · 15 · 16', 'quatorze · quinze · seize'], ['17 · 18 · 19', 'dix-sept · dix-huit · dix-neuf']] },
     ],
     numbers: [0, 20],
@@ -81,11 +85,14 @@ const ALL: Lesson[] = [
   {
     id: 3, unit: U1, title: 'Être & avoir', topic: 'Konjugation · Präsens',
     grammar: [
-      { title: 'Personalpronomen', rule: '« on » ist im Alltag das normale Wort für „wir“ – mit der Verbform von il/elle.',
+      { title: 'Personalpronomen', trivia: '« on » kommt vom lateinischen homo (Mensch) – genau wie das deutsche „man“ von „Mann“ kommt.',
+        rule: '« on » ist im Alltag das normale Wort für „wir“ – mit der Verbform von il/elle.',
         table: [['je (j’)', 'ich'], ['tu', 'du'], ['il / elle / on', 'er / sie / man (= wir)'], ['nous', 'wir'], ['vous', 'ihr / Sie'], ['ils / elles', 'sie (Plural)']] },
-      { title: 'Artikel: un, une, le, la', rule: 'Jedes Nomen ist maskulin oder feminin – lern den Artikel immer mit! Vor Vokal oder stummem h wird le / la zu l’.',
+      { title: 'Artikel: un, une, le, la', trivia: 'Sonne und Mond sind vertauscht: le soleil ist maskulin, la lune feminin.',
+        rule: 'Jedes Nomen ist maskulin oder feminin – lern den Artikel immer mit! Vor Vokal oder stummem h wird le / la zu l’.',
         table: [['maskulin', 'un chien · le chien'], ['feminin', 'une sœur · la sœur'], ['vor Vokal', "l'ami · l'heure"], ['Plural', 'des chats · les chats']] },
-      { title: 'être oder avoir?', rule: 'Wie im Deutschen – aber Alter, Hunger, Durst und Angst gehen mit avoir.',
+      { title: 'être oder avoir?', trivia: '« être » ist aus zwei lateinischen Verben zusammengewachsen: esse (sein) und stare (stehen). Darum sehen suis, est und été so verschieden aus.',
+        rule: 'Wie im Deutschen – aber Alter, Hunger, Durst und Angst gehen mit avoir.',
         examples: [{ fr: "J'ai faim.", de: 'Ich habe Hunger.' }, { fr: 'Il a vingt ans.', de: 'Er ist zwanzig.' }, { fr: 'Nous sommes français.', de: 'Wir sind Franzosen.' }] },
     ],
     verbs: [['être', 'present'], ['avoir', 'present']],
@@ -122,9 +129,11 @@ const ALL: Lesson[] = [
   {
     id: 4, unit: U2, title: 'La famille', topic: 'Familie · parler & habiter',
     grammar: [
-      { title: 'Verben auf -er', rule: 'Stamm = Infinitiv ohne -er, dann die Endung. Fast alle Verben auf -er gehen so. -e, -es, -e und -ent klingen alle gleich!',
+      { title: 'Verben auf -er', trivia: 'Rund 90 % aller französischen Verben enden auf -er. Auch neue landen dort: googler, liker, chatter.',
+        rule: 'Stamm = Infinitiv ohne -er, dann die Endung. Fast alle Verben auf -er gehen so. -e, -es, -e und -ent klingen alle gleich!',
         table: [['je parl-e', 'ich spreche'], ['tu parl-es', 'du sprichst'], ['il / elle parl-e', 'er / sie spricht'], ['nous parl-ons', 'wir sprechen'], ['vous parl-ez', 'ihr sprecht / Sie sprechen'], ['ils / elles parl-ent', 'sie sprechen']] },
-      { title: 'mon, ma, mes', rule: 'Der Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer: « sa mère » = seine ODER ihre Mutter. Vor Vokal immer mon / ton / son: mon amie.',
+      { title: 'mon, ma, mes', trivia: 'Früher sagte man « m’amie ». Daraus wurde durch falsches Trennen « ma mie » – bis heute ein altmodisches Kosewort für „meine Liebste“.',
+        rule: 'Der Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer: « sa mère » = seine ODER ihre Mutter. Vor Vokal immer mon / ton / son: mon amie.',
         table: [['mein', 'mon père · ma mère · mes parents'], ['dein', 'ton père · ta mère · tes parents'], ['sein / ihr', 'son père · sa mère · ses parents'], ['unser / euer', 'notre · votre (Pl. nos · vos)'], ['ihr (Pl.)', 'leur · leurs']] },
     ],
     verbs: [['parler', 'present'], ['habiter', 'present']],
@@ -161,7 +170,8 @@ const ALL: Lesson[] = [
   {
     id: 5, unit: U2, title: 'Les nombres 21–100', topic: 'Zahlen · Alter & Preise',
     grammar: [
-      { title: '70, 80, 90 – rechnen!', rule: 'Ab 70 zählt man in Zwanzigern weiter. « et » nur bei 21, 31, 41, 51, 61 und 71.',
+      { title: '70, 80, 90 – rechnen!', trivia: 'In Belgien und der Schweiz ist es einfacher: septante (70) und nonante (90). In Teilen der Schweiz sagt man auch huitante (80).',
+        rule: 'Ab 70 zählt man in Zwanzigern weiter. « et » nur bei 21, 31, 41, 51, 61 und 71.',
         table: [['70', 'soixante-dix (60 + 10)'], ['71', 'soixante et onze (60 + 11)'], ['80', 'quatre-vingts (4 × 20)'], ['81', 'quatre-vingt-un (kein s, kein et)'], ['90', 'quatre-vingt-dix (4 × 20 + 10)'], ['99', 'quatre-vingt-dix-neuf']] },
     ],
     numbers: [21, 100],
@@ -190,10 +200,12 @@ const ALL: Lesson[] = [
   {
     id: 6, unit: U2, title: 'Au café', topic: 'Bestellen · vouloir & prendre',
     grammar: [
-      { title: 'Teilungsartikel du, de la', rule: 'Bei unbestimmten Mengen („etwas Brot“) braucht Französisch einen Artikel – Deutsch nicht. Nach einer Verneinung steht nur « de ».',
+      { title: 'Teilungsartikel du, de la', trivia: '« Avoir du pain sur la planche » – wörtlich „Brot auf dem Brett haben“ – heißt: noch viel zu tun haben.',
+        rule: 'Bei unbestimmten Mengen („etwas Brot“) braucht Französisch einen Artikel – Deutsch nicht. Nach einer Verneinung steht nur « de ».',
         table: [['maskulin', 'du pain'], ['feminin', 'de la confiture'], ['vor Vokal', "de l'eau"], ['Plural', 'des croissants'], ['verneint', 'pas de sucre']],
         examples: [{ fr: 'Je prends du café.', de: 'Ich nehme Kaffee.' }, { fr: 'Je ne prends pas de sucre.', de: 'Ich nehme keinen Zucker.' }] },
-      { title: 'Höflich bestellen', rule: '« Je veux » klingt fordernd. Besser: « Je voudrais … » (ich hätte gern) oder « Je prends … ».' },
+      { title: 'Höflich bestellen', trivia: 'Ein Café in Nizza wurde 2013 mit Preisen nach Höflichkeit bekannt: « Un café » kostete 7 €, « Bonjour, un café, s’il vous plaît » nur 1,40 €.',
+        rule: '« Je veux » klingt fordernd. Besser: « Je voudrais … » (ich hätte gern) oder « Je prends … ».' },
     ],
     verbs: [['vouloir', 'present'], ['prendre', 'present']],
     vocab: [
@@ -232,7 +244,8 @@ const ALL: Lesson[] = [
   {
     id: 7, unit: U3, title: "L'heure", topic: 'Uhrzeit · heute, morgen, gestern',
     grammar: [
-      { title: 'Uhrzeiten', rule: 'Immer « Il est … heures ». Viertel und halb werden an die Stunde angehängt; für Fahrpläne zählt man einfach die Minuten (24-Stunden-System).',
+      { title: 'Uhrzeiten', trivia: 'Nach der Revolution führte Frankreich kurz eine Dezimalzeit ein: 10 Stunden pro Tag, 100 Minuten pro Stunde. 1795 war damit wieder Schluss.',
+        rule: 'Immer « Il est … heures ». Viertel und halb werden an die Stunde angehängt; für Fahrpläne zählt man einfach die Minuten (24-Stunden-System).',
         table: [['8:00', 'huit heures'], ['8:15', 'huit heures et quart'], ['8:30', 'huit heures et demie'], ['8:45', 'neuf heures moins le quart'], ['12:00 · 0:00', 'midi · minuit'], ['20:10', 'vingt heures dix']] },
     ],
     vocab: [
@@ -265,9 +278,11 @@ const ALL: Lesson[] = [
   {
     id: 8, unit: U3, title: 'À la gare', topic: 'Bahnhof · aller & venir',
     grammar: [
-      { title: 'à + le = au', rule: 'à (nach, zu, in) und de (von, aus) verschmelzen mit le und les.',
+      { title: 'à + le = au', trivia: 'Im Altfranzösischen hieß es noch « al ». Das l wurde mit der Zeit zu u – genau wie bei cheval → chevaux.',
+        rule: 'à (nach, zu, in) und de (von, aus) verschmelzen mit le und les.',
         table: [['à + le', 'au cinéma'], ['à + la', 'à la gare'], ["à + l'", "à l'hôtel"], ['à + les', 'aux toilettes'], ['de + le', 'du bureau'], ['de + les', 'des États-Unis']] },
-      { title: 'Städte & Länder', rule: 'Städte: à Paris / de Paris. Feminine Länder (meist auf -e): en France / de France. Maskuline: au Canada / du Canada.' },
+      { title: 'Städte & Länder', trivia: 'Ein paar Länder auf -e sind trotzdem maskulin: le Mexique, le Cambodge, le Mozambique. Also: au Mexique!',
+        rule: 'Städte: à Paris / de Paris. Feminine Länder (meist auf -e): en France / de France. Maskuline: au Canada / du Canada.' },
     ],
     verbs: [['aller', 'present'], ['venir', 'present']],
     vocab: [
@@ -304,11 +319,14 @@ const ALL: Lesson[] = [
   {
     id: 9, unit: U3, title: 'Le week-end', topic: 'Freizeit · faire & pouvoir',
     grammar: [
-      { title: 'Verneinung: ne … pas', rule: '« ne » steht vor, « pas » nach dem konjugierten Verb. Vor Vokal wird ne zu n’. Gesprochen fällt « ne » oft weg.',
+      { title: 'Verneinung: ne … pas', trivia: '« pas » heißt eigentlich „Schritt“: « Je ne marche pas » war „Ich gehe keinen Schritt“. Später galt es für alle Verben.',
+        rule: '« ne » steht vor, « pas » nach dem konjugierten Verb. Vor Vokal wird ne zu n’. Gesprochen fällt « ne » oft weg.',
         examples: [{ fr: 'Je ne peux pas.', de: 'Ich kann nicht.' }, { fr: "Il n'est pas là.", de: 'Er ist nicht da.' }, { fr: "Je n'ai pas de voiture.", de: 'Ich habe kein Auto.' }] },
-      { title: 'Modalverb + Infinitiv', rule: 'Nach pouvoir, vouloir und devoir folgt der Infinitiv direkt – nicht am Satzende wie im Deutschen.',
+      { title: 'Modalverb + Infinitiv', trivia: '« Vouloir, c’est pouvoir » – wörtlich „Wollen ist Können“ – ist das französische „Wo ein Wille ist, ist auch ein Weg“.',
+        rule: 'Nach pouvoir, vouloir und devoir folgt der Infinitiv direkt – nicht am Satzende wie im Deutschen.',
         examples: [{ fr: 'Je peux venir demain.', de: 'Ich kann morgen kommen.' }, { fr: 'Tu veux aller au cinéma ?', de: 'Willst du ins Kino gehen?' }] },
-      { title: '« on » = wir', rule: 'Im Alltag sagt man « on » statt « nous » – mit der Verbform von il / elle.',
+      { title: '« on » = wir', trivia: 'Oft hört man beides zusammen: « Nous, on va au cinéma. » Das nous betont, das on macht den Satz.',
+        rule: 'Im Alltag sagt man « on » statt « nous » – mit der Verbform von il / elle.',
         examples: [{ fr: 'On va à la plage ?', de: 'Gehen wir an den Strand?' }] },
     ],
     verbs: [['faire', 'present'], ['pouvoir', 'present']],
@@ -344,11 +362,14 @@ const ALL: Lesson[] = [
   {
     id: 10, unit: U3, title: 'Le passé composé', topic: 'Vergangenheit · Partizipien',
     grammar: [
-      { title: 'avoir + Partizip', rule: 'Das passé composé ist die normale Vergangenheit: Hilfsverb im Präsens + Partizip. Die meisten Verben nehmen avoir.',
+      { title: 'avoir + Partizip', trivia: 'In Romanen triffst du auf eine andere Vergangenheit, das passé simple (il mangea). Im Gespräch benutzt es heute fast niemand mehr.',
+        rule: 'Das passé composé ist die normale Vergangenheit: Hilfsverb im Präsens + Partizip. Die meisten Verben nehmen avoir.',
         table: [['-er → -é', 'manger → mangé'], ['-ir → -i', 'finir → fini'], ['avoir · être', 'eu · été'], ['faire · prendre', 'fait · pris'], ['voir · boire · lire', 'vu · bu · lu']] },
-      { title: 'être bei Bewegung', rule: 'Verben der Bewegung / Veränderung (aller, venir, arriver, partir, rester, sortir …) und alle reflexiven Verben nehmen être. Dann passt sich das Partizip an: +e feminin, +s Plural.',
+      { title: 'être bei Bewegung', trivia: 'Eselsbrücke « la maison d’être »: Stell dir ein Haus vor, in das man kommt, hineingeht, hinaufsteigt, bleibt und aus dem man wieder geht – diese Verben nehmen être.',
+        rule: 'Verben der Bewegung / Veränderung (aller, venir, arriver, partir, rester, sortir …) und alle reflexiven Verben nehmen être. Dann passt sich das Partizip an: +e feminin, +s Plural.',
         examples: [{ fr: 'Il est allé à Lyon.', de: 'Er ist nach Lyon gefahren.' }, { fr: 'Elles sont allées à Lyon.', de: 'Sie (fem. Pl.) sind nach Lyon gefahren.' }] },
-      { title: 'Verneinung', rule: 'ne … pas umschließt nur das Hilfsverb.', examples: [{ fr: "Je n'ai pas mangé.", de: 'Ich habe nicht gegessen.' }] },
+      { title: 'Verneinung', trivia: 'Im Alltag verschwindet das ne: « J’ai pas mangé. » Und aus « Je ne sais pas » wird gesprochen oft « Chais pas ».',
+        rule: 'ne … pas umschließt nur das Hilfsverb.', examples: [{ fr: "Je n'ai pas mangé.", de: 'Ich habe nicht gegessen.' }] },
     ],
     verbs: [['avoir', 'passe'], ['être', 'passe'], ['faire', 'passe'], ['prendre', 'passe'], ['manger', 'passe'], ['aller', 'passe']],
     vocab: [
@@ -382,7 +403,8 @@ const ALL: Lesson[] = [
   {
     id: 11, unit: U1, kind: 'vocab', title: 'Jours & mois', topic: 'Wortschatz · Wochentage & Monate',
     grammar: [
-      { title: 'Klein geschrieben', rule: 'Wochentage und Monate schreibt man klein. Ohne Artikel = dieser eine Tag, mit « le » = jedes Mal. Im Monat: en mai.',
+      { title: 'Klein geschrieben', trivia: 'In den Wochentagen stecken Himmelskörper: lundi (Lune, Mond), mardi (Mars), mercredi (Merkur), jeudi (Jupiter), vendredi (Venus).',
+        rule: 'Wochentage und Monate schreibt man klein. Ohne Artikel = dieser eine Tag, mit « le » = jedes Mal. Im Monat: en mai.',
         examples: [{ fr: 'Je viens lundi.', de: 'Ich komme am Montag.' }, { fr: 'Je travaille le lundi.', de: 'Ich arbeite montags.' }, { fr: 'en juillet', de: 'im Juli' }] },
     ],
     vocab: [
@@ -447,11 +469,14 @@ const ALL: Lesson[] = [
     id: 14, unit: U4, title: 'Ma journée', topic: 'Tagesablauf · reflexive Verben',
     verbs: [['se_lever', 'present'], ['travailler', 'present'], ['aimer', 'present'], ['dormir', 'present']],
     grammar: [
-      { title: 'Reflexive Verben', rule: 'Das Reflexivpronomen steht vor dem Verb und passt zur Person. Vor Vokal: m’, t’, s’ (je m’appelle).',
+      { title: 'Reflexive Verben', trivia: 'Das kleine Pronomen kann die Bedeutung drehen: ennuyer = jemanden nerven oder langweilen, s’ennuyer = sich langweilen.',
+        rule: 'Das Reflexivpronomen steht vor dem Verb und passt zur Person. Vor Vokal: m’, t’, s’ (je m’appelle).',
         table: [['je me lève', 'ich stehe auf'], ['tu te lèves', 'du stehst auf'], ['il / elle se lève', 'er / sie steht auf'], ['nous nous levons', 'wir stehen auf'], ['vous vous levez', 'ihr steht auf'], ['ils / elles se lèvent', 'sie stehen auf']] },
-      { title: 'Wie oft?', rule: 'toujours, souvent, parfois stehen direkt nach dem Verb. « jamais » ersetzt « pas »: ne … jamais.',
+      { title: 'Wie oft?', trivia: 'Ohne ne kann « jamais » auch „je“ heißen: « si jamais tu viens » = „falls du kommst“. Und « à jamais » bedeutet „für immer“.',
+        rule: 'toujours, souvent, parfois stehen direkt nach dem Verb. « jamais » ersetzt « pas »: ne … jamais.',
         examples: [{ fr: 'Je travaille souvent le samedi.', de: 'Ich arbeite oft samstags.' }, { fr: 'Il ne regarde jamais la télé.', de: 'Er sieht nie fern.' }] },
-      { title: 'aimer + Artikel', rule: 'Nach aimer, adorer, détester steht der bestimmte Artikel – auch verneint: Je n’aime pas le café.' },
+      { title: 'aimer + Artikel', trivia: 'Bei Menschen schwächt « bien » ab: « Je t’aime » = Ich liebe dich, « Je t’aime bien » = Ich mag dich. Nicht verwechseln!',
+        rule: 'Nach aimer, adorer, détester steht der bestimmte Artikel – auch verneint: Je n’aime pas le café.' },
     ],
     vocab: [
       { fr: 'se réveiller', de: 'aufwachen' }, { fr: 'se doucher', de: 'duschen', deAlt: ['sich duschen'] },
@@ -483,11 +508,14 @@ const ALL: Lesson[] = [
     numbers: [100, 1_000_000],
     numberCards: [100, 101, 150, 200, 201, 250, 300, 400, 500, 600, 700, 800, 900, 999, 1000, 1001, 1200, 1500, 1995, 2000, 2026, 5000, 10_000, 20_000, 80_000, 100_000, 200_000, 500_000, 1_000_000, 2_000_000],
     grammar: [
-      { title: 'Hunderter & Tausender', rule: '« cent » bekommt nur ein -s, wenn nichts mehr folgt. « mille » ist unveränderlich. « million » ist ein Nomen: deux millions, mit « de » davor.',
+      { title: 'Hunderter & Tausender', trivia: 'Das Gebäck mille-feuille heißt „tausend Blätter“ – wegen der vielen dünnen Teigschichten.',
+        rule: '« cent » bekommt nur ein -s, wenn nichts mehr folgt. « mille » ist unveränderlich. « million » ist ein Nomen: deux millions, mit « de » davor.',
         table: [['100 · 101', 'cent · cent un'], ['200 · 201', 'deux cents · deux cent un'], ['1 000 · 2 000', 'mille · deux mille'], ['1 500', 'mille cinq cents'], ['1 000 000', 'un million'], ['2 000 000', 'deux millions']] },
-      { title: 'Jahreszahlen', rule: 'Jahre liest man als ganze Zahl – nicht „neunzehnhundert“. Im Jahr: en 2026.',
+      { title: 'Jahreszahlen', trivia: 'Für Jahre vor 2000 hörst du manchmal auch « dix-neuf cent … ». Das ist nicht falsch, klingt heute aber etwas älter.',
+        rule: 'Jahre liest man als ganze Zahl – nicht „neunzehnhundert“. Im Jahr: en 2026.',
         examples: [{ fr: 'en mille neuf cent quatre-vingt-quinze', de: '1995' }, { fr: 'en deux mille vingt-six', de: '2026' }] },
-      { title: 'Schreibweise', rule: 'Tausender trennt man mit einem Leerzeichen (1 500), das Komma ist das Dezimalzeichen (2,50 €).' },
+      { title: 'Schreibweise', trivia: 'Abstände gibt es auch vor Satzzeichen: Vor ? ! : und ; steht im Französischen ein Leerzeichen. Ça va ?',
+        rule: 'Tausender trennt man mit einem Leerzeichen (1 500), das Komma ist das Dezimalzeichen (2,50 €).' },
     ],
     vocab: [
       { fr: 'cent', de: 'hundert' }, { fr: 'mille', de: 'tausend' }, { fr: 'un million', de: 'eine Million' },
@@ -517,11 +545,14 @@ const ALL: Lesson[] = [
     id: 16, unit: U4, title: 'Les courses', topic: 'Einkaufen · Mengen · acheter & devoir',
     verbs: [['acheter', 'present'], ['devoir', 'present'], ['boire', 'present']],
     grammar: [
-      { title: 'Menge + de', rule: 'Nach Mengenangaben steht nur « de » (vor Vokal d’) – nie du, de la oder des.',
+      { title: 'Menge + de', trivia: '« beaucoup » ist aus « beau coup » entstanden – wörtlich ein „schöner Schlag“.',
+        rule: 'Nach Mengenangaben steht nur « de » (vor Vokal d’) – nie du, de la oder des.',
         table: [['un kilo de', 'pommes'], ['une bouteille de', 'vin'], ['un paquet de', 'café'], ['beaucoup de', 'pain'], ['un peu de', 'sucre'], ["une bouteille d'", 'eau']] },
-      { title: 'devoir + Infinitiv', rule: '„müssen“: devoir konjugiert, das zweite Verb im Infinitiv direkt danach.',
+      { title: 'devoir + Infinitiv', trivia: 'Als Nomen kennt es jedes Schulkind: les devoirs sind die Hausaufgaben.',
+        rule: '„müssen“: devoir konjugiert, das zweite Verb im Infinitiv direkt danach.',
         examples: [{ fr: 'Je dois acheter du lait.', de: 'Ich muss Milch kaufen.' }, { fr: 'Nous devons partir.', de: 'Wir müssen gehen.' }] },
-      { title: 'acheter: è', rule: 'Wo die Endung stumm ist, bekommt der Stamm einen accent grave: j’achète, ils achètent – aber nous achetons, vous achetez.' },
+      { title: 'acheter: è', trivia: 'Andere Verben lösen dasselbe Problem mit einem Doppelkonsonanten: appeler → j’appelle, aber nous appelons.',
+        rule: 'Wo die Endung stumm ist, bekommt der Stamm einen accent grave: j’achète, ils achètent – aber nous achetons, vous achetez.' },
     ],
     vocab: [
       { fr: 'le kilo', de: 'das Kilo' }, { fr: 'le gramme', de: 'das Gramm' }, { fr: 'la bouteille', de: 'die Flasche' },
@@ -551,7 +582,8 @@ const ALL: Lesson[] = [
   {
     id: 17, unit: U4, kind: 'vocab', title: 'La maison', topic: 'Wortschatz · Wohnung & Möbel',
     grammar: [
-      { title: 'Wo ist was?', rule: 'Präpositionen des Ortes – « à côté de » und « près de » verschmelzen mit le / les: à côté du lit.',
+      { title: 'Wo ist was?', trivia: '« chez » (bei) kommt vom lateinischen casa, Haus. « Chez moi » heißt also im Kern „in meinem Haus“.',
+        rule: 'Präpositionen des Ortes – « à côté de » und « près de » verschmelzen mit le / les: à côté du lit.',
         table: [['dans', 'in'], ['sur', 'auf'], ['sous', 'unter'], ['devant', 'vor'], ['derrière', 'hinter'], ['à côté de', 'neben']] },
     ],
     vocab: [
@@ -574,9 +606,11 @@ const ALL: Lesson[] = [
     id: 18, unit: U4, title: 'Le futur proche', topic: 'Pläne · aller + Infinitiv',
     verbs: [['aller', 'futur'], ['faire', 'futur'], ['partir', 'present'], ['sortir', 'present']],
     grammar: [
-      { title: 'aller + Infinitiv', rule: 'Was bald passiert: aller im Präsens + Infinitiv. Wie „ich werde …“ – oder deutsches Präsens mit Zeitangabe.',
+      { title: 'aller + Infinitiv', trivia: 'Englisch und Spanisch machen es genauso: I’m going to eat, voy a comer – je vais manger.',
+        rule: 'Was bald passiert: aller im Präsens + Infinitiv. Wie „ich werde …“ – oder deutsches Präsens mit Zeitangabe.',
         table: [['je vais partir', 'ich werde abfahren'], ['tu vas partir', 'du wirst abfahren'], ['il / elle va partir', 'er / sie wird abfahren'], ['nous allons partir', 'wir werden abfahren'], ['vous allez partir', 'ihr werdet abfahren'], ['ils / elles vont partir', 'sie werden abfahren']] },
-      { title: 'Verneinung', rule: 'ne … pas umschließt aller, der Infinitiv bleibt dahinter.', examples: [{ fr: 'Je ne vais pas travailler demain.', de: 'Ich werde morgen nicht arbeiten.' }] },
+      { title: 'Verneinung', trivia: '« Ça va pas, non ? » ist keine Frage nach dem Befinden, sondern heißt „Spinnst du?“.',
+        rule: 'ne … pas umschließt aller, der Infinitiv bleibt dahinter.', examples: [{ fr: 'Je ne vais pas travailler demain.', de: 'Ich werde morgen nicht arbeiten.' }] },
     ],
     vocab: [
       { fr: 'la semaine prochaine', de: 'nächste Woche' }, { fr: "l'année prochaine", de: 'nächstes Jahr' },
@@ -604,7 +638,8 @@ const ALL: Lesson[] = [
   {
     id: 19, unit: U4, kind: 'vocab', title: 'Le corps & la santé', topic: 'Wortschatz · Körper & beim Arzt',
     grammar: [
-      { title: 'avoir mal à', rule: '„Mir tut … weh“ = j’ai mal + à + Körperteil. Achtung auf die Verschmelzung.',
+      { title: 'avoir mal à', trivia: 'Falle: « J’ai mal au cœur » heißt nicht, dass das Herz wehtut, sondern „Mir ist übel“.',
+        rule: '„Mir tut … weh“ = j’ai mal + à + Körperteil. Achtung auf die Verschmelzung.',
         table: [['à la tête', 'Kopfschmerzen'], ['au ventre', 'Bauchschmerzen (à + le)'], ["à l'oreille", 'Ohrenschmerzen'], ['aux dents', 'Zahnschmerzen (à + les)']] },
     ],
     vocab: [
@@ -626,11 +661,14 @@ const ALL: Lesson[] = [
     id: 20, unit: U4, title: 'Raconter', topic: 'Erzählen · passé composé mit être',
     verbs: [['partir', 'passe'], ['arriver', 'passe'], ['rester', 'passe'], ['venir', 'passe'], ['se_lever', 'passe'], ['voir', 'passe']],
     grammar: [
-      { title: 'avoir oder être?', rule: 'être nehmen Verben, die eine Bewegung oder Veränderung ausdrücken – merk dir die Paare – und alle reflexiven Verben. Alles andere: avoir.',
+      { title: 'avoir oder être?', trivia: 'Manche Verben können beides: « Je suis sorti » = Ich bin ausgegangen, aber « J’ai sorti la poubelle » = Ich habe den Müll rausgebracht.',
+        rule: 'être nehmen Verben, die eine Bewegung oder Veränderung ausdrücken – merk dir die Paare – und alle reflexiven Verben. Alles andere: avoir.',
         table: [['aller ↔ venir', 'gehen ↔ kommen'], ['arriver ↔ partir', 'ankommen ↔ abfahren'], ['entrer ↔ sortir', 'hinein ↔ hinaus'], ['monter ↔ descendre', 'hinauf ↔ hinunter'], ['naître ↔ mourir', 'geboren werden ↔ sterben'], ['rester · tomber', 'bleiben · fallen']] },
-      { title: 'Angleichung', rule: 'Mit être richtet sich das Partizip nach dem Subjekt: +e feminin, +s Plural. Gesprochen hört man es meist nicht.',
+      { title: 'Angleichung', trivia: 'Manchmal hört man die Endung doch: Bei mort → morte wird das t hörbar: « Il est mort », « Elle est morte ».',
+        rule: 'Mit être richtet sich das Partizip nach dem Subjekt: +e feminin, +s Plural. Gesprochen hört man es meist nicht.',
         table: [['il est parti', 'elle est partie'], ['ils sont partis', 'elles sont parties']] },
-      { title: 'Reflexiv in der Vergangenheit', rule: 'Pronomen + être + Partizip.', examples: [{ fr: 'Je me suis levé tôt.', de: 'Ich bin früh aufgestanden.' }, { fr: 'Elle ne s’est pas levée.', de: 'Sie ist nicht aufgestanden.' }] },
+      { title: 'Reflexiv in der Vergangenheit', trivia: 'Ein Detail, bei dem auch Franzosen zögern: « Elle s’est lavée », aber « Elle s’est lavé les mains » – ohne e, weil das Objekt erst danach kommt.',
+        rule: 'Pronomen + être + Partizip.', examples: [{ fr: 'Je me suis levé tôt.', de: 'Ich bin früh aufgestanden.' }, { fr: 'Elle ne s’est pas levée.', de: 'Sie ist nicht aufgestanden.' }] },
     ],
     vocab: [
       { fr: 'hier soir', de: 'gestern Abend' }, { fr: 'ce matin', de: 'heute Morgen', deAlt: ['heute früh'] },

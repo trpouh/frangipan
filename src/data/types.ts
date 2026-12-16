@@ -32,6 +32,8 @@ export type ExerciseKind = 'listen' | 'cloze' | 'translate' | 'numbers' | 'verbs
 export interface GrammarNote {
   title: string
   rule: string
+  /** fun fact shown below the rule („Wusstest du?“) */
+  trivia?: string
   /** optional table, e.g. endings or articles: [left, right] */
   table?: [string, string][]
   examples?: { fr: string; de: string }[]

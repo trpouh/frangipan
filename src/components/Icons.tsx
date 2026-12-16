@@ -15,6 +15,9 @@ export const Eye = ({ size = 22, color = 'currentColor' }: P) => (
 export const EyeOff = ({ size = 22, color = 'currentColor' }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /><path d="M4 20 20 4" /></svg>
 )
+export const Bulb = ({ size = 16, color = 'currentColor' }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6M10 21h4M8.5 15a6.5 6.5 0 1 1 7 0v0H8.5z" /></svg>
+)
 export const Check = ({ size = 16, color = '#fff' }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5 9-10" /></svg>
 )

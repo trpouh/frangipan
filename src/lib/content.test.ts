@@ -106,6 +106,9 @@ describe('lessons', () => {
     expect(lessonCards(l).filter((c) => c.deck === 'numbers').length).toBe(l.numberCards!.length * 2)
     expect(builtinCards().size).toBeGreaterThan(600)
   })
+  it('every grammar rule comes with trivia', () => {
+    for (const l of LESSONS) for (const g of l.grammar ?? []) expect(g.trivia, `${l.id} ${g.title}`).toBeTruthy()
+  })
   it('choose answers are valid', () => {
     for (const l of LESSONS) for (const e of l.exercises) if (e.type === 'choose') expect(e.options[e.answer]).toBeDefined()
   })

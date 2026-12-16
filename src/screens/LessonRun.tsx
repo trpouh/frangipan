@@ -10,7 +10,7 @@ import { sentenceExercise } from '../lib/sentence'
 import { completeLesson, getState, isUnlocked } from '../store'
 import { ExerciseView } from '../components/Exercises'
 import { SessionHeader, SpeakButton } from '../components/ui'
-import { Arrow, Check } from '../components/Icons'
+import { Arrow, Bulb, Check } from '../components/Icons'
 
 function vocabQuestion(l: Lesson, it: Lesson['vocab'][number], i: number): Exercise {
   const others = shuffle(l.vocab.filter((v) => v !== it)).slice(0, 2)
@@ -153,6 +153,12 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
                   <div className="muted small">{e.de}</div>
                 </div>
               ))}
+              {g.trivia && (
+                <div className="note">
+                  <b style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Bulb /> Wusstest du?</b>
+                  <span>{g.trivia.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</span>
+                </div>
+              )}
             </div>
           ))}
         </div>
