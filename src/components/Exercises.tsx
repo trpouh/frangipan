@@ -71,6 +71,19 @@ function Footer({ disabled, onCheck, onReveal, children }: { disabled?: boolean;
   )
 }
 
+/** Remembers that the solution was shown: the try is logged once and no longer counts as solved. */
+function usePeek() {
+  const [peeked, setPeeked] = useState(false)
+  return {
+    peeked,
+    log: () => { if (!peeked) logExercise() },
+    peek: () => {
+      if (!peeked) logExercise()
+      setPeeked(true)
+    },
+  }
+}
+
 function MistakeButton({ onSave }: { onSave: () => void }) {
   const [saved, setSaved] = useState(false)
   return (
@@ -93,13 +106,14 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
   }, [words, ex.distract])
   const [picked, setPicked] = useState<number[]>([])
   const [typing, setTyping] = useState(false)
+  const p = usePeek()
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<{ verdict: Verdict; input: string; revealed?: boolean } | null>(null)
 
   const answer = typing ? typed : picked.map((i) => bank.find((b) => b.i === i)!.w).join(' ')
   const submit = () => {
     if (!answer.trim()) return
-    logExercise()
+    p.log()
     const r = check(answer, solutions)
     setResult({ verdict: r.verdict, input: answer })
     if (r.verdict === 'wrong') saveMistake()
@@ -109,9 +123,9 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
     else addMistake({ kind: 'fr-de', prompt: ex.fr, answers: [ex.de], speak: ex.fr })
   }
   const reveal = () => {
-    logExercise()
+    p.peek()
     setResult({ verdict: 'wrong', input: '', revealed: true })
-    saveMistake()
+    if (!p.peeked) saveMistake()
   }
   const ok = result && result.verdict !== 'wrong'
 
@@ -155,7 +169,7 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
         )}
       </div>
       {result ? (
-        <FeedbackSheet ok={!!ok} revealed={result.revealed} title={ok ? praise() : almost()} onNext={() => onDone(!!ok)}
+        <FeedbackSheet ok={!!ok} revealed={result.revealed} onHide={() => setResult(null)} title={ok ? praise() : almost()} onNext={() => onDone(!!ok && !p.peeked)}
           extra={build ? <SpeakButtonLight text={build.fr} /> : undefined}>
           <div>
             <div className="sol serif" style={{ fontWeight: 700, fontSize: 19 }}>{ex.fr}</div>
@@ -187,10 +201,11 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
   const parts = ex.text.split('___')
   const [vals, setVals] = useState<string[]>(ex.answers.map(() => ''))
   const [res, setRes] = useState<Verdict[] | null>(null)
+  const p = usePeek()
   const [revealed, setRevealed] = useState(false)
   const submit = () => {
     if (vals.some((v) => !v.trim())) return
-    logExercise()
+    p.log()
     const r = vals.map((v, i) => check(v, ex.answers[i]).verdict)
     setRes(r)
     if (r.some((x) => x === 'wrong')) saveMistake()
@@ -198,10 +213,10 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
   const saveMistake = () =>
     addMistake({ kind: 'de-fr', prompt: ex.text, answers: [ex.answers.map((a) => a[0]).join(' … ')], note: ex.de, speak: fill(ex) })
   const reveal = () => {
-    logExercise()
+    p.peek()
     setRevealed(true)
     setRes(ex.answers.map(() => 'wrong'))
-    saveMistake()
+    if (!p.peeked) saveMistake()
   }
   const ok = res && res.every((x) => x !== 'wrong')
   const solution = fill(ex)
@@ -210,9 +225,9 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
       <div className="ex">
         <Heading eyebrow="Vervollständigen" title="Setz das fehlende Wort ein." />
         <div className="cloze">
-          {parts.map((p, i) => (
+          {parts.map((part, i) => (
             <span key={i}>
-              {p}
+              {part}
               {i < parts.length - 1 &&
                 (res ? (
                   <span className={res[i] === 'wrong' && !revealed ? 'bad' : 'ok'}>{res[i] === 'wrong' ? ex.answers[i][0] : vals[i]}</span>
@@ -246,7 +261,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
         )}
       </div>
       {res ? (
-        <FeedbackSheet ok={!!ok} revealed={revealed} title={ok ? praise() : almost()} onNext={() => onDone(!!ok)}
+        <FeedbackSheet ok={!!ok} revealed={revealed} onHide={() => { setRevealed(false); setRes(null) }} title={ok ? praise() : almost()} onNext={() => onDone(!!ok && !p.peeked)}
           extra={<SpeakButtonLight text={solution} />}>
           {res.some((r) => r === 'accent') && <p><b>Achte auf die Akzente:</b> {ex.answers.map((a) => a[0]).join(', ')}</p>}
           {ex.explain && <p>{ex.explain}</p>}
@@ -272,16 +287,17 @@ function SpeakButtonLight({ text }: { text: string }) {
 
 function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }>; onDone: Done }) {
   const [val, setVal] = useState('')
+  const p = usePeek()
   const [res, setRes] = useState<{ verdict: Verdict; best: string; revealed?: boolean } | null>(null)
   const toFr = ex.dir === 'de-fr'
   const submit = () => {
     if (!val.trim()) return
-    logExercise()
+    p.log()
     const r = check(val, ex.answers)
     setRes(r)
   }
   const reveal = () => {
-    logExercise()
+    p.peek()
     setRes({ verdict: 'wrong', best: ex.answers[0], revealed: true })
   }
   const ok = res && res.verdict !== 'wrong'
@@ -325,7 +341,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
         )}
       </div>
       {res ? (
-        <FeedbackSheet ok={!!ok} revealed={res.revealed} title={ok ? praise() : almost()} onNext={() => onDone(!!ok)}
+        <FeedbackSheet ok={!!ok} revealed={res.revealed} onHide={() => setRes(null)} title={ok ? praise() : almost()} onNext={() => onDone(!!ok && !p.peeked)}
           extra={!ok ? <MistakeButton onSave={saveMistake} /> : undefined}>
           {res.verdict !== 'correct' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -347,11 +363,12 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
 
 function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onDone: Done }) {
   const [sel, setSel] = useState<number | null>(null)
+  const p = usePeek()
   const [revealed, setRevealed] = useState(false)
   const order = useMemo(() => shuffle(ex.options.map((_, i) => i)), [ex])
   const ok = sel === ex.answer && !revealed
   const reveal = () => {
-    logExercise()
+    p.peek()
     setRevealed(true)
     setSel(ex.answer)
   }
@@ -363,7 +380,7 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
   }, [ex.speak])
   const pick = (i: number) => {
     if (sel !== null) return
-    logExercise()
+    p.log()
     setSel(i)
     if (i !== ex.answer && /[a-zà-ÿ]/i.test(ex.options[ex.answer])) speak(ex.options[ex.answer])
   }
@@ -390,7 +407,7 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
           <button className="btn soft" onClick={reveal}><Eye /> Lösung zeigen</button>
         </div>
       ) : (
-        <FeedbackSheet ok={ok} revealed={revealed} title={ok ? praise() : almost()} onNext={() => onDone(ok)}>
+        <FeedbackSheet ok={ok} revealed={revealed} onHide={() => { setRevealed(false); setSel(null) }} title={ok ? praise() : almost()} onNext={() => onDone(ok && !p.peeked)}>
           {!ok && <p className="sol">Richtig: <b>{ex.options[ex.answer]}</b></p>}
           {ex.explain && <p>{ex.explain}</p>}
         </FeedbackSheet>
@@ -420,10 +437,11 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
   }, [ex])
   const [val, setVal] = useState('')
   const [ok, setOk] = useState<boolean | null>(null)
+  const p = usePeek()
   const [revealed, setRevealed] = useState(false)
   const submit = () => {
     if (!val.trim()) return
-    logExercise()
+    p.log()
     const good = parseAnswer(ex.type, val) === task.expect
     setOk(good)
     if (!good) saveMistake()
@@ -432,10 +450,10 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
     if (ex.type === 'number') addMistake({ kind: 'num-listen', prompt: '', answers: [task.expect], speak: task.say })
   }
   const reveal = () => {
-    logExercise()
+    p.peek()
     setRevealed(true)
     setOk(false)
-    saveMistake()
+    if (!p.peeked) saveMistake()
   }
   return (
     <>
@@ -452,7 +470,7 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
         )}
       </div>
       {ok !== null ? (
-        <FeedbackSheet ok={ok} revealed={revealed} title={ok ? praise() : almost()} onNext={() => onDone(ok)}>
+        <FeedbackSheet ok={ok} revealed={revealed} onHide={() => { setRevealed(false); setOk(null) }} title={ok ? praise() : almost()} onNext={() => onDone(ok && !p.peeked)}>
           <p className="sol"><b>{task.shown}</b> = {task.say.replace(/^Ça fait |^Il est |\.$/g, '')}</p>
         </FeedbackSheet>
       ) : (

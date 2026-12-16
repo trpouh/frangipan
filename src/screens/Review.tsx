@@ -7,7 +7,7 @@ import type { CardDef, DeckId } from '../data/types'
 import { check, type Verdict } from '../lib/check'
 import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, rateCard, useAppState } from '../store'
-import { Check, Eye } from '../components/Icons'
+import { Check, Eye, EyeOff } from '../components/Icons'
 import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
 import { Play } from '../components/Icons'
 import { speak } from '../lib/speech'
@@ -96,6 +96,7 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<{ verdict: Verdict; best: string } | null>(null)
   const [revealed, setRevealed] = useState(false)
+  const [peeked, setPeeked] = useState(false)
   const lesson = card.lesson ? lessonById(card.lesson) : undefined
 
   const submit = () => {
@@ -106,10 +107,11 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
   }
   const reveal = () => {
     setRevealed(true)
+    setPeeked(true)
     if (card.speak && card.kind !== 'fr-de' && card.kind !== 'num-listen') speak(card.speak)
   }
   const suggest: Rating | null = result
-    ? result.verdict === 'correct' ? 'good' : result.verdict === 'wrong' ? 'again' : 'hard'
+    ? result.verdict === 'correct' && !peeked ? 'good' : result.verdict === 'wrong' ? 'again' : 'hard'
     : null
 
   const [kindLabel, sideLabel] = KIND_LABEL[card.kind]
@@ -147,6 +149,9 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
               </div>
             )}
             <Back card={card} />
+            {!result && (
+              <button className="link-btn" style={{ marginTop: 16 }} aria-label="Lösung verbergen" onClick={() => setRevealed(false)}><EyeOff size={20} /> Verbergen</button>
+            )}
           </>
         )}
       </div>
