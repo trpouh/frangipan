@@ -4,7 +4,7 @@ import { DECKS } from '../data/cards'
 import type { CardDef, DeckId } from '../data/types'
 import { normalize } from '../lib/check'
 import { maturity, formatDelay } from '../lib/srs'
-import { activeCards, addCustom, currentStreak, deleteCustom, dueCards, useAppState, type AppState } from '../store'
+import { activeCards, addCustom, currentStreak, deleteCustom, dueCards, useAppState, useNow, type AppState } from '../store'
 import { Back, Bolt, Close, Plus, Search } from '../components/Icons'
 import { PageHead } from '../components/ui'
 
@@ -29,11 +29,12 @@ export default function Cards() {
   const [filter, setFilter] = useState<Filter>('all')
   const [adding, setAdding] = useState(false)
   const cards = useMemo(() => activeCards(s), [s])
-  const due = useMemo(() => dueCards(s), [s])
+  const tick = useNow()
+  const due = useMemo(() => dueCards(s), [s, tick])
   const streak = currentStreak(s)
   const now = Date.now()
   const listing = q.trim() || filter !== 'all'
-  const results = useMemo(() => (listing ? cards.filter((c) => matches(s, c, filter, q.trim(), now)) : []), [listing, cards, s, filter, q, now])
+  const results = useMemo(() => (listing ? (filter === 'due' ? due : cards).filter((c) => matches(s, c, filter, q.trim(), now)) : []), [listing, cards, due, s, filter, q, now])
 
   return (
     <div className="screen with-tabs">
@@ -143,7 +144,8 @@ export function DeckDetail() {
   const s = useAppState()
   const info = DECKS.find((d) => d.id === deck)
   const cards = useMemo(() => activeCards(s).filter((c) => c.deck === deck), [s, deck])
-  const due = useMemo(() => dueCards(s, deck), [s, deck])
+  const tick = useNow()
+  const due = useMemo(() => dueCards(s, deck), [s, deck, tick])
   const [q, setQ] = useState('')
   const now = Date.now()
   if (!info) return null

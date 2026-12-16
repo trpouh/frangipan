@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { LESSONS, sentenceOptsFor } from '../data/lessons'
 import { expandForm, formsOf, PERSONS, pronounFor, TENSES, VERBS } from '../data/verbs'
-import { sentenceExercise } from '../lib/sentence'
+import { everydayExercises, sentenceExercise } from '../lib/sentence'
 import type { Exercise, ExerciseKind } from '../data/types'
 import { shuffle } from '../lib/check'
 import { getState } from '../store'
@@ -28,10 +28,10 @@ function buildRound(kind: ExerciseKind): Exercise[] {
   }
   const opts = sentenceOptsFor(lessons)
   if (kind === 'satz') {
-    // mostly freshly generated sentences, plus whole phrases from finished lessons
-    const phrases = shuffle(lessons.flatMap((l) => l.phrases).filter((p) => p.fr.split(' ').length >= 3)).slice(0, 2)
-    const gen = Array.from({ length: ROUND - phrases.length }, () => sentenceExercise(opts))
-    return shuffle([...gen, ...phrases.map((p): Exercise => ({ type: 'build', de: p.de, fr: p.fr, alt: p.alt, explain: p.note }))])
+    // half real conversation sentences, half freshly generated ones with everyday words (très, aussi, en fait, qui …)
+    const everyday = everydayExercises(ROUND / 2)
+    const gen = Array.from({ length: ROUND - everyday.length }, () => sentenceExercise({ ...opts, fillers: true }))
+    return shuffle([...everyday, ...gen])
   }
   if (kind === 'verbs') {
     const pairs = lessons.flatMap((l) => l.verbs ?? [])

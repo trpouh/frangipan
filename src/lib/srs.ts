@@ -13,6 +13,8 @@ export interface SrsState {
   lapses: number
   /** index into learning steps while learning, -1 once graduated */
   step: number
+  /** epoch ms of the last rating */
+  last?: number
 }
 
 const MIN = 60_000
@@ -30,7 +32,7 @@ export function isLearning(s: SrsState) {
 }
 
 export function schedule(s: SrsState, r: Rating, now = Date.now()): SrsState {
-  const n: SrsState = { ...s, reps: s.reps + 1 }
+  const n: SrsState = { ...s, reps: s.reps + 1, last: now }
 
   if (isLearning(s)) {
     if (r === 'again') {

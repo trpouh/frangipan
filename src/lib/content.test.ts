@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { formatNumber, frenchNumber, frenchPrice } from './numbers'
-import { randomSentence, sentenceExercise, SENTENCE_VERBS } from './sentence'
+import { everydayExercise, randomSentence, sentenceExercise, SENTENCE_VERBS } from './sentence'
 import { check } from './check'
+import { EVERYDAY } from '../data/everyday'
 import { LESSONS, lessonNo, sentenceOptsFor } from '../data/lessons'
 import { builtinCards, lessonCards } from '../data/cards'
 import { formsOf, VERBS } from '../data/verbs'
@@ -50,6 +51,44 @@ describe('random sentences', () => {
     const opts = sentenceOptsFor(LESSONS)
     expect(opts.negation).toBe(true)
     expect(opts.tenses).toContain('futur')
+  })
+})
+
+describe('everyday words', () => {
+  const opts = { tenses: ['present', 'passe', 'futur'] as const, negation: true, fillers: true }
+  const gen = () => randomSentence({ ...opts, tenses: [...opts.tenses] })
+  it('generated sentences stay well-formed', () => {
+    for (let i = 0; i < 5000; i++) {
+      const s = gen()
+      expect(s.fr).toMatch(/^[A-ZÀ-Ü].*(\.|, non \?)$/)
+      for (const fr of [s.fr, ...s.alt]) {
+        expect(fr).not.toMatch(/\b(je|ne|de|que) [aeéiou]/i)
+        expect(fr).not.toMatch(/\(|undefined| {2}/)
+      }
+      expect(s.de).not.toMatch(/undefined| {2}/)
+      if (s.filler) {
+        // the small word must show up in the German sentence too (« plus » = nicht … mehr / kein … mehr)
+        expect(s.de.toLowerCase(), s.fr).toContain(s.filler.fr === 'plus' ? 'mehr' : s.filler.de.toLowerCase())
+        const filled = s.filler.cloze.replace('___', s.filler.answers[0])
+        expect(filled.toLowerCase()).toBe(s.fr.toLowerCase())
+      }
+    }
+  })
+  it('uses many different small words, and no « jamais / plus » before negation is taught', () => {
+    const seen = new Set<string>()
+    for (let i = 0; i < 5000; i++) seen.add(gen().filler?.fr ?? '')
+    for (const w of ['très', 'trop', 'aussi', 'souvent', 'déjà', 'jamais', 'plus', 'En fait', 'qui', 'que', 'non']) expect(seen).toContain(w)
+    for (let i = 0; i < 1000; i++) expect(randomSentence({ fillers: true }).fr).not.toMatch(/\b(jamais|plus)\b/)
+  })
+  it('every conversation sentence works as gap and as tiles', () => {
+    for (const e of EVERYDAY) {
+      const gap = everydayExercise(e, 'cloze'), build = everydayExercise(e, 'build')
+      if (gap.type !== 'cloze' || build.type !== 'build') throw new Error()
+      expect(gap.text.split('___').length, e.fr).toBe(2)
+      expect(build.fr).toBe(gap.text.replace('___', gap.answers[0][0]))
+      expect(build.fr).not.toMatch(/[[\]]/)
+    }
+    expect(new Set(EVERYDAY.map((e) => e.fr)).size).toBe(EVERYDAY.length)
   })
 })
 

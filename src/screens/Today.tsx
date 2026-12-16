@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { LESSONS, lessonNo } from '../data/lessons'
-import { currentStreak, dueCards, nextLesson, useAppState } from '../store'
+import { currentStreak, dueCards, nextLesson, useAppState, useNow } from '../store'
 import { Arrow, Bolt, Gaps, Hash, Headphones, Shuffle, Translate, VerbIcon } from '../components/Icons'
 
 const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
@@ -9,7 +9,9 @@ const MONTHS = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 
 
 export default function Today() {
   const s = useAppState()
-  const due = useMemo(() => dueCards(s), [s])
+  const now = useNow()
+  // `now` only triggers the recount; the count itself always uses the current time
+  const due = useMemo(() => dueCards(s), [s, now])
   const split = useMemo(() => {
     const c = { vocab: 0, phrase: 0, conj: 0, numbers: 0, mistakes: 0 }
     for (const d of due) c[d.deck]++

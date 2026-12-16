@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { diff, type Verdict } from '../lib/check'
 import { speak } from '../lib/speech'
 import { getState } from '../store'
-import { Check, Close, Speaker } from './Icons'
+import { Check, Close, Eye, Speaker } from './Icons'
 
 export const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'î', 'ô', 'œ', '’']
 
@@ -132,21 +132,22 @@ export function TypedResult({ typed, solution, verdict }: { typed: string; solut
   )
 }
 
-export function FeedbackSheet({ ok, title, children, onNext, extra }: { ok: boolean; title: string; children?: ReactNode; onNext: () => void; extra?: ReactNode }) {
+/** `revealed` = the learner asked for the solution: neutral look, still counts as not solved */
+export function FeedbackSheet({ ok, revealed, title, children, onNext, extra }: { ok: boolean; revealed?: boolean; title: string; children?: ReactNode; onNext: () => void; extra?: ReactNode }) {
   const btn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     btn.current?.focus()
   }, [])
   return (
-    <div className={`sheet ${ok ? 'ok' : 'bad'}`}>
+    <div className={`sheet ${revealed ? 'shown' : ok ? 'ok' : 'bad'}`}>
       <div className="head">
-        <div className="badge">{ok ? <Check size={18} /> : <Close size={16} color="#fff" />}</div>
-        <h3>{title}</h3>
+        <div className="badge">{revealed ? <Eye size={20} color="#fff" /> : ok ? <Check size={18} /> : <Close size={16} color="#fff" />}</div>
+        <h3>{revealed ? 'Voilà la solution' : title}</h3>
       </div>
       {children}
       <div style={{ display: 'flex', gap: 10 }}>
         {extra}
-        <button ref={btn} className={`btn ${ok ? 'green' : 'red'}`} style={{ flex: 1 }} onClick={onNext}>
+        <button ref={btn} className={`btn ${revealed ? 'primary' : ok ? 'green' : 'red'}`} style={{ flex: 1 }} onClick={onNext}>
           Weiter
         </button>
       </div>

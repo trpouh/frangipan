@@ -7,7 +7,7 @@ import type { CardDef, DeckId } from '../data/types'
 import { check, type Verdict } from '../lib/check'
 import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, rateCard, useAppState } from '../store'
-import { Check } from '../components/Icons'
+import { Check, Eye } from '../components/Icons'
 import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
 import { Play } from '../components/Icons'
 import { speak } from '../lib/speech'
@@ -30,20 +30,21 @@ export default function Review() {
   const [queue, setQueue] = useState<CardDef[]>(() => dueCards(getState(), deck))
   const [pos, setPos] = useState(0)
   const [total] = useState(queue.length)
-  const [doneCount, setDoneCount] = useState(0)
   const [forceMode, setForceMode] = useState<'type' | 'reveal' | null>(null)
 
   const card = queue[pos]
+  // a card only counts as done once it does not come back in this session
+  const done = total - new Set(queue.slice(pos).map((c) => c.id)).size
 
   if (!card) {
     return (
       <div className="screen">
-        <SessionHeader done={1} total={1} label={`${doneCount}`} onClose={() => nav('/')} />
+        <SessionHeader done={1} total={1} label={`${total}/${total}`} onClose={() => nav('/')} />
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
           <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>
-          <h2 className="display" style={{ color: 'var(--ink)' }}>{doneCount ? 'C’est fait !' : 'Rien à faire.'}</h2>
+          <h2 className="display" style={{ color: 'var(--ink)' }}>{total ? 'C’est fait !' : 'Rien à faire.'}</h2>
           <p style={{ margin: 0, fontSize: 16 }}>
-            {doneCount ? `${doneCount} Karten wiederholt. Bis morgen!` : 'Gerade sind keine Karten fällig.'}
+            {total ? `${total} ${total === 1 ? 'Karte' : 'Karten'} wiederholt.` : 'Gerade sind keine Karten fällig.'}
           </p>
           <Link to="/" className="btn primary" style={{ maxWidth: 280 }}>Zur Übersicht</Link>
         </div>
@@ -61,7 +62,6 @@ export default function Review() {
   const onRate = (r: Rating) => {
     rateCard(card.id, r)
     const next = getState().srs[card.id]
-    setDoneCount((c) => c + 1)
     // learning card due again within the session → append
     if (next.due - Date.now() < 20 * 60_000) setQueue((q) => [...q, card])
     setPos((p) => p + 1)
@@ -70,12 +70,13 @@ export default function Review() {
 
   return (
     <div className="screen">
-      <SessionHeader done={Math.min(doneCount, total)} total={Math.max(total, 1)} label={`${Math.min(doneCount + 1, total)}/${total}`} onClose={() => nav(-1)} />
+      <SessionHeader done={done} total={Math.max(total, 1)} label={`${done}/${total}`} onClose={() => nav(-1)} />
       <CardView
         key={`${card.id}:${pos}`}
         card={card}
         mode={mode}
         srs={srs}
+        again={queue.slice(0, pos).some((c) => c.id === card.id)}
         onRate={onRate}
         onToggleMode={() => setForceMode(mode === 'type' ? 'reveal' : 'type')}
       />
@@ -83,10 +84,12 @@ export default function Review() {
   )
 }
 
-function CardView({ card, mode, srs, onRate, onToggleMode }: {
+function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
   card: CardDef
   mode: 'type' | 'reveal'
   srs: ReturnType<typeof getState>['srs'][string]
+  /** already seen in this session */
+  again: boolean
   onRate: (r: Rating) => void
   onToggleMode: () => void
 }) {
@@ -117,7 +120,7 @@ function CardView({ card, mode, srs, onRate, onToggleMode }: {
         <div className="card-top">
           <span className="tag"><b>{DECK_LABEL[card.deck]}</b>{[kindLabel, mode === 'type' && 'Tippen'].filter(Boolean).join(' · ')}</span>
           <span className="small muted" style={{ textAlign: 'right' }}>
-            {card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
+            {again && 'Nochmal dran · '}{card.conj ? TENSES[card.conj.tense] : lesson ? `Lektion ${lessonNo(lesson)}` : card.custom && card.deck !== 'mistakes' ? 'Eigene Karte' : ''}
           </span>
         </div>
 
@@ -161,11 +164,11 @@ function CardView({ card, mode, srs, onRate, onToggleMode }: {
         <div className="bottom">
           {mode === 'type' ? (
             <div style={{ display: 'flex', gap: 10 }}>
-              <button className="btn soft sm" style={{ flex: 1 }} onClick={reveal}>Weiß nicht</button>
+              <button className="btn soft sm" style={{ flex: 1 }} onClick={reveal}><Eye size={20} /> Lösung zeigen</button>
               <button className="btn primary sm" style={{ flex: 1.4 }} disabled={!typed.trim()} onClick={submit}>Prüfen</button>
             </div>
           ) : (
-            <button className="btn primary" onClick={reveal}>Aufdecken</button>
+            <button className="btn primary" onClick={reveal}><Eye /> Lösung zeigen</button>
           )}
           <button className="link-btn" onClick={onToggleMode} style={{ paddingTop: 0 }}>
             {mode === 'type' ? 'Lieber aufdecken' : 'Lieber selbst tippen'}

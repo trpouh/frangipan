@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { newState, schedule, type Rating, type SrsState } from './lib/srs'
 import { shuffle } from './lib/check'
 import { setPreferredVoice } from './lib/speech'
@@ -95,6 +95,21 @@ export function useAppState(): AppState {
 }
 export const getState = () => state
 
+/** Current time that refreshes every 30 s and when the app comes back to the foreground, so due counts stay right. */
+export function useNow() {
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    const tick = () => setNow(Date.now())
+    const t = setInterval(tick, 30_000)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(t)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [])
+  return now
+}
+
 // ---------- dates & streak ----------
 
 export const dayKey = (d = new Date()) =>
@@ -141,9 +156,12 @@ export function dueCards(s: AppState, deck?: DeckId, now = Date.now()): CardDef[
     else due.push(c)
   }
   due.sort((a, b) => s.srs[a.id].due - s.srs[b.id].due)
-  // bury siblings: only one direction of the same word per session (like Anki)
+  // bury siblings: only one direction of the same word per day (like Anki) – otherwise the other
+  // direction would pop up as a new card right after the session is finished
   const sib = (id: string) => id.replace(/:(df|fd)$/, '').replace(/^(n:\d+):(read|listen)$/, '$1')
+  const today = dayKey(new Date(now))
   const taken = new Set(due.map((c) => sib(c.id)))
+  for (const [id, st] of Object.entries(s.srs)) if (st.last && dayKey(new Date(st.last)) === today) taken.add(sib(id))
   const picked: CardDef[] = []
   for (const c of fresh) {
     if (picked.length >= freshLeft) break
