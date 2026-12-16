@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AlmondCrack, AlmondIcon } from '../components/Almond'
+import { AlmondCrack, AlmondIcon, AlmondRow, useBurst } from '../components/Almond'
 import { Arrow, Back, Bolt, Eye, Gaps, Hash, Headphones, Shuffle, Translate, VerbIcon } from '../components/Icons'
 import { PageHead } from '../components/ui'
 
@@ -42,6 +42,8 @@ export default function DesignSheet() {
   const nav = useNavigate()
   const [hex, setHex] = useState<Record<string, string>>({})
   const [run, setRun] = useState(0)
+  const [row, setRow] = useState(0)
+  const { burst, layer } = useBurst()
   useEffect(() => {
     const css = getComputedStyle(document.documentElement)
     setHex(Object.fromEntries(COLORS.flatMap((g) => g.items.map(([t]) => [t, css.getPropertyValue(t).trim().toUpperCase()]))))
@@ -107,6 +109,16 @@ export default function DesignSheet() {
         <div style={{ display: 'flex', justifyContent: 'center' }}><AlmondCrack key={run} /></div>
         <button className="btn soft" onClick={() => setRun(run + 1)}>Nochmal knacken</button>
       </Block>
+
+      <Block title="Serie und Runde">
+        <p className="small muted" style={{ margin: '-6px 0 0' }}>3, 5, 10 … richtige Antworten am Stück.</p>
+        <div style={{ display: 'flex' }}><span className="combo" style={{ margin: 0 }}><Bolt /> 5 am Stück</span></div>
+        <button className="btn soft" onClick={(e) => burst(e.currentTarget, 16)}>Serie abspielen</button>
+        <p className="small muted" style={{ margin: '12px 0 0' }}>Ende einer Übungsrunde: eine Mandel pro Aufgabe, gelöste in Farbe.</p>
+        <AlmondRow key={row} good={row % 2 ? 8 : 5} total={8} />
+        <button className="btn soft" onClick={() => setRow(row + 1)}>Nochmal fallen lassen</button>
+      </Block>
+      {layer}
     </div>
   )
 }

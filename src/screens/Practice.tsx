@@ -8,7 +8,7 @@ import { shuffle } from '../lib/check'
 import { getState } from '../store'
 import { ExerciseView } from '../components/Exercises'
 import { SessionHeader } from '../components/ui'
-import { Check } from '../components/Icons'
+import { AlmondRow } from '../components/Almond'
 
 const TITLES: Record<ExerciseKind, string> = { listen: 'Hören', cloze: 'Lücken', translate: 'Übersetzen', numbers: 'Zahlen & Zeit', verbs: 'Verben', satz: 'Zufallssätze' }
 const ROUND = 8
@@ -83,7 +83,7 @@ export default function Practice() {
     return (
       <div className="screen">
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
-          <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>
+          <AlmondRow good={correct} total={round.length} />
           <div className="eyebrow">{TITLES[kind]}</div>
           <h2 className="display" style={{ color: 'var(--ink)' }}>{correct} / {round.length}</h2>
           <p style={{ margin: 0, fontSize: 16 }}>richtig. Fehler landen im Deck „Aus Fehlern“.</p>

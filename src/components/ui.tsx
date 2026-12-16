@@ -1,14 +1,17 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { diff, markTyped, type Verdict } from '../lib/check'
+import { comboWithCurrent, isMilestone, resetCombo } from '../lib/combo'
 import { speak } from '../lib/speech'
 import { getState } from '../store'
-import { Check, Close, Eye, EyeOff, Speaker } from './Icons'
+import { useBurst } from './Almond'
+import { Bolt, Check, Close, Eye, EyeOff, Speaker } from './Icons'
 
 export const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'î', 'ô', 'œ', '’']
 
 export function SessionHeader({ done, total, label, onClose }: { done: number; total: number; label?: string; onClose?: () => void }) {
   const nav = useNavigate()
+  useEffect(resetCombo, [])
   const pct = total ? Math.min(100, (done / total) * 100) : 0
   return (
     <div className="session-head">
@@ -145,14 +148,23 @@ export function TypedResult({ typed, solution, verdict }: { typed: string; solut
 /** `revealed` = the learner asked for the solution: neutral look, counts as not solved; `onHide` goes back to answering */
 export function FeedbackSheet({ ok, revealed, title, children, onNext, onHide, extra }: { ok: boolean; revealed?: boolean; onHide?: () => void; title: string; children?: ReactNode; onNext: () => void; extra?: ReactNode }) {
   const btn = useRef<HTMLButtonElement>(null)
+  const head = useRef<HTMLDivElement>(null)
+  const { burst, layer } = useBurst()
+  const [combo] = useState(() => (ok && !revealed ? comboWithCurrent() : 0))
+  const milestone = isMilestone(combo)
   useEffect(() => {
     btn.current?.focus()
-  }, [])
+    if (!milestone) return
+    // wait until the sheet has slid in
+    const t = setTimeout(() => burst(head.current, 16), 230)
+    return () => clearTimeout(t)
+  }, [burst, milestone])
   return (
     <div className={`sheet ${revealed ? 'shown' : ok ? 'ok' : 'bad'}`}>
-      <div className="head">
+      <div className="head" ref={head}>
         <div className="badge">{revealed ? <Eye size={20} color="#fff" /> : ok ? <Check size={18} /> : <Close size={16} color="#fff" />}</div>
         <h3>{revealed ? 'La solution' : title}</h3>
+        {milestone && <span className="combo"><Bolt /> {combo} am Stück</span>}
         {revealed && onHide && (
           <button className="link-btn" style={{ marginLeft: 'auto' }} aria-label="Lösung verbergen" onClick={onHide}><EyeOff size={20} /> Verbergen</button>
         )}
@@ -164,6 +176,7 @@ export function FeedbackSheet({ ok, revealed, title, children, onNext, onHide, e
           Weiter
         </button>
       </div>
+      {layer}
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Check } from './Icons'
 
@@ -50,8 +50,50 @@ function makePieces(n: number): Piece[] {
   })
 }
 
-const CRACK_AT = 900
 const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Lets almonds and shards fly out of an element. Render `layer`, call `burst(element, count)`. */
+export function useBurst() {
+  const [bursts, setBursts] = useState<Burst[]>([])
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+  const nextId = useRef(0)
+  useEffect(() => {
+    const t = timers.current
+    return () => {
+      t.forEach(clearTimeout)
+      t.length = 0
+    }
+  }, [])
+  const burst = useCallback((el: Element | null, n: number) => {
+    if (!el || calm()) return
+    const box = el.getBoundingClientRect()
+    const id = nextId.current++
+    setBursts((b) => [...b.slice(-4), { id, x: box.left + box.width / 2, y: box.top + box.height / 2, pieces: makePieces(n) }])
+    timers.current.push(setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 2300))
+  }, [])
+  const layer = bursts.length > 0 && createPortal(
+    <div className="burst-layer" aria-hidden="true">
+      {bursts.map((b) => (
+        <div key={b.id} style={{ position: 'absolute', left: b.x, top: b.y }}>
+          {b.pieces.map((p, i) => (
+            <span key={i} className="piece" style={{
+              '--dx': `${p.dx}px`, '--up': `${p.up}px`, '--fall': `${p.fall}px`, '--rot': `${p.rot}deg`,
+              animationDelay: `${p.delay}ms`, animationDuration: `${p.dur}ms`,
+            } as CSSProperties}>
+              {p.kind === 'almond'
+                ? <AlmondIcon size={p.size} />
+                : <i style={{ width: p.size, height: p.size, background: p.color, clipPath: p.kind === 'shard' ? p.clip : undefined, borderRadius: p.kind === 'crumb' ? '50%' : undefined }} />}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>,
+    document.body,
+  )
+  return { burst, layer }
+}
+
+const CRACK_AT = 900
 
 /**
  * Reward for a finished review or lesson: the icon's almond shakes, cracks open and bursts.
@@ -60,30 +102,15 @@ const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-red
 export function AlmondCrack({ power = 1 }: { power?: number }) {
   const ref = useRef<HTMLButtonElement>(null)
   const clip = useId()
-  const [bursts, setBursts] = useState<Burst[]>([])
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
-  const nextId = useRef(0)
-
-  const burst = useCallback((n: number) => {
-    const box = ref.current?.getBoundingClientRect()
-    if (!box || calm()) return
-    const id = nextId.current++
-    setBursts((b) => [...b.slice(-4), { id, x: box.left + box.width / 2, y: box.top + box.height / 2, pieces: makePieces(n) }])
-    timers.current.push(setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 2300))
-  }, [])
-
+  const { burst, layer } = useBurst()
   useEffect(() => {
-    const t = timers.current
-    t.push(setTimeout(() => burst(Math.round(18 + 30 * power)), CRACK_AT))
-    return () => {
-      t.forEach(clearTimeout)
-      t.length = 0
-    }
+    const t = setTimeout(() => burst(ref.current, Math.round(18 + 30 * power)), CRACK_AT)
+    return () => clearTimeout(t)
   }, [burst, power])
 
   return (
     <>
-      <button ref={ref} type="button" className="crack" aria-label="Mandel knacken" onClick={() => burst(14)}>
+      <button ref={ref} type="button" className="crack" aria-label="Mandel knacken" onClick={() => burst(ref.current, 14)}>
         <svg viewBox="40 40 432 400" aria-hidden="true">
           <defs>
             <clipPath id={`${clip}l`}><polygon points={`-60,40 290,40 ${CRACK} 252,440 -60,440`} /></clipPath>
@@ -97,25 +124,29 @@ export function AlmondCrack({ power = 1 }: { power?: number }) {
         </svg>
         <span className="dot done kernel"><Check size={28} /></span>
       </button>
-      {bursts.length > 0 && createPortal(
-        <div className="burst-layer" aria-hidden="true">
-          {bursts.map((b) => (
-            <div key={b.id} style={{ position: 'absolute', left: b.x, top: b.y }}>
-              {b.pieces.map((p, i) => (
-                <span key={i} className="piece" style={{
-                  '--dx': `${p.dx}px`, '--up': `${p.up}px`, '--fall': `${p.fall}px`, '--rot': `${p.rot}deg`,
-                  animationDelay: `${p.delay}ms`, animationDuration: `${p.dur}ms`,
-                } as React.CSSProperties}>
-                  {p.kind === 'almond'
-                    ? <AlmondIcon size={p.size} />
-                    : <i style={{ width: p.size, height: p.size, background: p.color, clipPath: p.kind === 'shard' ? p.clip : undefined, borderRadius: p.kind === 'crumb' ? '50%' : undefined }} />}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>,
-        document.body,
-      )}
+      {layer}
+    </>
+  )
+}
+
+/** End of a practice round: one almond drops in per task, the solved ones in full colour. */
+export function AlmondRow({ good, total }: { good: number; total: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { burst, layer } = useBurst()
+  const perfect = total > 0 && good === total
+  useEffect(() => {
+    if (!perfect) return
+    const t = setTimeout(() => burst(ref.current, 24), 500 + total * 110)
+    return () => clearTimeout(t)
+  }, [burst, perfect, total])
+  return (
+    <>
+      <div ref={ref} className="almond-row" role="img" aria-label={`${good} von ${total} richtig`}>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={i < good ? '' : 'missed'} style={{ animationDelay: `${i * 110}ms` }}><AlmondIcon size={46} /></span>
+        ))}
+      </div>
+      {layer}
     </>
   )
 }

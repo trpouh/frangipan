@@ -3,6 +3,7 @@ import type { Exercise } from '../data/types'
 import { LESSONS } from '../data/lessons'
 import { check, shuffle, tokenize, type Verdict } from '../lib/check'
 import { formatNumber, formatPrice, frenchNumber, frenchPrice, frenchTime } from '../lib/numbers'
+import { countAnswer, resetCombo } from '../lib/combo'
 import { speak } from '../lib/speech'
 import { addMistake, getState, logExercise } from '../store'
 import { Eye, Keyboard, Play, Tiles } from './Icons'
@@ -10,7 +11,11 @@ import { FeedbackSheet, Marked, SpeakButton, TypeInput, TypedResult, almost, pra
 
 type Done = (ok: boolean) => void
 
-export function ExerciseView({ ex, onDone }: { ex: Exercise; onDone: Done }) {
+export function ExerciseView({ ex, onDone: done }: { ex: Exercise; onDone: Done }) {
+  const onDone = (ok: boolean) => {
+    countAnswer(ok)
+    done(ok)
+  }
   switch (ex.type) {
     case 'listen': return <Listen ex={ex} onDone={onDone} />
     case 'build': return <Listen ex={{ type: 'listen', fr: ex.fr, de: ex.de, distract: ex.distract }} build={ex} onDone={onDone} />
@@ -78,6 +83,7 @@ function usePeek() {
     peeked,
     log: () => { if (!peeked) logExercise() },
     peek: () => {
+      resetCombo()
       if (!peeked) logExercise()
       setPeeked(true)
     },
