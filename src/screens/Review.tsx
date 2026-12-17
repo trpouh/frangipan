@@ -8,8 +8,8 @@ import { check, type Verdict } from '../lib/check'
 import { comesBack, sessionProgress } from '../lib/session'
 import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, rateCard, useAppState } from '../store'
-import { AlmondCrack } from '../components/Almond'
 import { Check, Eye, EyeOff } from '../components/Icons'
+import Reward from '../components/Reward'
 import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
 import { Play } from '../components/Icons'
 import { speak } from '../lib/speech'
@@ -40,8 +40,8 @@ export default function Review() {
     return (
       <div className="screen">
         <SessionHeader done={1} total={1} label={`${queue.length}/${queue.length}`} onClose={() => nav('/')} />
-        <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
-          {total ? <AlmondCrack /> : <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>}
+        <div className="empty milestone" style={{ flex: 1, justifyContent: 'center' }}>
+          {total ? <Reward /> : <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>}
           <h2 className="display" style={{ color: 'var(--ink)' }}>{total ? course().text.reviewDone : course().text.reviewEmpty}</h2>
           <p style={{ margin: 0, fontSize: 16 }}>
             {total ? `${total} ${total === 1 ? 'Karte' : 'Karten'} wiederholt.` : 'Gerade sind keine Karten fällig.'}

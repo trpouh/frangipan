@@ -347,13 +347,17 @@ a { color: inherit; text-decoration: none; }
 .combo { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 6px 12px; border-radius: 999px; background: var(--almond); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; animation: crack-kernel .5s cubic-bezier(.2,1.6,.4,1) .25s both; }
 
 /* end of a lesson (components/LessonDone.tsx): headline, score, new cards, buttons one after the other */
-.lesson-done { overflow: hidden; }
+/* pieces may fly out of the animation but must not make the page scroll */
+.milestone { overflow: hidden; }
+.scene { width: 220px; height: 221px; flex-shrink: 0; touch-action: manipulation; }
+.scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-height: 700px) { .scene { width: 170px; height: 171px; } }
 .rise { animation: rise .45s cubic-bezier(.2,.8,.3,1) both; }
 .pop { animation: pop .55s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.5); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 .pulse { position: relative; display: flex; }
-.pulse::before, .pulse::after { content: ''; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 999px; border: 6px solid var(--almond); opacity: 0; animation: pulse .9s ease-out .9s both; }
+.pulse::before, .pulse::after { content: ''; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 999px; border: 6px solid var(--almond); opacity: 0; animation: pulse .9s ease-out .9s forwards; }
 .pulse::after { border-color: var(--blue-soft); animation-delay: 1.1s; }
 @keyframes pulse { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(2.1); } }
 .results { display: flex; gap: 10px; width: 100%; max-width: 300px; }

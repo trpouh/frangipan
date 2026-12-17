@@ -10,6 +10,7 @@ import { getState } from '../store'
 import { ExerciseView } from '../components/Exercises'
 import { SessionHeader } from '../components/ui'
 import { AlmondRow } from '../components/Almond'
+import Reward from '../components/Reward'
 
 const TITLES: Record<ExerciseKind, string> = { listen: 'Hören', cloze: 'Lücken', translate: 'Übersetzen', numbers: 'Zahlen & Zeit', verbs: 'Verben', satz: 'Zufallssätze' }
 const ROUND = 8
@@ -88,7 +89,8 @@ export default function Practice() {
   if (i >= round.length) {
     return (
       <div className="screen">
-        <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
+        <div className="empty milestone" style={{ flex: 1, justifyContent: 'center' }}>
+          <Reward power={correct / round.length} />
           <AlmondRow good={correct} total={round.length} />
           <div className="eyebrow">{TITLES[kind]}</div>
           <h2 className="display" style={{ color: 'var(--ink)' }}>{correct} / {round.length}</h2>

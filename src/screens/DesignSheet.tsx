@@ -1,8 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AlmondCrack, AlmondIcon, AlmondRow, useBurst } from '../components/Almond'
+import { AlmondIcon, AlmondRow, useBurst } from '../components/Almond'
 import { Arrow, Back, Bolt, Eye, Gaps, Hash, Headphones, Shuffle, Translate, VerbIcon } from '../components/Icons'
+import { LessonReward } from '../components/LessonDone'
+import Reward from '../components/Reward'
 import { PageHead } from '../components/ui'
+import { course } from '../course'
+import type { RewardKind } from '../lib/rewards'
+
+const REWARD_NAMES: [RewardKind, string][] = [['crack', 'Mandel'], ['blender', 'Mixer'], ['croissant', 'Croissant'], ['tree', 'Mandelbaum']]
 
 /** Living style guide: every swatch reads the real CSS variable, so it can never be out of date. */
 const COLORS: { group: string; note: string; items: [token: string, name: string, use: string][] }[] = [
@@ -41,8 +47,9 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export default function DesignSheet() {
   const nav = useNavigate()
   const [hex, setHex] = useState<Record<string, string>>({})
-  const [run, setRun] = useState(0)
+  const [reward, setReward] = useState<{ run: number; kind: RewardKind }>({ run: 0, kind: 'croissant' })
   const [row, setRow] = useState(0)
+  const [lesson, setLesson] = useState({ run: 0, score: 92 })
   const { burst, layer } = useBurst()
   useEffect(() => {
     const css = getComputedStyle(document.documentElement)
@@ -51,7 +58,7 @@ export default function DesignSheet() {
   return (
     <div className="screen" style={{ paddingBottom: 48 }}>
       <div className="session-head" style={{ paddingTop: 16 }}>
-        <button onClick={() => nav('/fortschritt')} aria-label="Zurück" style={{ display: 'flex' }}><Back /></button>
+        <button onClick={() => nav('/einstellungen')} aria-label="Zurück" style={{ display: 'flex' }}><Back /></button>
       </div>
       <PageHead eyebrow="Frangipan" title="Design-Sheet" sub="Alles leitet sich aus der Mandel im Icon ab." />
       <div className="pad"><img src="/mandel-icon.svg" alt="App-Icon: Mandel auf blauem Grund" width={112} height={112} /></div>
@@ -105,9 +112,24 @@ export default function DesignSheet() {
       </Block>
 
       <Block title="Belohnung">
-        <p className="small muted" style={{ margin: '-6px 0 0' }}>Nur wenn alle Karten wiederholt sind oder eine Lektion geschafft ist.</p>
-        <div style={{ display: 'flex', justifyContent: 'center' }}><AlmondCrack key={run} /></div>
-        <button className="btn soft" onClick={() => setRun(run + 1)}>Nochmal knacken</button>
+        <p className="small muted" style={{ margin: '-6px 0 0' }}>Für jede geschaffte Lektion, Wiederholung und Übungsrunde, zufällig im Wechsel. Nie zweimal dieselbe hintereinander.</p>
+        <div className="empty milestone" style={{ padding: '12px 0', minHeight: 250, justifyContent: 'center' }}><Reward key={reward.run} kind={reward.kind} /></div>
+        <div className="chips" style={{ justifyContent: 'center' }}>
+          {REWARD_NAMES.map(([kind, name]) => (
+            <button key={kind} className={`filter ${reward.kind === kind ? 'on' : ''}`} onClick={() => setReward({ run: reward.run + 1, kind })}>{name}</button>
+          ))}
+        </div>
+      </Block>
+
+      <Block title="Lektion geschafft">
+        <p className="small muted" style={{ margin: '-6px 0 0' }}>Eine Belohnung aus dem Wechsel, dazu Überschrift, Ergebnis und neue Karten. Bei 100 % regnet es Mandeln.</p>
+        <div className="empty milestone" style={{ padding: '12px 0' }}>
+          <LessonReward key={lesson.run} lesson={course().lessons[0]} score={lesson.score} cards={34} numbers={0} />
+        </div>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 92 })}>Mit 92 %</button>
+          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 100 })}>Mit 100 %</button>
+        </div>
       </Block>
 
       <Block title="Serie und Runde">

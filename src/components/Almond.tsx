@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
+import { BACK, FRONT, MID } from '../lib/almond'
 import { Check } from './Icons'
-
-// The almond from the app icon (public/mandel-icon.svg), in the icon's coordinates.
-const BACK = 'M291.7 72.8 C236 130 151.5 205 151.5 297 C151.5 350 190 388 240 411 C262 400 285 250 291.7 72.8 Z'
-const MID = 'M291.7 72.8 C250 128 182.6 220 182.6 315 C182.6 360 208 396 243 412 C262 400 285 250 291.7 72.8 Z'
-const FRONT = 'M291.7 72.8 C333.2 98.6 363.4 167.6 360.3 246.7 C357.1 322.1 323.6 385.6 285.4 407.7 C245.5 430.7 215.2 407.7 213.7 340.5 C212.1 256.8 248.7 149.2 291.7 72.8 Z'
 
 const Shape = () => (
   <>

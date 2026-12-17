@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom'
 import { course } from '../course'
 import { lessonNo } from '../data/lessons'
 import type { Lesson } from '../data/types'
-import { AlmondCrack, AlmondIcon, calm } from './Almond'
+import { nextReward } from '../lib/rewards'
+import { AlmondIcon, calm } from './Almond'
 import { Arrow } from './Icons'
+import Reward, { PEAK } from './Reward'
 
 /** Counts from 0 to `target` (slowing down at the end), starting after `delay` ms. */
 function useCountUp(target: number, delay: number, duration = 900) {
@@ -26,9 +28,9 @@ function useCountUp(target: number, delay: number, duration = 900) {
 }
 
 /** Everything right: almonds rain over the whole screen once. */
-function AlmondRain() {
+function AlmondRain({ after }: { after: number }) {
   const [drops] = useState(() => Array.from({ length: 28 }, () => ({
-    left: Math.random() * 100, size: 18 + Math.random() * 24, delay: 1300 + Math.random() * 1600,
+    left: Math.random() * 100, size: 18 + Math.random() * 24, delay: after + Math.random() * 1600,
     dur: 1500 + Math.random() * 1200, rot: (Math.random() - 0.5) * 900,
   })))
   if (calm()) return null
@@ -44,49 +46,61 @@ function AlmondRain() {
   )
 }
 
+interface Result { lesson: Lesson; score: number; cards: number; numbers: number }
+const at = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` })
+
 /**
- * End of a lesson, one thing after the other: the almond cracks (0,9 s), headline, score, new cards, buttons.
+ * The animated result, one thing after the other: headline, score, new cards – while the reward plays above.
  * `cards` = cards that are new for the learner, `numbers` = how many of them are in the numbers deck only.
+ * Also shown on the design sheet; give it a new `key` to play it again.
  */
-export default function LessonDone({ lesson, score, cards, numbers }: { lesson: Lesson; score: number; cards: number; numbers: number }) {
-  const next = course().lessons[lessonNo(lesson)]
+export function LessonReward({ lesson, score, cards, numbers }: Result) {
+  const [kind] = useState(nextReward)
   const [great, good, low] = course().text.lessonDone
   const percent = useCountUp(score, 1500)
   const dealt = useCountUp(cards, 2100, 700)
-  const at = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` })
+  return (
+    <>
+      <Reward kind={kind} power={score / 100} />
+      <div className="eyebrow rise" style={at(1000)}>Lektion {lessonNo(lesson)} geschafft</div>
+      <h2 className="display pop" style={{ color: 'var(--ink)', ...at(1100) }}>{score >= 80 ? great : score >= 50 ? good : low}</h2>
+
+      <div className="results">
+        <div className="result rise" style={at(1400)}>
+          <b aria-label={`${score}%`}>{percent}%</b>
+          <span>richtig</span>
+          <div className="meter"><i style={{ width: `${percent}%` }} /></div>
+        </div>
+        {cards > 0 && (
+          <div className="result rise" style={at(1550)}>
+            <b aria-label={`${cards}`}>+{dealt}</b>
+            <span>{cards === 1 ? 'neue Karte' : 'neue Karten'}</span>
+            <div className="deal" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} style={at(2050 + i * 170)} />)}</div>
+          </div>
+        )}
+      </div>
+      {numbers > 0 && (
+        <p className="small rise" style={{ margin: 0, lineHeight: '18px', ...at(2300) }}>
+          {numbers === cards ? 'Die Zahlen' : `${numbers} davon sind Zahlen, die`} übst du im Zahlen-Deck unter „Karten“.
+        </p>
+      )}
+      {score === 100 && <AlmondRain after={PEAK[kind] + 400} />}
+    </>
+  )
+}
+
+/** Last screen of a lesson. */
+export default function LessonDone(result: Result) {
+  const next = course().lessons[lessonNo(result.lesson)]
   return (
     <div className="screen">
-      <div className="empty lesson-done" style={{ flex: 1, justifyContent: 'center' }}>
-        <div className="pulse"><AlmondCrack power={score / 100} /></div>
-        <div className="eyebrow rise" style={at(1000)}>Lektion {lessonNo(lesson)} geschafft</div>
-        <h2 className="display pop" style={{ color: 'var(--ink)', ...at(1100) }}>{score >= 80 ? great : score >= 50 ? good : low}</h2>
-
-        <div className="results">
-          <div className="result rise" style={at(1400)}>
-            <b aria-label={`${score}%`}>{percent}%</b>
-            <span>richtig</span>
-            <div className="meter"><i style={{ width: `${percent}%` }} /></div>
-          </div>
-          {cards > 0 && (
-            <div className="result rise" style={at(1550)}>
-              <b aria-label={`${cards}`}>+{dealt}</b>
-              <span>{cards === 1 ? 'neue Karte' : 'neue Karten'}</span>
-              <div className="deal" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} style={at(2050 + i * 170)} />)}</div>
-            </div>
-          )}
-        </div>
-        {numbers > 0 && (
-          <p className="small rise" style={{ margin: 0, lineHeight: '18px', ...at(2300) }}>
-            {numbers === cards ? 'Die Zahlen' : `${numbers} davon sind Zahlen, die`} übst du im Zahlen-Deck unter „Karten“.
-          </p>
-        )}
-
+      <div className="empty milestone lesson-done" style={{ flex: 1, justifyContent: 'center' }}>
+        <LessonReward {...result} />
         <div className="rise" style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', maxWidth: 300, marginTop: 8, ...at(1800) }}>
           {next && <Link to={`/lektion/${next.id}`} className="btn primary">Weiter: {next.title} <Arrow /></Link>}
           <Link to="/" className="btn soft">Zur Übersicht</Link>
         </div>
       </div>
-      {score === 100 && <AlmondRain />}
     </div>
   )
 }
