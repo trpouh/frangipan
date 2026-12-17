@@ -27,9 +27,12 @@ function useCountUp(target: number, delay: number, duration = 900) {
   return n
 }
 
-/** Everything right: almonds rain over the whole screen once. */
-function AlmondRain({ after }: { after: number }) {
-  const [drops] = useState(() => Array.from({ length: 28 }, () => ({
+/** from this score on the lesson went great: best headline and almond rain */
+const GREAT = 80
+
+/** Almonds rain over the whole screen once. */
+function AlmondRain({ after, count }: { after: number; count: number }) {
+  const [drops] = useState(() => Array.from({ length: count }, () => ({
     left: Math.random() * 100, size: 18 + Math.random() * 24, delay: after + Math.random() * 1600,
     dur: 1500 + Math.random() * 1200, rot: (Math.random() - 0.5) * 900,
   })))
@@ -63,7 +66,7 @@ export function LessonReward({ lesson, score, cards, numbers }: Result) {
     <>
       <Reward kind={kind} power={score / 100} />
       <div className="eyebrow rise" style={at(1000)}>Lektion {lessonNo(lesson)} geschafft</div>
-      <h2 className="display pop" style={{ color: 'var(--ink)', ...at(1100) }}>{score >= 80 ? great : score >= 50 ? good : low}</h2>
+      <h2 className="display pop" style={{ color: 'var(--ink)', ...at(1100) }}>{score >= GREAT ? great : score >= 50 ? good : low}</h2>
 
       <div className="results">
         <div className="result rise" style={at(1400)}>
@@ -84,7 +87,7 @@ export function LessonReward({ lesson, score, cards, numbers }: Result) {
           {numbers === cards ? 'Die Zahlen' : `${numbers} davon sind Zahlen, die`} übst du im Zahlen-Deck unter „Karten“.
         </p>
       )}
-      {score === 100 && <AlmondRain after={PEAK[kind] + 400} />}
+      {score >= GREAT && <AlmondRain after={PEAK[kind] + 400} count={score === 100 ? 45 : 24} />}
     </>
   )
 }

@@ -49,7 +49,7 @@ export default function DesignSheet() {
   const [hex, setHex] = useState<Record<string, string>>({})
   const [reward, setReward] = useState<{ run: number; kind: RewardKind }>({ run: 0, kind: 'croissant' })
   const [row, setRow] = useState(0)
-  const [lesson, setLesson] = useState({ run: 0, score: 92 })
+  const [lesson, setLesson] = useState({ run: 0, score: 60 })
   const { burst, layer } = useBurst()
   useEffect(() => {
     const css = getComputedStyle(document.documentElement)
@@ -122,13 +122,14 @@ export default function DesignSheet() {
       </Block>
 
       <Block title="Lektion geschafft">
-        <p className="small muted" style={{ margin: '-6px 0 0' }}>Eine Belohnung aus dem Wechsel, dazu Überschrift, Ergebnis und neue Karten. Bei 100 % regnet es Mandeln.</p>
+        <p className="small muted" style={{ margin: '-6px 0 0' }}>Eine Belohnung aus dem Wechsel, dazu Überschrift, Ergebnis und neue Karten. Ab 80 % regnet es Mandeln, bei 100 % noch mehr.</p>
         <div className="empty milestone" style={{ padding: '12px 0' }}>
           <LessonReward key={lesson.run} lesson={course().lessons[0]} score={lesson.score} cards={34} numbers={0} />
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 92 })}>Mit 92 %</button>
-          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 100 })}>Mit 100 %</button>
+          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 60 })}>60 %</button>
+          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 85 })}>85 %</button>
+          <button className="btn soft" onClick={() => setLesson({ run: lesson.run + 1, score: 100 })}>100 %</button>
         </div>
       </Block>
 
