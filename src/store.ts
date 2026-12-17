@@ -19,7 +19,11 @@ export interface AppState {
   custom: CardDef[]
   days: Record<string, { reviews: number; fresh: number; ex: number }>
   streak: { last: string; count: number }
-  settings: { mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null; voiceEs?: string | null }
+  settings: {
+    mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null; voiceEs?: string | null
+    /** include the numbers deck in the daily review (off by default) */
+    numbers?: boolean
+  }
 }
 
 const KEY = 'franigpan:v1'
@@ -149,12 +153,13 @@ export function activeCards(s: AppState, co: Course = course()): CardDef[] {
   return Object.keys(s.srs).map((id) => all.get(id)).filter((c): c is CardDef => !!c)
 }
 
+/** Without `deck`: the daily review, which leaves out numbers unless switched on in the settings. */
 export function dueCards(s: AppState, deck?: DeckId, now = Date.now(), co: Course = course()): CardDef[] {
   const freshLeft = Math.max(0, s.settings.newPerDay - (s.days[dayKey()]?.fresh ?? 0))
   const due: CardDef[] = []
   const fresh: CardDef[] = []
   for (const c of activeCards(s, co)) {
-    if (deck && c.deck !== deck) continue
+    if (deck ? c.deck !== deck : c.deck === 'numbers' && !s.settings.numbers) continue
     const st = s.srs[c.id]
     if (st.due > now) continue
     if (st.reps === 0) fresh.push(c)

@@ -3,7 +3,7 @@ import { signIn, useSync } from '../sync'
 
 /*
  * „Fortschritt sichern“: slides up once at the start when nobody is signed in, later via the
- * hint on the home screen or the account section. Users are created in the Supabase dashboard.
+ * account section in the settings. Users are created in the Supabase dashboard.
  */
 
 const KEY = 'franigpan:no-login'

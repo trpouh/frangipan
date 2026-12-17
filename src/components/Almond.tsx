@@ -50,7 +50,7 @@ function makePieces(n: number): Piece[] {
   })
 }
 
-const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+export const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Lets almonds and shards fly out of an element. Render `layer`, call `burst(element, count)`. */
 export function useBurst() {

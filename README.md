@@ -1,19 +1,44 @@
-# Frangipan – Französisch und Spanisch lernen
+<p align="center">
+  <img src="docs/images/banner.png" alt="Frangipan – Vokabeln, die hängen bleiben. Startseite und eine Konjugationskarte der App." width="100%">
+</p>
 
-Mobile Web-App zum Sprachenlernen (DE ⇄ FR, DE ⇄ ES): Lektionen, Anki-Karten mit Spaced Repetition
-(Aufdecken **oder** Tippen), Konjugation, Zahlen, Hören, Lückentexte und Übersetzen.
+<p align="center">
+  Eine Web-App fürs Handy, mit der du auf Deutsch <b>Französisch</b> und <b>Spanisch</b> lernst.<br>
+  Ohne Konto nutzbar. Mit Login auf allen Geräten gleich weit.
+</p>
 
-- React + TypeScript + Vite, deployt als statische Single-Page-App auf **Cloudflare Workers**
-- Fortschritt liegt im `localStorage`; mit Login (E-Mail + Passwort) wird er in **Supabase** gespeichert und zwischen Geräten synchronisiert
-- Aussprache über die Web-Speech-API des Browsers (Stimme der gewählten Sprache)
+<p align="center">
+  <a href="#loslegen">Loslegen</a> ·
+  <a href="#deployment-auf-cloudflare">Deployment</a> ·
+  <a href="#supabase-fortschritt-pro-nutzer">Login &amp; Sync</a> ·
+  <a href="#inhalte-erweitern">Eigene Lektionen</a>
+</p>
 
-## Entwicklung
+## Was die App kann
+
+<p align="center">
+  <img src="docs/images/screens.png" alt="Vier Ansichten: Lektionen, Karten, eine Hörübung und der Fortschritt" width="100%">
+</p>
+
+| | |
+|---|---|
+| **Lektionen** | 20 für Französisch, 6 für Spanisch, mit Wörtern, Phrasen, Grammatik und Übungen |
+| **Karten** | Wiederholung in wachsenden Abständen wie bei Anki, zum Tippen **oder** Aufdecken, auch mit eigenen Karten |
+| **Üben** | Hören, Lückentexte, Übersetzen, Verben und Zahlen, für Französisch auch zufällige Sätze |
+| **Fehler** | landen automatisch in einem eigenen Deck und kommen wieder dran |
+| **Aussprache** | über die Stimmen des Geräts, auf Wunsch langsamer |
+| **Fortschritt** | Streak, Kalender der letzten vier Wochen und Sicherung als Datei |
+
+## Loslegen
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm test         # Unit-Tests (Prüflogik, Zahlen, SRS, Konjugation)
 ```
+
+Gebaut mit React, TypeScript und Vite. Die App ist eine statische Single-Page-App auf **Cloudflare Workers**.
+Der Fortschritt liegt im `localStorage` und mit Login zusätzlich in **Supabase**.
 
 ## Deployment auf Cloudflare
 

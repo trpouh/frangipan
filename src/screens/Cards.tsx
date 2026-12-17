@@ -83,12 +83,13 @@ export default function Cards() {
             const n = { new: 0, learning: 0, mature: 0 }
             for (const c of dc) n[maturity(s.srs[c.id]?.reps ? s.srs[c.id] : undefined)]++
             const dd = dueCards(s, d.id).length
+            const optional = d.id === 'numbers' && !s.settings.numbers
             return (
               <Link to={`/karten/${d.id}`} className="row" key={d.id} style={{ padding: '12px 0' }}>
                 <div className="grow" style={{ gap: 7 }}>
                   <div>
                     <div className="name" style={{ fontSize: 19 }}>{d.name}</div>
-                    <div className="meta">{dc.length} Karten · {d.meta}</div>
+                    <div className="meta">{dc.length} Karten · {optional ? 'nicht in der Wiederholung' : d.meta}</div>
                   </div>
                   <div className="stack">
                     {dc.length === 0 ? <i style={{ flex: 1, background: 'var(--line)' }} /> : <>
@@ -98,7 +99,7 @@ export default function Cards() {
                     </>}
                   </div>
                 </div>
-                <div className={`due ${dd === 0 ? 'zero' : d.id === 'mistakes' ? 'red' : ''}`}>{dd || '–'}</div>
+                <div className={`due ${dd === 0 || optional ? 'zero' : d.id === 'mistakes' ? 'red' : ''}`}>{dd || '–'}</div>
               </Link>
             )
           })}

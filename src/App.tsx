@@ -7,6 +7,7 @@ import Review from './screens/Review'
 import Practice from './screens/Practice'
 import Cards, { DeckDetail } from './screens/Cards'
 import Progress from './screens/Progress'
+import Settings from './screens/Settings'
 import Start from './screens/Start'
 import LoginSheet from './components/LoginSheet'
 import { setLang, useLang } from './course'
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/karten" element={<Cards />} />
         <Route path="/karten/:deck" element={<DeckDetail />} />
         <Route path="/fortschritt" element={<Progress />} />
+        <Route path="/einstellungen" element={<Settings />} />
         <Route path="/design" element={<Suspense fallback={null}><DesignSheet /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

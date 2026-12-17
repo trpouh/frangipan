@@ -25,7 +25,7 @@ function summary(s: AppState, lang: LangId) {
   return `${next ? `Lektion ${lessonNo(next, c.lessons)}` : 'Alle Lektionen erledigt'} · ${due} ${due === 1 ? 'Karte' : 'Karten'} fällig`
 }
 
-/** Pill in the home header that opens „Sprache wechseln“. */
+/** Pill in the settings that opens „Sprache wechseln“. */
 export default function LangPicker() {
   const s = useAppState()
   const lang = useLang()

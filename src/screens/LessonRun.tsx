@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { course } from '../course'
 import { lessonById, lessonNo, sentenceOptsFor } from '../data/lessons'
 import { formsOf, pronounFor } from '../data/verbs'
@@ -11,7 +11,7 @@ import { sentenceExercise } from '../lib/sentence'
 import { completeLesson, getState, isUnlocked } from '../store'
 import { ExerciseView } from '../components/Exercises'
 import { SessionHeader, SpeakButton } from '../components/ui'
-import { AlmondCrack } from '../components/Almond'
+import LessonDone from '../components/LessonDone'
 import { Arrow, Bulb } from '../components/Icons'
 
 function vocabQuestion(l: Lesson, it: Lesson['vocab'][number], i: number): Exercise {
@@ -68,31 +68,11 @@ function Run({ lesson }: { lesson: Lesson }) {
   const exercises = useMemo(() => buildExercises(lesson), [lesson])
   const [i, setI] = useState(0)
   const [correct, setCorrect] = useState(0)
-  const [score, setScore] = useState(0)
+  const [result, setResult] = useState({ score: 0, cards: 0, numbers: 0 })
 
   if (phase === 'intro') return <Intro lesson={lesson} onStart={() => setPhase('ex')} />
 
-  if (phase === 'done') {
-    const next = course().lessons[lessonNo(lesson)]
-    const [great, good, low] = course().text.lessonDone
-    const cards = lessonCards(lesson).length
-    return (
-      <div className="screen">
-        <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
-          <AlmondCrack power={score / 100} />
-          <div className="eyebrow">Lektion {lessonNo(lesson)} geschafft</div>
-          <h2 className="display" style={{ color: 'var(--ink)' }}>{score >= 80 ? great : score >= 50 ? good : low}</h2>
-          <p style={{ margin: 0, fontSize: 16, lineHeight: '24px' }}>
-            {score}% richtig · {cards} neue Karten in deinen Decks.<br />Ab jetzt fragt dich die Wiederholung danach.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', maxWidth: 300, marginTop: 8 }}>
-            {next && <Link to={`/lektion/${next.id}`} className="btn primary">Weiter: {next.title} <Arrow /></Link>}
-            <Link to="/" className="btn soft">Zur Übersicht</Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  if (phase === 'done') return <LessonDone lesson={lesson} {...result} />
 
   const ex = exercises[i]
   const onDone = (ok: boolean) => {
@@ -100,7 +80,10 @@ function Run({ lesson }: { lesson: Lesson }) {
     setCorrect(c)
     if (i + 1 >= exercises.length) {
       const sc = Math.round((c / exercises.length) * 100)
-      setScore(sc)
+      // counted before they are added: repeating a lesson brings no new cards
+      const { srs, settings } = getState()
+      const added = lessonCards(lesson).filter((x) => !srs[x.id])
+      setResult({ score: sc, cards: added.length, numbers: settings.numbers ? 0 : added.filter((x) => x.deck === 'numbers').length })
       completeLesson(lesson.id, sc)
       setPhase('done')
     } else setI(i + 1)

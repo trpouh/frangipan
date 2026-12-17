@@ -5,6 +5,7 @@ import { formsOf, pronounFor } from '../data/verbs'
 import { lessonById, lessonNo } from '../data/lessons'
 import type { CardDef, DeckId } from '../data/types'
 import { check, type Verdict } from '../lib/check'
+import { comesBack, sessionProgress } from '../lib/session'
 import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, rateCard, useAppState } from '../store'
 import { AlmondCrack } from '../components/Almond'
@@ -34,13 +35,11 @@ export default function Review() {
   const [forceMode, setForceMode] = useState<'type' | 'reveal' | null>(null)
 
   const card = queue[pos]
-  // a card only counts as done once it does not come back in this session
-  const done = total - new Set(queue.slice(pos).map((c) => c.id)).size
 
   if (!card) {
     return (
       <div className="screen">
-        <SessionHeader done={1} total={1} label={`${total}/${total}`} onClose={() => nav('/')} />
+        <SessionHeader done={1} total={1} label={`${queue.length}/${queue.length}`} onClose={() => nav('/')} />
         <div className="empty" style={{ flex: 1, justifyContent: 'center' }}>
           {total ? <AlmondCrack /> : <div className="dot done" style={{ width: 64, height: 64 }}><Check size={30} /></div>}
           <h2 className="display" style={{ color: 'var(--ink)' }}>{total ? course().text.reviewDone : course().text.reviewEmpty}</h2>
@@ -64,14 +63,14 @@ export default function Review() {
     rateCard(card.id, r)
     const next = getState().srs[card.id]
     // learning card due again within the session → append
-    if (next.due - Date.now() < 20 * 60_000) setQueue((q) => [...q, card])
+    if (comesBack(next)) setQueue((q) => [...q, card])
     setPos((p) => p + 1)
     setForceMode(null)
   }
 
   return (
     <div className="screen">
-      <SessionHeader done={done} total={Math.max(total, 1)} label={`${Math.min(done + 1, total)}/${total}`} onClose={() => nav(-1)} />
+      <SessionHeader {...sessionProgress(pos, queue.length)} onClose={() => nav(-1)} />
       <CardView
         key={`${card.id}:${pos}`}
         card={card}
