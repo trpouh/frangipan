@@ -4,7 +4,7 @@ import { course } from '../course'
 import { formsOf, pronounFor } from '../data/verbs'
 import { lessonById, lessonNo } from '../data/lessons'
 import type { CardDef, DeckId } from '../data/types'
-import { check, type Verdict } from '../lib/check'
+import { check, shuffle, type Verdict } from '../lib/check'
 import { comesBack, sessionProgress } from '../lib/session'
 import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, rateCard, useAppState } from '../store'
@@ -28,8 +28,8 @@ export default function Review() {
   const deck = (params.get('deck') as DeckId | null) ?? undefined
   const nav = useNavigate()
   const state = useAppState()
-  // queue is fixed at session start; relearning cards are appended
-  const [queue, setQueue] = useState<CardDef[]>(() => dueCards(getState(), deck))
+  // queue is fixed and shuffled at session start (due and new cards mixed); relearning cards are appended
+  const [queue, setQueue] = useState<CardDef[]>(() => shuffle(dueCards(getState(), deck)))
   const [pos, setPos] = useState(0)
   const [total] = useState(queue.length)
   const [forceMode, setForceMode] = useState<'type' | 'reveal' | null>(null)
