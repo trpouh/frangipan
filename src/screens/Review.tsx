@@ -7,7 +7,7 @@ import type { CardDef, DeckId } from '../data/types'
 import { check, shuffle, type Verdict } from '../lib/check'
 import { comesBack, sessionProgress } from '../lib/session'
 import { previewLabel, type Rating } from '../lib/srs'
-import { dueCards, getState, rateCard, useAppState } from '../store'
+import { dueCards, getState, isGap, rateCard, useAppState } from '../store'
 import { Check, Eye, EyeOff } from '../components/Icons'
 import Reward from '../components/Reward'
 import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
@@ -214,8 +214,15 @@ function Front({ card, sideLabel, dim }: { card: CardDef; sideLabel: string; dim
       <div className={`q ${dim ? 'small' : ''}`} style={card.kind === 'num-read' && !dim ? { fontSize: 64, lineHeight: '64px' } : undefined}>
         {card.prompt}
       </div>
+      {isFr && card.reading && <div className="reading">{card.reading}</div>}
       {!dim && card.kind === 'de-fr' && /^(der|die|das|ein|eine) /.test(card.prompt) && course().article.test(card.answers[0]) && card.answers[0].split(' ').length <= 3 && (
         <div className="hint">mit Artikel schreiben</div>
+      )}
+      {isGap(card) && (card.hint || card.note) && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+          {card.hint && <span className="tag"><b>{card.hint}</b></span>}
+          {card.note && <span className="muted" style={{ fontSize: 14 }}>{card.note}</span>}
+        </div>
       )}
     </div>
   )
@@ -239,6 +246,8 @@ function Back({ card }: { card: CardDef }) {
     )
   }
   const isFrAnswer = card.kind === 'de-fr' || card.kind === 'num-read'
+  // the reading (pinyin) is accepted too, but it is already shown under the answer
+  const also = card.answers.slice(1).filter((a) => a !== card.reading)
   return (
     <div className="answer">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -248,11 +257,12 @@ function Back({ card }: { card: CardDef }) {
         {card.speak && isFrAnswer && <SpeakButton text={card.speak} />}
       </div>
       <div className="a" style={card.kind === 'num-listen' ? { fontSize: 56, lineHeight: '56px' } : undefined}>{card.answers[0]}</div>
+      {isFrAnswer && card.reading && <div className="reading">{card.reading}</div>}
       {card.kind === 'num-listen' && <div className="muted">{card.speak}</div>}
-      {card.answers.length > 1 && card.kind !== 'num-read' && (
-        <div className="small muted">Auch richtig: {card.answers.slice(1, 3).join(' · ')}</div>
+      {also.length > 0 && card.kind !== 'num-read' && (
+        <div className="small muted">Auch richtig: {also.slice(0, 2).join(' · ')}</div>
       )}
-      {card.note && <div className="note"><span>{card.note}</span></div>}
+      {card.note && !isGap(card) && <div className="note"><span>{card.note}</span></div>}
     </div>
   )
 }

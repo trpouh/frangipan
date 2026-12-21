@@ -7,14 +7,41 @@ grammar:
     trivia: In Lateinamerika benutzt man vosotros nicht. Dort sagt man auch unter Freunden ustedes.
     rule: usted (Sie) steht mit der Form von él/ella, ustedes (Sie, Mehrzahl) mit der von ellos/ellas.
     table: [ [ yo, ich ], [ tú, du ], [ él / ella / usted, er / sie / Sie ], [ nosotros / nosotras, wir ], [ vosotros / vosotras, ihr ], [ ellos / ellas / ustedes, sie / Sie ] ]
+    quiz:
+      - q: "Welche Form passt zu usted?"
+        options: [ "usted eres", "usted es", "usted sois" ]
+        answer: 1
+        explain: "usted kommt von „vuestra merced“ (Euer Gnaden). Man spricht also über eine dritte Person – darum die Form von él / ella."
+      - q: "In Mexiko sprichst du zwei Freunde an. Was sagst du?"
+        options: [ "vosotros", "ustedes" ]
+        answer: 1
+        explain: "In Lateinamerika gibt es kein vosotros – ustedes ist dort das normale „ihr“, egal ob höflich oder locker."
   - title: ser oder estar?
     trivia: Der Unterschied kann viel ausmachen – „es aburrido“ heißt „er ist langweilig“, „está aburrido“ heißt „ihm ist langweilig“.
     rule: ser sagt, was oder wie jemand grundsätzlich ist. estar sagt, wo etwas ist und wie es gerade geht.
     table: [ [ "Herkunft, Beruf", "ser: Soy de Austria." ], [ Eigenschaft, "ser: Ana es simpática." ], [ Ort, "estar: Estoy en casa." ], [ Befinden, "estar: Estoy cansado." ] ]
+    quiz:
+      - q: "„Ich bin in Madrid.“"
+        options: [ "Estoy en Madrid.", "Soy en Madrid." ]
+        answer: 0
+        explain: "Der Ort ist Sache von estar. ser sagt, was oder wie etwas ist – nicht, wo es sich befindet."
+      - q: "„Ana es simpática“, aber „Ana está cansada“. Warum?"
+        options: [ "sympathisch ist eine Eigenschaft, müde ein momentaner Zustand", "Zufall – beides geht" ]
+        answer: 0
+        explain: "estar kommt vom lateinischen stare (stehen) – es beschreibt, wie es gerade um jemanden steht. ser beschreibt das Wesen."
   - title: Maskulin und feminin
     trivia: Ausnahmen gibt es auch – el día und el problema sind maskulin, la mano ist feminin.
     rule: Wörter auf -o sind meist maskulin (el), auf -a meist feminin (la). Adjektive richten sich danach.
     table: [ [ maskulin, el chico cansado ], [ feminin, la chica cansada ], [ Plural, los chicos cansados ] ]
+    quiz:
+      - q: "„die müden Mädchen“"
+        options: [ "las chicas cansados", "las chicas cansadas", "los chicas cansadas" ]
+        answer: 1
+        explain: "Artikel und Adjektiv übernehmen Geschlecht und Zahl vom Nomen. Im Deutschen bleibt „müde“ nach dem Verb gleich („sie sind müde“), im Spanischen nicht."
+      - q: "Wo steht das Adjektiv meistens?"
+        options: [ "vor dem Nomen, wie im Deutschen", "nach dem Nomen" ]
+        answer: 1
+        explain: "Beschreibende Adjektive folgen meist dem Nomen: el chico cansado – wörtlich „der Junge müde“."
 verbs: [ [ ser, present ], [ estar, present ] ]
 vocab:
   - { es: cansado, de: müde, alt: [ cansada ] }

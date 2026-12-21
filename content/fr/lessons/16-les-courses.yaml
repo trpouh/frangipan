@@ -8,13 +8,40 @@ grammar:
     trivia: « beaucoup » ist aus « beau coup » entstanden – wörtlich ein „schöner Schlag“.
     rule: Nach Mengenangaben steht nur « de » (vor Vokal d’) – nie du, de la oder des.
     table: [ [ un kilo de, pommes ], [ une bouteille de, vin ], [ un paquet de, café ], [ beaucoup de, pain ], [ un peu de, sucre ], [ une bouteille d', eau ] ]
+    quiz:
+      - q: "„ein Kilo Äpfel“"
+        options: [ "un kilo des pommes", "un kilo pommes", "un kilo de pommes" ]
+        answer: 2
+        explain: "Die Mengenangabe sagt schon, wie viel – darum fällt der Artikel weg und nur de bleibt („ein Kilo von Äpfeln“)."
+      - q: "„viel Wasser“"
+        options: [ "beaucoup d’eau", "beaucoup de l’eau" ]
+        answer: 0
+        explain: "Auch beaucoup ist eine Mengenangabe – also nur de, vor Vokal d’."
   - title: devoir + Infinitiv
     trivia: "Als Nomen kennt es jedes Schulkind: les devoirs sind die Hausaufgaben."
     rule: "„müssen“: devoir konjugiert, das zweite Verb im Infinitiv direkt danach."
     examples: [ { fr: Je dois acheter du lait., de: Ich muss Milch kaufen. }, { fr: Nous devons partir., de: Wir müssen gehen. } ]
+    quiz:
+      - q: "„Ich muss heute Milch kaufen.“"
+        options: [ "Je dois acheter du lait aujourd’hui.", "Je dois aujourd’hui du lait acheter." ]
+        answer: 0
+        explain: "Kein Verb ans Satzende: Der Infinitiv folgt direkt auf devoir, Objekt und Zeitangabe kommen danach."
+      - q: "« Tu ne dois pas fumer ici. » heißt …"
+        options: [ "Du musst hier nicht rauchen.", "Du darfst hier nicht rauchen." ]
+        answer: 1
+        explain: "Verneintes devoir ist ein Verbot – wie englisch „must not“. „Du musst nicht“ heißt eher « Tu n’es pas obligé de … »."
   - title: "acheter: è"
     trivia: "Andere Verben lösen dasselbe Problem mit einem Doppelkonsonanten: appeler → j’appelle, aber nous appelons."
     rule: "Wo die Endung stumm ist, bekommt der Stamm einen accent grave: j’achète, ils achètent – aber nous achetons, vous achetez."
+    quiz:
+      - q: "Warum bekommt « j’achète » einen accent grave, « nous achetons » aber nicht?"
+        options: [ "Weil das e im Stamm offen klingt, wenn die Endung stumm ist", "Wegen des Geschlechts" ]
+        answer: 0
+        explain: "Ist die Endung stumm, wird das e im Stamm deutlich als offenes è gesprochen – der Akzent zeigt das an. Bei -ons und -ez bleibt es schwach."
+      - q: "Welche Form hat kein è?"
+        options: [ "tu achètes", "vous achetez", "ils achètent" ]
+        answer: 1
+        explain: "Die Endung -ez wird gesprochen, also bleibt das e im Stamm unbetont – kein Akzent nötig."
 vocab:
   - { fr: le kilo, de: das Kilo }
   - { fr: le gramme, de: das Gramm }

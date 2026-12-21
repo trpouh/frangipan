@@ -13,6 +13,15 @@ grammar:
       - [ nous parl-ons, wir sprechen ]
       - [ vous parl-ez, ihr sprecht / Sie sprechen ]
       - [ ils / elles parl-ent, sie sprechen ]
+    quiz:
+      - q: "Welche Formen von parler klingen gleich?"
+        options: [ "parle, parles und parlent", "nur parle und parles", "keine – alle klingen verschieden" ]
+        answer: 0
+        explain: "Die Endungen -e, -es und -ent sind stumm. Hörbar sind nur -ons und -ez."
+      - q: "Warum kann man im Französischen das Pronomen nicht weglassen, anders als im Spanischen?"
+        options: [ "Weil man die Person an der Verbform oft nicht hört", "Weil es sonst unhöflich klingt" ]
+        answer: 0
+        explain: "parle, parles und parlent klingen gleich – ohne je, tu oder ils wüsste niemand, wer spricht. Im Spanischen verrät die Endung die Person."
   - title: mon, ma, mes
     trivia: Früher sagte man « m’amie ». Daraus wurde durch falsches Trennen « ma mie » – bis heute ein altmodisches Kosewort für „meine Liebste“.
     rule: "Der Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer: « sa mère » = seine ODER ihre Mutter. Vor Vokal immer mon / ton / son: mon amie."
@@ -22,6 +31,15 @@ grammar:
       - [ sein / ihr, son père · sa mère · ses parents ]
       - [ unser / euer, notre · votre (Pl. nos · vos) ]
       - [ ihr (Pl.), leur · leurs ]
+    quiz:
+      - q: "« sa mère » heißt …"
+        options: [ "nur „seine Mutter“", "nur „ihre Mutter“", "seine oder ihre Mutter" ]
+        answer: 2
+        explain: "sa richtet sich nach mère (feminin), nicht nach dem Besitzer. Wessen Mutter gemeint ist, zeigt nur der Zusammenhang."
+      - q: "„meine Freundin“ (amie) heißt …"
+        options: [ "mon amie", "ma amie" ]
+        answer: 0
+        explain: "Vor Vokal nimmt man mon, auch bei femininen Wörtern – so lassen sich die Wörter flüssig verbinden: mon‿amie."
 verbs: [ [ parler, present ], [ habiter, present ] ]
 vocab:
   - { fr: la mère, de: die Mutter }

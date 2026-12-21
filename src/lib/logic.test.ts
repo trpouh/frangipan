@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { check, diff, markTyped, normalize } from './check'
+import { check, diff, markTyped, normalize, pinyinMarks } from './check'
+import { chineseNumber, chinesePriceChars, chineseSolutions } from './numbers.zh'
 import { frenchNumber, frenchPrice, numberSolutions } from './numbers'
 import { newState, schedule } from './srs'
 import { expandForm } from '../data/verbs'
@@ -89,5 +90,34 @@ describe('tokenize', () => {
   })
   it('check accepts joined tiles', () => {
     expect(check(tokenize('Bonjour, ça va ?').join(' '), ['Bonjour, ça va ?']).verdict).toBe('correct')
+  })
+})
+
+describe('Chinese answers', () => {
+  it('turns tone numbers into tone marks', () => {
+    expect(pinyinMarks('ni3 hao3')).toBe('nǐ hǎo')
+    expect(pinyinMarks('xie4xie5')).toBe('xièxie')
+    expect(pinyinMarks('nv3 lv4 dou1 gui4')).toBe('nǚ lǜ dōu guì')
+    expect(pinyinMarks('Zhong1guo2')).toBe('Zhōngguó')
+  })
+  it('accepts characters, pinyin with or without tones and spaces', () => {
+    const sol = ['你好！', 'nǐ hǎo!']
+    expect(check('你好', sol).verdict).toBe('correct')
+    expect(check('你 好。', sol).verdict).toBe('correct')
+    expect(check('ni3 hao3', sol).verdict).toBe('correct')
+    expect(check('nǐhǎo', sol).verdict).toBe('correct')
+    expect(check('ni hao', sol).verdict).toBe('accent')
+    expect(check('ni2 hao3', sol).verdict).toBe('accent')
+    expect(check('zaijian', sol).verdict).toBe('wrong')
+  })
+  it('writes Chinese numerals', () => {
+    const cases: [number, string][] = [[0, '零'], [7, '七'], [10, '十'], [12, '十二'], [20, '二十'], [21, '二十一'], [100, '一百'], [105, '一百零五'],
+      [110, '一百一十'], [200, '二百'], [1001, '一千零一'], [2000, '两千'], [10010, '一万零一十'], [20000, '两万'], [35000, '三万五千']]
+    for (const [n, hz] of cases) expect(chineseNumber(n)).toBe(hz)
+    expect(chineseSolutions(21)).toEqual(['二十一', 'èr shí yī'])
+    expect(chinesePriceChars(350)).toBe('三块五')
+    expect(chinesePriceChars(325)).toBe('三块两毛五')
+    expect(chinesePriceChars(1205)).toBe('十二块零五分')
+    expect(chinesePriceChars(200)).toBe('两块')
   })
 })

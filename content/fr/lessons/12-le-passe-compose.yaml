@@ -12,14 +12,37 @@ grammar:
       - [ avoir · être, eu · été ]
       - [ faire · prendre, fait · pris ]
       - [ voir · boire · lire, vu · bu · lu ]
+    quiz:
+      - q: "„Gestern habe ich eine Pizza gegessen.“"
+        options: [ "Hier, j’ai une pizza mangé.", "Hier, j’ai mangé une pizza." ]
+        answer: 1
+        explain: "Anders als im Deutschen bleiben Hilfsverb und Partizip zusammen – das Objekt kommt danach."
+      - q: "Welche Vergangenheit nimmt man im Gespräch?"
+        options: [ "passé composé", "passé simple" ]
+        answer: 0
+        explain: "Wie im Deutschen das Perfekt („ich habe gegessen“) ist das passé composé die Vergangenheit des Alltags. Das passé simple lebt nur noch in Büchern."
   - title: être bei Bewegung
     trivia: "Eselsbrücke « la maison d’être »: Stell dir ein Haus vor, in das man kommt, hineingeht, hinaufsteigt, bleibt und aus dem man wieder geht – diese Verben nehmen être."
     rule: "Verben der Bewegung / Veränderung (aller, venir, arriver, partir, rester, sortir …) und alle reflexiven Verben nehmen être. Dann passt sich das Partizip an: +e feminin, +s Plural."
     examples: [ { fr: Il est allé à Lyon., de: Er ist nach Lyon gefahren. }, { fr: Elles sont allées à Lyon., de: Sie (fem. Pl.) sind nach Lyon gefahren. } ]
+    quiz:
+      - q: "„Sie (Marie) ist nach Lyon gefahren.“"
+        options: [ "Elle a allé à Lyon.", "Elle est allé à Lyon.", "Elle est allée à Lyon." ]
+        answer: 2
+        explain: "aller nimmt être – und mit être passt sich das Partizip dem Subjekt an: feminin bekommt +e."
+      - q: "„Ich habe mich gewaschen“ – welches Hilfsverb?"
+        options: [ "avoir, wie im Deutschen", "être" ]
+        answer: 1
+        explain: "Alle reflexiven Verben nehmen être: je me suis lavé. Hier weicht Französisch vom Deutschen ab."
   - title: Verneinung
     trivia: "Im Alltag verschwindet das ne: « J’ai pas mangé. » Und aus « Je ne sais pas » wird gesprochen oft « Chais pas »."
     rule: ne … pas umschließt nur das Hilfsverb.
     examples: [ { fr: Je n'ai pas mangé., de: Ich habe nicht gegessen. } ]
+    quiz:
+      - q: "„Ich habe nicht gegessen.“"
+        options: [ "Je n’ai pas mangé.", "Je n’ai mangé pas.", "Je ne pas ai mangé." ]
+        answer: 0
+        explain: "ne … pas umschließt nur das konjugierte Hilfsverb. Das Partizip folgt danach."
 verbs: [ [ avoir, passe ], [ être, passe ], [ faire, passe ], [ prendre, passe ], [ manger, passe ], [ aller, passe ] ]
 vocab:
   - { fr: la semaine dernière, de: letzte Woche }

@@ -1,11 +1,13 @@
-// The courses (French, Spanish) and which one is active on this device.
+// The courses (French, Spanish, Chinese) and which one is active on this device.
 // Content comes from content/<lang>/*.yaml; only what is really language logic lives here.
 import { useSyncExternalStore } from 'react'
 import frContent from 'virtual:content/fr'
 import esContent from 'virtual:content/es'
+import zhContent from 'virtual:content/zh'
 import type { CourseContent, LangId, TenseId } from './data/types'
 import { frenchNumber, frenchPrice, frenchTime, numberSolutions } from './lib/numbers'
 import { spanishNumber, spanishPrice } from './lib/numbers.es'
+import { chineseNumber, chinesePrice, chinesePriceChars, chineseSolutions, numeralPinyin } from './lib/numbers.zh'
 
 export interface Course extends CourseContent {
   id: LangId
@@ -22,13 +24,18 @@ export interface Course extends CourseContent {
   starterVerbs: [string, TenseId][]
   /** has the random-sentence generator (lib/sentence.ts, French only) */
   sentences: boolean
+  /** the number as spoken (and shown) */
   number: (n: number) => string
+  /** pronunciation shown under a number (Chinese: pinyin) */
+  numberReading?: (n: number) => string
   numberSolutions: (n: number) => string[]
   price: (cents: number) => string
   priceSentence: (cents: number) => string
   /** only for courses with `time` exercises */
   time?: (h: number, m: number) => string
   timeSentence?: (h: number, m: number) => string
+  /** the text of this language needs a reading next to it (Chinese: pinyin) */
+  reading: boolean
   /** special characters offered below text inputs */
   accents: string[]
   clozeAccents: string[]
@@ -53,7 +60,7 @@ export const COURSES: Record<LangId, Course> = {
     persons: ['je', 'tu', 'il / elle', 'nous', 'vous', 'ils / elles'],
     tenses: { present: 'Présent', passe: 'Passé composé', futur: 'Futur proche' },
     starterVerbs: [['être', 'present'], ['avoir', 'present']],
-    sentences: true,
+    sentences: true, reading: false,
     number: frenchNumber, numberSolutions, price: frenchPrice, time: frenchTime,
     priceSentence: (c) => `Ça fait ${frenchPrice(c)}.`,
     timeSentence: (h, m) => `Il est ${frenchTime(h, m)}.`,
@@ -78,7 +85,7 @@ export const COURSES: Record<LangId, Course> = {
     persons: ['yo', 'tú', 'él / ella', 'nosotros', 'vosotros', 'ellos / ellas'],
     tenses: { present: 'Presente' },
     starterVerbs: [['ser', 'present'], ['estar', 'present']],
-    sentences: false,
+    sentences: false, reading: false,
     number: spanishNumber, numberSolutions: (n) => [spanishNumber(n)], price: spanishPrice,
     priceSentence: (c) => `${c >= 100 && c < 200 ? 'Es' : 'Son'} ${spanishPrice(c)}.`,
     accents: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'],
@@ -96,13 +103,37 @@ export const COURSES: Record<LangId, Course> = {
       sampleCard: ['la panadería', 'die Bäckerei'],
     },
   },
+  zh: {
+    ...zhContent,
+    id: 'zh', code: 'ZH', name: 'Chinesisch', ownName: '中文', locale: 'zh-CN',
+    // no conjugation in Chinese: no persons, tenses or verb drills
+    persons: [], tenses: {}, starterVerbs: [],
+    sentences: false, reading: true,
+    number: chineseNumber, numberReading: (n) => numeralPinyin(chineseNumber(n)), numberSolutions: chineseSolutions, price: chinesePrice,
+    priceSentence: (c) => `一共${chinesePriceChars(c)}。`,
+    // tone numbers: ni3 hao3 becomes nǐ hǎo
+    accents: ['1', '2', '3', '4', 'ü'],
+    clozeAccents: ['1', '2', '3', '4', 'ü'],
+    article: /$^/,
+    text: {
+      morning: '早上好，', evening: '晚上好，', go: '我们开始吧！', tagline: '你好，我们开始吧！',
+      lessons: '课程', cards: '卡片', progress: '进步',
+      praise: ['太好了！', '很好！', '对了！', '真棒！', '完全正确！'],
+      almost: ['差一点！', '不太对…', '哎呀！'],
+      solution: '答案',
+      lessonDone: ['太棒了！', '做得好！', '加油！'],
+      reviewDone: '完成了！', reviewEmpty: '没有要复习的。', noMistakes: '很好！',
+      voiceTest: '你好，你好吗？', voiceHello: '你好，我是你的声音。',
+      sampleCard: ['面包店', 'die Bäckerei'],
+    },
+  },
 }
 export const LANGS = Object.keys(COURSES) as LangId[]
 
 /** Card ids: French ones have no prefix (they existed first), all others start with „<lang>:“. */
 export const cardPrefix = (lang: LangId) => (lang === 'fr' ? '' : `${lang}:`)
 export const langOfCard = (id: string): LangId => LANGS.find((l) => l !== 'fr' && id.startsWith(`${l}:`)) ?? 'fr'
-export const langOfLesson = (id: number): LangId => (id > 1000 ? 'es' : 'fr')
+export const langOfLesson = (id: number): LangId => (id > 2000 ? 'zh' : id > 1000 ? 'es' : 'fr')
 
 // ---------- active course (per device, not synced) ----------
 

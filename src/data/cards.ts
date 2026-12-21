@@ -6,26 +6,32 @@ import type { CardDef, DeckId, Item, LangId, Lesson, TenseId } from './types'
 // Card ids are the key of the stored progress: never change how they are built.
 
 export const decks = (c: Course = course()): { id: DeckId; name: string; meta: string }[] => [
-  { id: 'vocab', name: 'Vokabeln', meta: `DE ⇄ ${c.code}` },
-  { id: 'phrase', name: 'Phrasen', meta: `DE ⇄ ${c.code} · Hören` },
-  { id: 'conj', name: 'Konjugation', meta: 'Tippen' },
-  { id: 'numbers', name: 'Zahlen', meta: 'Zahl ⇄ Wort · Hören' },
-  { id: 'mistakes', name: 'Aus Fehlern', meta: 'automatisch gesammelt' },
-]
+  { id: 'vocab' as const, name: 'Vokabeln', meta: `DE ⇄ ${c.code}` },
+  { id: 'phrase' as const, name: 'Phrasen', meta: `DE ⇄ ${c.code} · Hören` },
+  { id: 'conj' as const, name: 'Konjugation', meta: 'Tippen' },
+  { id: 'numbers' as const, name: 'Zahlen', meta: 'Zahl ⇄ Wort · Hören' },
+  { id: 'mistakes' as const, name: 'Aus Fehlern', meta: 'automatisch gesammelt' },
+].filter((d) => d.id !== 'conj' || hasVerbs(c))
+
+/** Chinese has no conjugation */
+export const hasVerbs = (c: Course = course()) => Object.keys(c.verbs).length > 0
 
 export const slug = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export function itemCards(it: Item, deck: 'vocab' | 'phrase', lesson?: number, idPrefix = ''): CardDef[] {
-  const base = `${idPrefix}${deck[0]}:${slug(it.fr)}`
+  // Chinese characters have no slug (and toneless pinyin would merge 买 and 卖): they are the key themselves
+  const key = /[\u3400-\u9fff]/.test(it.fr) ? it.fr.replace(/[\s。，？！.,?!]/g, '') : slug(it.fr)
+  const base = `${idPrefix}${deck[0]}:${key}`
+  const reading = it.py ? { reading: it.py } : {}
   return [
     {
       id: `${base}:df`, deck, kind: 'de-fr', prompt: it.de,
-      answers: [it.fr, ...(it.alt ?? [])], speak: it.fr, note: it.note, lesson,
+      answers: [it.fr, ...(it.py ? [it.py] : []), ...(it.alt ?? [])], speak: it.fr, note: it.note, lesson, ...reading,
     },
     {
       id: `${base}:fd`, deck, kind: 'fr-de', prompt: it.fr,
-      answers: [it.de, ...(it.deAlt ?? [])], speak: it.fr, note: it.note, lesson,
+      answers: [it.de, ...(it.deAlt ?? [])], speak: it.fr, note: it.note, lesson, ...reading,
     },
   ]
 }
@@ -54,7 +60,7 @@ export function conjCards(verb: string, tense: TenseId, lesson?: number, c: Cour
 export function numberCards(n: number, lesson?: number, c: Course = course()): CardDef[] {
   const id = `${cardPrefix(c.id)}n:${n}`
   return [
-    { id: `${id}:read`, deck: 'numbers', kind: 'num-read', prompt: formatNumber(n), answers: c.numberSolutions(n), speak: c.number(n), lesson },
+    { id: `${id}:read`, deck: 'numbers', kind: 'num-read', prompt: formatNumber(n), answers: c.numberSolutions(n), speak: c.number(n), lesson, ...(c.numberReading ? { reading: c.numberReading(n) } : {}) },
     { id: `${id}:listen`, deck: 'numbers', kind: 'num-listen', prompt: '', answers: n >= 10000 ? [formatNumber(n), String(n)] : [String(n)], speak: c.number(n), lesson },
   ]
 }

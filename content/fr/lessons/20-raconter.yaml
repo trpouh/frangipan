@@ -14,14 +14,41 @@ grammar:
       - [ monter ↔ descendre, hinauf ↔ hinunter ]
       - [ naître ↔ mourir, geboren werden ↔ sterben ]
       - [ rester · tomber, bleiben · fallen ]
+    quiz:
+      - q: "Welches Verb bildet das passé composé mit être?"
+        options: [ "manger", "tomber", "faire" ]
+        answer: 1
+        explain: "tomber (fallen) beschreibt eine Bewegung oder Veränderung – darum je suis tombé, wie im Deutschen „ich bin gefallen“."
+      - q: "« Je suis sorti », aber « J’ai sorti la poubelle ». Warum?"
+        options: [ "Mit direktem Objekt nimmt sortir avoir", "Das ist reine Willkür" ]
+        answer: 0
+        explain: "Bewegt man sich selbst, steht être. Bewegt man etwas anderes, hat das Verb ein Objekt und nimmt avoir – ebenso bei monter und descendre."
   - title: Angleichung
     trivia: "Manchmal hört man die Endung doch: Bei mort → morte wird das t hörbar: « Il est mort », « Elle est morte »."
     rule: "Mit être richtet sich das Partizip nach dem Subjekt: +e feminin, +s Plural. Gesprochen hört man es meist nicht."
     table: [ [ il est parti, elle est partie ], [ ils sont partis, elles sont parties ] ]
+    quiz:
+      - q: "„Marie ist gekommen.“"
+        options: [ "Marie est venu.", "Marie a venue.", "Marie est venue." ]
+        answer: 2
+        explain: "venir nimmt être, und dann passt sich das Partizip dem Subjekt an – wie ein Adjektiv: +e für feminin."
+      - q: "„Paul und Marie sind abgefahren.“"
+        options: [ "Ils sont partis.", "Ils sont parties." ]
+        answer: 0
+        explain: "Bei gemischten Gruppen gilt die maskuline Pluralform – ein Mann genügt."
   - title: Reflexiv in der Vergangenheit
     trivia: "Ein Detail, bei dem auch Franzosen zögern: « Elle s’est lavée », aber « Elle s’est lavé les mains » – ohne e, weil das Objekt erst danach kommt."
     rule: Pronomen + être + Partizip.
     examples: [ { fr: Je me suis levé tôt., de: Ich bin früh aufgestanden. }, { fr: Elle ne s’est pas levée., de: Sie ist nicht aufgestanden. } ]
+    quiz:
+      - q: "„Ich bin aufgestanden.“"
+        options: [ "Je m’ai levé.", "Je suis me levé.", "Je me suis levé." ]
+        answer: 2
+        explain: "Reflexive Verben nehmen être, und das Pronomen steht vor dem Hilfsverb."
+      - q: "Wo steht die Verneinung?"
+        options: [ "Elle s’est ne pas levée.", "Elle ne s’est pas levée.", "Elle ne s’est levée pas." ]
+        answer: 1
+        explain: "Pronomen und Hilfsverb bilden einen Block: ne steht davor, pas danach."
 vocab:
   - { fr: hier soir, de: gestern Abend }
   - { fr: ce matin, de: heute Morgen, deAlt: [ heute früh ] }

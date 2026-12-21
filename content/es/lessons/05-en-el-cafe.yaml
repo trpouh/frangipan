@@ -9,12 +9,30 @@ grammar:
     examples:
       - { es: "Quería un café, por favor.", de: "Ich hätte gern einen Kaffee, bitte." }
       - { es: "Un agua, por favor.", de: "Ein Wasser, bitte." }
+    quiz:
+      - q: "Was für eine Form ist quería?"
+        options: [ "Präsens", "Vergangenheit (Imperfekt)", "Zukunft" ]
+        answer: 1
+        explain: "quería heißt eigentlich „ich wollte“. Wie das deutsche „Ich wollte fragen …“ macht die Vergangenheit die Bitte weicher."
+      - q: "Was reicht im Café völlig aus?"
+        options: [ "Un café, por favor.", "Yo quiero un café." ]
+        answer: 0
+        explain: "Die Sache plus por favor ist ganz normal und freundlich. Ein betontes „Yo quiero“ klingt dagegen fordernd."
   - title: hay
     trivia: "hay spricht man wie das deutsche „Ei“, denn das h ist im Spanischen immer stumm."
     rule: "hay heißt „es gibt“ und bleibt immer gleich, egal ob eine Sache oder viele."
     examples:
       - { es: "¿Hay un baño aquí?", de: "Gibt es hier eine Toilette?" }
       - { es: Hay dos mesas., de: Es gibt zwei Tische. }
+    quiz:
+      - q: "„Es gibt zwei Tische.“"
+        options: [ "Han dos mesas.", "Hay dos mesas.", "Hayn dos mesas." ]
+        answer: 1
+        explain: "hay bleibt immer gleich, ob eine Sache oder viele – genau wie das deutsche „es gibt“."
+      - q: "„Wo ist die Toilette?“"
+        options: [ "¿Dónde hay el baño?", "¿Dónde está el baño?" ]
+        answer: 1
+        explain: "hay fragt, ob es etwas überhaupt gibt (meist mit un / una). Für eine bestimmte Sache mit el / la nimmt man estar."
 verbs: [ [ querer, present ] ]
 vocab:
   - { es: el café, de: der Kaffee, deAlt: [ das Café ] }

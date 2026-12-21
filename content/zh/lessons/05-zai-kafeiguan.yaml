@@ -1,0 +1,62 @@
+id: 5
+unit: 我的生活 – Mein Leben
+title: 在咖啡馆
+topic: Bestellen, bezahlen · 要, 多少钱
+grammar:
+  - title: Bestellen mit 要
+    trivia: "咖啡 kāfēi und 啤酒 píjiǔ sind Lautlehnwörter: Kaffee und Bier wurden einfach nachgesprochen. 啤 wurde dafür sogar neu erfunden."
+    rule: "要 heißt „wollen, möchten“ und ist beim Bestellen völlig normal und nicht unhöflich. Die Menge braucht ein Zählwort: 一杯咖啡 = eine Tasse Kaffee, 一瓶水 = eine Flasche Wasser."
+    examples:
+      - { zh: 我要一杯咖啡。, py: Wǒ yào yī bēi kāfēi., de: Ich möchte einen Kaffee. }
+      - { zh: 我要两瓶水。, py: Wǒ yào liǎng píng shuǐ., de: Ich möchte zwei Flaschen Wasser. }
+    quiz:
+      - q: "Wie bestellt man „einen Tee“?"
+        options: [ 一茶, 一杯茶, 茶一 ]
+        answer: 1
+        explain: "Zahl, Zählwort, Ding: 一杯茶. Wie im Deutschen „eine Tasse Tee“ – nur muss das Zählwort immer stehen."
+  - title: 多少钱？ – Fragewörter bleiben stehen
+    trivia: "Auf Geldscheinen steht 元 yuán, im Alltag sagt jeder 块 kuài. Das ist wie „Euro“ und „Kröten“, nur ohne abfälligen Beigeschmack."
+    rule: "多少钱 heißt „wie viel Geld“. Wie alle Fragewörter steht es dort, wo in der Antwort die Zahl steht: 这个多少钱？ – 这个十块."
+    examples:
+      - { zh: 这个多少钱？, py: Zhège duōshao qián?, de: Wie viel kostet das? }
+      - { zh: 一杯茶八块。, py: Yī bēi chá bā kuài., de: Ein Tee kostet acht Yuan. }
+    quiz:
+      - q: "Die Antwort ist 咖啡二十块 (Der Kaffee kostet 20 Yuan). Wie lautet die Frage?"
+        options: [ 多少钱咖啡？, 咖啡多少钱？, 咖啡是多少钱吗？ ]
+        answer: 1
+        explain: "Das Fragewort ersetzt die Antwort an derselben Stelle. Ein 吗 kommt nicht dazu – die Frage hat schon ein Fragewort."
+      - q: "Braucht 咖啡二十块 ein Verb wie „kosten“?"
+        options: [ Nein, Ja – es fehlt 是 ]
+        answer: 0
+        explain: "Bei Preisen, Alter und Datum fällt das Verb einfach weg: 我二十岁, 咖啡二十块."
+vocab:
+  - { zh: 咖啡, py: kāfēi, de: der Kaffee, deAlt: [ Kaffee ] }
+  - { zh: 茶, py: chá, de: der Tee, deAlt: [ Tee ] }
+  - { zh: 水, py: shuǐ, de: das Wasser, deAlt: [ Wasser ] }
+  - { zh: 牛奶, py: niúnǎi, de: die Milch, deAlt: [ Milch ], note: "Wörtlich „Kuhmilch“." }
+  - { zh: 啤酒, py: píjiǔ, de: das Bier, deAlt: [ Bier ] }
+  - { zh: 杯, py: bēi, de: Tasse / Glas (Zählwort), deAlt: [ Tasse, Glas, Becher ] }
+  - { zh: 瓶, py: píng, de: Flasche (Zählwort), deAlt: [ Flasche ] }
+  - { zh: 要, py: yào, de: wollen, deAlt: [ möchten, brauchen ] }
+  - { zh: 钱, py: qián, de: das Geld, deAlt: [ Geld ] }
+  - { zh: 块, py: kuài, de: Yuan (umgangssprachlich), deAlt: [ Yuan, Kuai ], note: "Geschrieben 元 yuán." }
+  - { zh: 这个, py: zhège, de: dieses hier, deAlt: [ das, dies, das hier, dieses ] }
+  - { zh: 服务员, py: fúwùyuán, de: die Bedienung, deAlt: [ der Kellner, die Kellnerin, Kellner ] }
+phrases:
+  - { zh: 我要一杯咖啡。, py: Wǒ yào yī bēi kāfēi., de: Ich möchte einen Kaffee., deAlt: [ Ich möchte eine Tasse Kaffee., Ich hätte gern einen Kaffee. ] }
+  - { zh: 多少钱？, py: Duōshao qián?, de: Wie viel kostet das?, deAlt: [ Was kostet das?, Wie viel? ] }
+  - { zh: 服务员，买单！, py: "Fúwùyuán, mǎidān!", de: "Die Rechnung, bitte!", deAlt: [ Zahlen bitte!, Bezahlen bitte! ], note: "Man ruft die Bedienung ganz direkt – das ist normal, nicht unhöflich." }
+  - { zh: 还要别的吗？, py: Hái yào biéde ma?, de: Noch etwas?, deAlt: [ Sonst noch etwas?, Möchten Sie noch etwas? ] }
+  - { zh: 不要了，谢谢。, py: "Bù yào le, xièxie.", de: "Nein danke, das ist alles.", deAlt: [ "Nichts mehr, danke.", "Das ist alles, danke." ] }
+exercises:
+  - { type: cloze, text: 我要一___茶。, answers: [ [ 杯, bēi ] ], de: Ich möchte einen Tee. }
+  - { type: listen, zh: 服务员，买单！, py: "Fúwùyuán, mǎidān!", de: "Die Rechnung, bitte!", distract: [ qián, chá ] }
+  - { type: choose, prompt: "Was fragst du, wenn du den Preis wissen willst?", options: [ 多少钱？, 几岁？, 你好吗？ ], answer: 0 }
+  - { type: cloze, text: 这个多少___？, answers: [ [ 钱, qián ] ], de: Wie viel kostet das? }
+  - { type: price, max: 20 }
+  - { type: build, de: Ich möchte zwei Flaschen Bier., zh: 我要两瓶啤酒。, py: Wǒ yào liǎng píng píjiǔ., distract: [ èr, bēi ], explain: "Vor einem Zählwort 两, nicht 二." }
+  - { type: choose, prompt: "一___水 (eine Flasche Wasser)", options: [ 杯, 瓶, 个 ], answer: 1 }
+  - { type: translate, dir: de-zh, src: "Einen Kaffee mit Milch, bitte.", answers: [ 我要一杯牛奶咖啡。, Wǒ yào yī bēi niúnǎi kāfēi., 一杯牛奶咖啡。, Yī bēi niúnǎi kāfēi. ], explain: "Das Wichtigere steht hinten: 牛奶咖啡 ist ein Kaffee (mit Milch), 咖啡牛奶 eher eine Milch (mit Kaffee)." }
+  - { type: translate, dir: zh-de, src: 一杯茶八块。, answers: [ Ein Tee kostet acht Yuan., Eine Tasse Tee kostet acht Yuan., Ein Tee kostet acht Kuai. ] }
+  - { type: price, max: 20 }
+  - { type: listen, zh: 还要别的吗？, py: Hái yào biéde ma?, de: Noch etwas?, distract: [ bù, le ] }

@@ -13,9 +13,27 @@ grammar:
       - [ à + les, aux toilettes ]
       - [ de + le, du bureau ]
       - [ de + les, des États-Unis ]
+    quiz:
+      - q: "„ins Kino“ heißt …"
+        options: [ "à le cinéma", "au cinéma", "à la cinéma" ]
+        answer: 1
+        explain: "« à le » gibt es nicht – à und le verschmelzen immer zu au. cinéma ist maskulin, also kommt la nicht in Frage."
+      - q: "Warum verschmilzt « à l’hôtel » nicht?"
+        options: [ "Weil nur le und les verschmelzen, l’ nicht", "Weil hôtel feminin ist" ]
+        answer: 0
+        explain: "Nur die vollen Formen le und les verschmelzen. l’ bleibt vor Vokal oder stummem h stehen: à l’hôtel, de l’eau."
   - title: Städte & Länder
     trivia: "Ein paar Länder auf -e sind trotzdem maskulin: le Mexique, le Cambodge, le Mozambique. Also: au Mexique!"
     rule: "Städte: à Paris / de Paris. Feminine Länder (meist auf -e): en France / de France. Maskuline: au Canada / du Canada."
+    quiz:
+      - q: "„Ich wohne in Frankreich.“"
+        options: [ "J’habite à France.", "J’habite au France.", "J’habite en France." ]
+        answer: 2
+        explain: "la France ist feminin, und feminine Länder bekommen en. à steht nur bei Städten."
+      - q: "„in Mexiko“ heißt …"
+        options: [ "au Mexique", "en Mexique" ]
+        answer: 0
+        explain: "Trotz -e ist le Mexique maskulin – maskuline Länder bekommen au (à + le)."
 verbs: [ [ aller, present ], [ venir, present ] ]
 vocab:
   - { fr: la gare, de: der Bahnhof }

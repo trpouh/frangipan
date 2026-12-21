@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { course } from '../course'
+import { hasVerbs } from '../data/cards'
 import { canSpeak, courseVoices, speak } from '../lib/speech'
 import { dayKey, exportData, importData, resetAll, setVoice, updateSettings, useAppState, voiceOf, type CardMode } from '../store'
 import Account from '../components/Account'
@@ -70,7 +71,7 @@ export default function Settings() {
         </div>
         {s.settings.mode === 'mix' && (
           <div className="small muted" style={{ padding: '8px 0 4px', lineHeight: '18px' }}>
-            DE → {code}, Konjugation und Zahlen tippst du, {code} → DE deckst du auf.
+            DE → {code}{hasVerbs() ? ', Konjugation' : ''} und Zahlen tippst du, {code} → DE deckst du auf.
           </div>
         )}
         <div className="setting">

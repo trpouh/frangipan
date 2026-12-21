@@ -14,13 +14,40 @@ grammar:
       - [ nous nous levons, wir stehen auf ]
       - [ vous vous levez, ihr steht auf ]
       - [ ils / elles se lèvent, sie stehen auf ]
+    quiz:
+      - q: "Wo steht das Reflexivpronomen?"
+        options: [ "Je me lève.", "Je lève me." ]
+        answer: 0
+        explain: "Kleine Pronomen stehen im Französischen vor dem konjugierten Verb – anders als im Deutschen („ich wasche mich“)."
+      - q: "„Wir stehen auf.“"
+        options: [ "Nous se levons.", "Nous nous levons." ]
+        answer: 1
+        explain: "Das Pronomen passt zur Person – bei nous und vous steht das Wort darum zweimal: einmal als Subjekt, einmal reflexiv."
   - title: Wie oft?
     trivia: "Ohne ne kann « jamais » auch „je“ heißen: « si jamais tu viens » = „falls du kommst“. Und « à jamais » bedeutet „für immer“."
     rule: "toujours, souvent, parfois stehen direkt nach dem Verb. « jamais » ersetzt « pas »: ne … jamais."
     examples: [ { fr: Je travaille souvent le samedi., de: Ich arbeite oft samstags. }, { fr: Il ne regarde jamais la télé., de: Er sieht nie fern. } ]
+    quiz:
+      - q: "„Ich arbeite oft.“"
+        options: [ "Je travaille souvent.", "Je souvent travaille." ]
+        answer: 0
+        explain: "Häufigkeitswörter stehen direkt nach dem konjugierten Verb – nicht davor wie im Englischen („I often work“)."
+      - q: "„Er sieht nie fern.“"
+        options: [ "Il ne regarde pas jamais la télé.", "Il ne regarde jamais la télé." ]
+        answer: 1
+        explain: "jamais nimmt den Platz von pas ein. Beide zusammen würden doppelt verneinen."
   - title: aimer + Artikel
     trivia: "Bei Menschen schwächt « bien » ab: « Je t’aime » = Ich liebe dich, « Je t’aime bien » = Ich mag dich. Nicht verwechseln!"
     rule: "Nach aimer, adorer, détester steht der bestimmte Artikel – auch verneint: Je n’aime pas le café."
+    quiz:
+      - q: "„Ich mag Kaffee.“"
+        options: [ "J’aime café.", "J’aime du café.", "J’aime le café." ]
+        answer: 2
+        explain: "Bei Vorlieben meint man die Sache allgemein, nicht eine Menge – darum der bestimmte Artikel. « du café » wäre „etwas Kaffee“."
+      - q: "„Ich mag keinen Kaffee.“"
+        options: [ "Je n’aime pas le café.", "Je n’aime pas de café." ]
+        answer: 0
+        explain: "Aus du / de la / des wird nach der Verneinung de – le / la / les bleiben aber stehen. Darum auch verneint: le café."
 vocab:
   - { fr: se réveiller, de: aufwachen }
   - { fr: se doucher, de: duschen, deAlt: [ sich duschen ] }

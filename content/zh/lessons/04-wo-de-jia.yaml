@@ -1,0 +1,63 @@
+id: 4
+unit: 我的生活 – Mein Leben
+title: 我的家
+topic: Familie · 的, Zählwörter
+grammar:
+  - title: 的 – das „s“ von „Annas“
+    trivia: "的 ist das häufigste Schriftzeichen überhaupt – etwa jedes 25. Zeichen in einem Text ist ein 的."
+    rule: "的 verbindet Besitzer und Besitz, immer in dieser Reihenfolge: 我的书 = „ich 的 Buch“ = mein Buch. Bei engen Beziehungen (Familie, Freunde) lässt man 的 oft weg: 我妈妈."
+    examples:
+      - { zh: 这是我的家。, py: Zhè shì wǒ de jiā., de: Das ist mein Zuhause. }
+      - { zh: 这是我妈妈。, py: Zhè shì wǒ māma., de: Das ist meine Mutter. }
+    quiz:
+      - q: "Was heißt 老师的名字？"
+        options: [ der Name des Lehrers, der Lehrer des Namens ]
+        answer: 0
+        explain: "Der Besitzer steht immer vor 的, das Besessene dahinter – wie bei „Lehrers Name“."
+  - title: Zählwörter
+    trivia: "Es gibt Dutzende Zählwörter: 张 für flache Dinge (Papier, Tische), 条 für lange (Fische, Straßen), 只 für viele Tiere. Wer unsicher ist, nimmt 个 – das geht fast immer."
+    rule: "Zwischen Zahl und Nomen muss ein Zählwort stehen, wie bei „zwei Tassen Tee“ – nur bei jedem Nomen. 个 ist das allgemeine Zählwort, für Familienmitglieder in einem Haushalt sagt man 口 (Mund)."
+    table: [ [ ein Bruder, "一个哥哥 yī ge gēge" ], [ zwei Schwestern, "两个姐姐 liǎng ge jiějie" ], [ vier Personen (im Haushalt), "四口人 sì kǒu rén" ] ]
+    examples:
+      - { zh: 我有一个哥哥。, py: Wǒ yǒu yī ge gēge., de: Ich habe einen älteren Bruder. }
+      - { zh: 你家有几口人？, py: Nǐ jiā yǒu jǐ kǒu rén?, de: Wie viele Personen seid ihr in deiner Familie? }
+    quiz:
+      - q: Warum gibt es kein einfaches Wort für „Bruder“?
+        options: [ "Man unterscheidet immer ältere (哥哥) und jüngere (弟弟) Geschwister", Weil man Geschwister nicht erwähnt, Es gibt eins – 兄 ]
+        answer: 0
+        explain: "Das Alter bestimmt die Rolle in der Familie, deshalb steckt es im Wort: 哥哥, 弟弟, 姐姐, 妹妹."
+      - q: "Was fehlt in 我有两妹妹？"
+        options: [ ein Zählwort, 的, 是 ]
+        answer: 0
+        explain: "Zahl + Nomen geht nicht direkt: 两个妹妹."
+vocab:
+  - { zh: 家, py: jiā, de: die Familie, deAlt: [ das Zuhause, zu Hause, Familie ], note: "Das Zeichen zeigt ein Schwein (豕) unter einem Dach (宀)." }
+  - { zh: 爸爸, py: bàba, de: der Papa, deAlt: [ der Vater, Papa, Vater ] }
+  - { zh: 妈妈, py: māma, de: die Mama, deAlt: [ die Mutter, Mama, Mutter ] }
+  - { zh: 哥哥, py: gēge, de: der ältere Bruder, deAlt: [ älterer Bruder, Bruder ] }
+  - { zh: 姐姐, py: jiějie, de: die ältere Schwester, deAlt: [ ältere Schwester, Schwester ] }
+  - { zh: 弟弟, py: dìdi, de: der jüngere Bruder, deAlt: [ jüngerer Bruder, Bruder ] }
+  - { zh: 妹妹, py: mèimei, de: die jüngere Schwester, deAlt: [ jüngere Schwester, Schwester ] }
+  - { zh: 儿子, py: érzi, de: der Sohn, deAlt: [ Sohn ] }
+  - { zh: 女儿, py: nǚ'ér, de: die Tochter, deAlt: [ Tochter ] }
+  - { zh: 个, py: gè, de: Stück (allgemeines Zählwort), deAlt: [ Zählwort, Stück ], note: "Im Satz meist tonlos: yī ge." }
+  - { zh: 的, py: de, de: "Besitz-Wörtchen (mein, dein …)", deAlt: [ von ], note: "我的 = mein, 你的 = dein." }
+  - { zh: 这, py: zhè, de: dies, deAlt: [ das, diese, dieser ] }
+  - { zh: 和, py: hé, de: und, note: "Verbindet nur Nomen, nicht Sätze." }
+phrases:
+  - { zh: 你家有几口人？, py: Nǐ jiā yǒu jǐ kǒu rén?, de: Wie viele Personen seid ihr in deiner Familie?, deAlt: [ Wie groß ist deine Familie?, Wie viele Leute sind in deiner Familie? ] }
+  - { zh: 我家有四口人。, py: Wǒ jiā yǒu sì kǒu rén., de: Wir sind zu viert in der Familie., deAlt: [ Meine Familie hat vier Personen., In meiner Familie sind wir vier. ] }
+  - { zh: 这是我妈妈。, py: Zhè shì wǒ māma., de: Das ist meine Mutter., alt: [ 这是我的妈妈。 ], deAlt: [ Das ist meine Mama. ] }
+  - { zh: 我有一个哥哥。, py: Wǒ yǒu yī ge gēge., de: Ich habe einen älteren Bruder., deAlt: [ Ich habe einen großen Bruder. ] }
+  - { zh: 你有兄弟姐妹吗？, py: Nǐ yǒu xiōngdì jiěmèi ma?, de: Hast du Geschwister?, note: "Wörtlich „ältere/jüngere Brüder, ältere/jüngere Schwestern“." }
+exercises:
+  - { type: cloze, text: 这是我___书。, answers: [ [ 的, de ] ], de: Das ist mein Buch., explain: "书 (shū) = Buch. Bei Sachen bleibt 的 stehen." }
+  - { type: choose, prompt: "我有两___姐姐。", options: [ 个, 口, 的 ], answer: 0, explain: "Für einzelne Personen nimmt man 个. 口 zählt nur die Leute im Haushalt." }
+  - { type: listen, zh: 我家有四口人。, py: Wǒ jiā yǒu sì kǒu rén., de: Wir sind zu viert in der Familie., distract: [ ge, shí ] }
+  - { type: choose, prompt: "Wie sagt man „meine jüngere Schwester“?", options: [ 我妹妹, 我姐姐, 妹妹我 ], answer: 0 }
+  - { type: cloze, text: 你家有___口人？, answers: [ [ 几, jǐ ] ], de: Wie viele Personen seid ihr in deiner Familie? }
+  - { type: build, de: Das ist mein Vater., zh: 这是我爸爸。, py: Zhè shì wǒ bàba., alt: [ 这是我的爸爸。 ], distract: [ ge, māma ] }
+  - { type: translate, dir: de-zh, src: Ich habe eine Tochter., answers: [ 我有一个女儿。, Wǒ yǒu yī ge nǚ'ér. ] }
+  - { type: translate, dir: zh-de, src: 我有一个哥哥和两个妹妹。, answers: [ Ich habe einen älteren Bruder und zwei jüngere Schwestern., Ich habe einen großen Bruder und zwei kleine Schwestern. ] }
+  - { type: build, de: Hast du Geschwister?, zh: 你有兄弟姐妹吗？, py: Nǐ yǒu xiōngdì jiěmèi ma?, distract: [ méi, de ] }
+  - { type: cloze, text: 我___一个弟弟。, answers: [ [ 有, yǒu ] ], de: Ich habe einen jüngeren Bruder. }

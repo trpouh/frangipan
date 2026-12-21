@@ -9,12 +9,30 @@ grammar:
     examples:
       - { es: "¿Qué tal?", de: "Wie geht's?" }
       - { es: "¡Hasta luego!", de: Bis später! }
+    quiz:
+      - q: "Wo steht das ¿ bei einer Anrede?"
+        options: [ "Ana, ¿qué tal?", "¿Ana, qué tal?" ]
+        answer: 0
+        explain: "Das ¿ steht dort, wo die Frage wirklich beginnt – nicht zwingend am Satzanfang. Die Anrede davor bleibt außen."
+      - q: "Warum ist das ¿ am Anfang so praktisch?"
+        options: [ "Fragen sehen oft genauso aus wie Aussagen", "Es ist nur Verzierung" ]
+        answer: 0
+        explain: "„¿Hablas español?“ und „Hablas español.“ unterscheiden sich nur in der Satzmelodie. Ohne ¿ merkt man beim Vorlesen erst am Ende, dass es eine Frage ist."
   - title: Pronomen weglassen
     trivia: Im Französischen muss das Pronomen stehen, im Spanischen nicht – die Verbendung verrät schon, wer gemeint ist.
     rule: yo, tú, él … lässt man meistens weg. Man sagt sie nur, um etwas zu betonen.
     examples:
       - { es: Me llamo Ana., de: Ich heiße Ana. }
       - { es: "Yo me llamo Ana, ¿y tú?", de: "Ich heiße Ana, und du?" }
+    quiz:
+      - q: "Was klingt natürlich für „Ich heiße Ana“?"
+        options: [ "Yo me llamo Ana.", "Me llamo Ana." ]
+        answer: 1
+        explain: "Die Endung von llamo zeigt schon „ich“. Ein zusätzliches yo klingt nach Betonung: „ICH heiße Ana.“"
+      - q: "Wann sagt man yo, tú … doch?"
+        options: [ "immer", "zum Betonen oder als Gegensatz", "nie" ]
+        answer: 1
+        explain: "Bei „Yo me llamo Ana, ¿y tú?“ werden zwei Personen gegenübergestellt – dann trägt das Pronomen Bedeutung."
 verbs: [ [ llamarse, present ] ]
 vocab:
   - { es: hola, de: hallo, deAlt: [ hi ] }

@@ -7,6 +7,15 @@ grammar:
     trivia: "Für beides gibt es eigene Verben: tutoyer (duzen) und vouvoyer (siezen). In der Französischen Revolution sollte sogar jeder jeden duzen – durchgesetzt hat es sich nicht."
     rule: « tu » für Freunde, Familie und Kinder. « vous » für Fremde, im Geschäft – und immer für mehrere Personen.
     examples: [ { fr: Comment tu t’appelles ?, de: Wie heißt du? }, { fr: Comment vous appelez-vous ?, de: Wie heißen Sie? } ]
+    quiz:
+      - q: "Du sprichst zwei gute Freunde gleichzeitig an. Welches Pronomen passt?"
+        options: [ "tu", "vous" ]
+        answer: 1
+        explain: "« vous » ist nicht nur das höfliche „Sie“, sondern auch die normale Mehrzahl „ihr“. Bei mehreren Personen gibt es also keine Wahl."
+      - q: "« Vous êtes prêts, les enfants ? » – was heißt « vous » hier?"
+        options: [ "ihr", "Sie (höflich)" ]
+        answer: 0
+        explain: "Kinder duzt man – mehrere Kinder sind darum einfach „ihr“. Erst der Zusammenhang zeigt, welches « vous » gemeint ist."
   - title: Fragen stellen
     trivia: « Est-ce que » heißt wörtlich „Ist es, dass …“. Und bei « Parle-t-il français ? » steht das t nur da, damit es sich flüssiger spricht.
     rule: "Im Alltag reicht die Stimme: Aussagesatz + Frageton. Neutral: « Est-ce que » davor. Formell: Verb und Pronomen tauschen (mit Bindestrich)."
@@ -14,6 +23,15 @@ grammar:
       - { fr: Tu parles français ?, de: Sprichst du Französisch? (Alltag) }
       - { fr: Est-ce que tu parles français ?, de: (neutral) }
       - { fr: Parles-tu français ?, de: (formell) }
+    quiz:
+      - q: "Welche Frage ist die formelle Variante?"
+        options: [ "Tu viens ?", "Est-ce que tu viens ?", "Viens-tu ?" ]
+        answer: 2
+        explain: "Bei der Inversion tauschen Verb und Pronomen die Plätze und werden mit Bindestrich verbunden – wie im Deutschen „Kommst du?“, klingt im Französischen aber gehoben."
+      - q: "Warum steht in « Parle-t-il français ? » ein t?"
+        options: [ "Es gehört zur Verbendung", "Damit nicht zwei Vokale aufeinanderprallen", "Es zeigt die Vergangenheit" ]
+        answer: 1
+        explain: "parle endet auf Vokal, il beginnt mit einem – das eingeschobene -t- verbindet beides. Bei « Est-il ? » braucht man es nicht, da ist das t schon da."
 vocab:
   - { fr: bonjour, de: guten Tag, deAlt: [ hallo, guten Morgen ] }
   - { fr: salut, de: hallo, deAlt: [ hi, tschüss ], note: Locker unter Freunden – zur Begrüßung und zum Abschied. }

@@ -1,0 +1,63 @@
+id: 6
+unit: 我的生活 – Mein Leben
+title: 我的一天
+topic: Alltag · Zeitwörter, 去, 吃, 喝, 了
+grammar:
+  - title: Die Zeit steht vorne
+    trivia: "Chinesisch hat keine Zeitformen. 我吃饭 kann „ich esse“, „ich aß“ oder „ich werde essen“ heißen – Wörter wie 昨天 (gestern) oder 明天 (morgen) machen die Zeit klar."
+    rule: "Zeitangaben stehen vor dem Verb: entweder direkt nach dem Subjekt (我明天去) oder ganz am Satzanfang (明天我去). Nie am Ende wie im Deutschen „ich gehe morgen“."
+    examples:
+      - { zh: 我明天去学校。, py: Wǒ míngtiān qù xuéxiào., de: Ich gehe morgen zur Schule. }
+      - { zh: 今天我不工作。, py: Jīntiān wǒ bù gōngzuò., de: Heute arbeite ich nicht. }
+    quiz:
+      - q: Wo steht im Chinesischen die Zeitangabe?
+        options: [ vor dem Verb, am Satzende, nach dem Objekt ]
+        answer: 0
+        explain: "Zeit kommt vor das Verb – 我明天去 heißt wörtlich „ich morgen gehe“."
+      - q: "Wie sagt man „ich trank gestern Tee“, wenn es keine Vergangenheitsform gibt?"
+        options: [ 我昨天喝茶。, 我喝茶昨天。, 我喝过去茶。 ]
+        answer: 0
+        explain: "昨天 vor das Verb, das Verb bleibt gleich. Die Zeit steckt im Zeitwort, nicht im Verb."
+  - title: 了 – erledigt!
+    trivia: "你吃饭了吗？ (Hast du schon gegessen?) ist ein ganz normaler Gruß – ungefähr wie „Na, alles gut?“. Niemand will dich wirklich zum Essen einladen."
+    rule: "了 hinter dem Verb zeigt, dass etwas abgeschlossen ist. 了 ist keine Vergangenheitsform, sondern heißt eher „erledigt“. Verneint wird ein Geschehen mit 没, dann ohne 了."
+    examples:
+      - { zh: 我吃了。, py: Wǒ chī le., de: Ich habe gegessen. }
+      - { zh: 我还没吃。, py: Wǒ hái méi chī., de: Ich habe noch nicht gegessen. }
+    quiz:
+      - q: "Was heißt 我没喝咖啡？"
+        options: [ Ich habe keinen Kaffee getrunken., Ich trinke nie Kaffee., Ich habe keinen Kaffee. ]
+        answer: 0
+        explain: "没 vor einem Verb verneint, dass etwas geschehen ist. „Ich trinke keinen Kaffee“ (Gewohnheit) wäre 我不喝咖啡."
+vocab:
+  - { zh: 今天, py: jīntiān, de: heute }
+  - { zh: 明天, py: míngtiān, de: morgen }
+  - { zh: 昨天, py: zuótiān, de: gestern }
+  - { zh: 早上, py: zǎoshang, de: am Morgen, deAlt: [ morgens, der Morgen ] }
+  - { zh: 晚上, py: wǎnshang, de: am Abend, deAlt: [ abends, der Abend ] }
+  - { zh: 去, py: qù, de: gehen, deAlt: [ fahren, hingehen ], note: Weg vom Sprecher – egal ob zu Fuß oder mit dem Zug. }
+  - { zh: 吃, py: chī, de: essen }
+  - { zh: 喝, py: hē, de: trinken }
+  - { zh: 饭, py: fàn, de: das Essen, deAlt: [ der Reis, die Mahlzeit, Essen ], note: "Ursprünglich „gekochter Reis“. 吃饭 = essen." }
+  - { zh: 工作, py: gōngzuò, de: arbeiten, deAlt: [ die Arbeit ] }
+  - { zh: 学习, py: xuéxí, de: lernen, deAlt: [ studieren ] }
+  - { zh: 中文, py: Zhōngwén, de: Chinesisch, deAlt: [ die chinesische Sprache ] }
+  - { zh: 学校, py: xuéxiào, de: die Schule, deAlt: [ Schule ] }
+phrases:
+  - { zh: 你吃饭了吗？, py: Nǐ chī fàn le ma?, de: Hast du schon gegessen?, deAlt: [ Hast du gegessen? ], note: "Häufiger Gruß, vor allem um die Essenszeit." }
+  - { zh: 我早上喝咖啡。, py: Wǒ zǎoshang hē kāfēi., de: Morgens trinke ich Kaffee., alt: [ 早上我喝咖啡。 ], deAlt: [ Ich trinke morgens Kaffee., Am Morgen trinke ich Kaffee. ] }
+  - { zh: 我明天不工作。, py: Wǒ míngtiān bù gōngzuò., de: Morgen arbeite ich nicht., alt: [ 明天我不工作。 ], deAlt: [ Ich arbeite morgen nicht. ] }
+  - { zh: 我学习中文。, py: Wǒ xuéxí Zhōngwén., de: Ich lerne Chinesisch. }
+  - { zh: 我听不懂。, py: Wǒ tīng bu dǒng., de: Ich verstehe nicht., deAlt: [ Das verstehe ich nicht., Ich verstehe das nicht. ], note: "Wörtlich „hören – nicht – verstehen“." }
+exercises:
+  - { type: cloze, text: 我___去学校。, answers: [ [ 明天, míngtiān ] ], de: Ich gehe morgen zur Schule., explain: "Die Zeit steht vor dem Verb." }
+  - { type: choose, prompt: "Welcher Satz ist richtig?", options: [ 我去学校明天。, 我明天去学校。, 去我明天学校。 ], answer: 1, explain: "Subjekt – Zeit – Verb – Ort." }
+  - { type: listen, zh: 我早上喝咖啡。, py: Wǒ zǎoshang hē kāfēi., de: Morgens trinke ich Kaffee., distract: [ chī, wǎnshang ] }
+  - { type: cloze, text: 你吃饭___吗？, answers: [ [ 了, le ] ], de: Hast du schon gegessen? }
+  - { type: build, de: Heute Abend lerne ich Chinesisch., zh: 我今天晚上学习中文。, py: Wǒ jīntiān wǎnshang xuéxí Zhōngwén., alt: [ 今天晚上我学习中文。 ], distract: [ míngtiān, le ], explain: "Mehrere Zeitangaben: vom Großen zum Kleinen – erst der Tag, dann die Tageszeit." }
+  - { type: choose, prompt: "„Ich habe gestern nicht gearbeitet“ heißt …", options: [ 我昨天没工作。, 我昨天不工作了。, 我没昨天工作。 ], answer: 0, explain: "Etwas ist nicht geschehen → 没 vor das Verb, kein 了." }
+  - { type: translate, dir: de-zh, src: Ich lerne Chinesisch., answers: [ 我学习中文。, Wǒ xuéxí Zhōngwén., 我学中文。, Wǒ xué Zhōngwén. ] }
+  - { type: translate, dir: zh-de, src: 我昨天喝了很多啤酒。, answers: [ Ich habe gestern viel Bier getrunken., Gestern habe ich viel Bier getrunken., Ich trank gestern viel Bier. ] }
+  - { type: cloze, text: 我晚上___饭。, answers: [ [ 吃, chī ] ], de: Abends esse ich. }
+  - { type: build, de: Morgen arbeite ich nicht., zh: 我明天不工作。, py: Wǒ míngtiān bù gōngzuò., alt: [ 明天我不工作。 ], distract: [ méi, le ] }
+  - { type: listen, zh: 你吃饭了吗？, py: Nǐ chī fàn le ma?, de: Hast du schon gegessen?, distract: [ hē, bù ] }

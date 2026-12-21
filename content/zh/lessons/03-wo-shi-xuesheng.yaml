@@ -1,0 +1,66 @@
+id: 3
+unit: 第一步 – Erste Schritte
+title: 我是学生
+topic: Wer bist du? · 是, 有, 不, 没, 吗
+grammar:
+  - title: Ja-Nein-Fragen mit 吗
+    trivia: "吗 besteht aus 口 (Mund) und 马 (Pferd, mǎ). Der Mund zeigt: ein Laut. Das Pferd liefert die Aussprache."
+    rule: "Die Wortstellung ist wie im Deutschen Subjekt – Verb – Objekt. Aus einem Aussagesatz wird eine Frage, indem man 吗 ans Ende hängt. Nichts wird umgestellt."
+    examples:
+      - { zh: 你是学生。, py: Nǐ shì xuésheng., de: Du bist Student. }
+      - { zh: 你是学生吗？, py: Nǐ shì xuésheng ma?, de: Bist du Student? }
+    quiz:
+      - q: "Wie wird aus 他是老师 (Er ist Lehrer) eine Frage?"
+        options: [ 是他老师吗？, 他是老师吗？, 吗他是老师？ ]
+        answer: 1
+        explain: "Nur 吗 ans Ende – im Deutschen müsste das Verb nach vorne („Ist er …?“), im Chinesischen bleibt alles, wo es ist."
+      - q: "Wie antwortet man auf 你是学生吗？ mit „ja“?"
+        options: [ 是。, 吗。, 有。 ]
+        answer: 0
+        explain: "Ein Wort für „ja“ gibt es eigentlich nicht – man wiederholt das Verb: 是 (bin ich) oder 不是 (bin ich nicht)."
+  - title: 不 oder 没?
+    trivia: "Eigenschaftswörter brauchen kein 是: 我很忙 heißt „ich bin beschäftigt“. 很 (sehr) steht dort oft nur, damit der Satz nicht nackt klingt."
+    rule: "不 verneint fast alles: 不是, 不忙. Nur 有 (haben) wird immer mit 没 verneint: 没有 – nie 不有."
+    table: [ [ sein → nicht sein, "是 → 不是" ], [ haben → nicht haben, "有 → 没有" ], [ beschäftigt → nicht beschäftigt, "忙 → 不忙" ] ]
+    examples:
+      - { zh: 我不是老师。, py: Wǒ bù shì lǎoshī., de: Ich bin kein Lehrer. }
+      - { zh: 我没有时间。, py: Wǒ méiyǒu shíjiān., de: Ich habe keine Zeit. }
+    quiz:
+      - q: "„Ich habe keine Zeit“ heißt …"
+        options: [ 我不有时间。, 我没有时间。, 我不是时间。 ]
+        answer: 1
+        explain: "有 verneint man nur mit 没. 不有 gibt es nicht."
+      - q: "Warum ist 我是忙 falsch?"
+        options: [ Weil Adjektive kein 是 brauchen, Weil 忙 vor 我 stehen muss, Weil 是 nur für Berufe gilt ]
+        answer: 0
+        explain: "Adjektive funktionieren selbst wie Verben: 我很忙. 是 verbindet nur zwei Nomen (ich = Student)."
+vocab:
+  - { zh: 是, py: shì, de: sein, deAlt: [ ja ] }
+  - { zh: 有, py: yǒu, de: haben, deAlt: [ es gibt ] }
+  - { zh: 没有, py: méiyǒu, de: nicht haben, deAlt: [ keine haben, es gibt nicht ] }
+  - { zh: 不, py: bù, de: nicht, deAlt: [ nein, kein ], note: "Vor einem 4. Ton gesprochen bú: bú shì." }
+  - { zh: 学生, py: xuésheng, de: der Student, deAlt: [ die Studentin, der Schüler, die Schülerin, Student ] }
+  - { zh: 老师, py: lǎoshī, de: der Lehrer, deAlt: [ die Lehrerin, Lehrer ] }
+  - { zh: 朋友, py: péngyou, de: der Freund, deAlt: [ die Freundin, Freund ] }
+  - { zh: 德国人, py: Déguórén, de: der Deutsche, deAlt: [ die Deutsche, Deutscher, Deutsche ], note: "德国 = Deutschland, 人 = Mensch." }
+  - { zh: 中国人, py: Zhōngguórén, de: der Chinese, deAlt: [ die Chinesin, Chinese, Chinesin ], note: "中国 = China, wörtlich „Reich der Mitte“." }
+  - { zh: 很, py: hěn, de: sehr }
+  - { zh: 忙, py: máng, de: beschäftigt, deAlt: [ viel zu tun haben ] }
+  - { zh: 时间, py: shíjiān, de: die Zeit, deAlt: [ Zeit ] }
+phrases:
+  - { zh: 你是学生吗？, py: Nǐ shì xuésheng ma?, de: Bist du Student?, deAlt: [ Bist du Studentin?, Bist du Schüler? ] }
+  - { zh: 我是德国人。, py: Wǒ shì Déguórén., de: Ich bin Deutscher., deAlt: [ Ich bin Deutsche. ] }
+  - { zh: 我不是老师。, py: Wǒ bù shì lǎoshī., de: Ich bin kein Lehrer., deAlt: [ Ich bin keine Lehrerin., Ich bin nicht Lehrer. ] }
+  - { zh: 你忙吗？, py: Nǐ máng ma?, de: Bist du beschäftigt?, deAlt: [ Hast du viel zu tun? ] }
+  - { zh: 我没有时间。, py: Wǒ méiyǒu shíjiān., de: Ich habe keine Zeit. }
+exercises:
+  - { type: cloze, text: 你是学生___？, answers: [ [ 吗, ma ] ], de: Bist du Student? }
+  - { type: choose, prompt: "我___有时间。(Ich habe keine Zeit.)", options: [ 不, 没, 是 ], answer: 1, explain: "有 wird immer mit 没 verneint." }
+  - { type: listen, zh: 我是德国人，不是中国人。, py: "Wǒ shì Déguórén, bù shì Zhōngguórén.", de: "Ich bin Deutscher, kein Chinese.", distract: [ yǒu, ma ] }
+  - { type: cloze, text: 我___是老师。, answers: [ [ 不, bù ] ], de: Ich bin kein Lehrer. }
+  - { type: build, de: Ist er dein Freund?, zh: 他是你的朋友吗？, py: Tā shì nǐ de péngyou ma?, alt: [ 他是你朋友吗？ ], distract: [ méi, bù ], explain: "Wortstellung wie in der Antwort, nur 吗 am Ende." }
+  - { type: choose, prompt: "Welcher Satz heißt „Ich bin beschäftigt“?", options: [ 我是忙。, 我很忙。, 我有忙。 ], answer: 1, explain: "Adjektive brauchen kein 是 – 很 steht als Verbindung davor." }
+  - { type: translate, dir: de-zh, src: Ich bin Student., answers: [ 我是学生。, Wǒ shì xuésheng. ] }
+  - { type: translate, dir: zh-de, src: 你有中国朋友吗？, answers: [ Hast du chinesische Freunde?, Hast du einen chinesischen Freund?, Hast du eine chinesische Freundin? ] }
+  - { type: cloze, text: 我很___。, answers: [ [ 忙, máng ] ], de: Ich bin sehr beschäftigt., hint: beschäftigt }
+  - { type: build, de: Ich habe keine Zeit., zh: 我没有时间。, py: Wǒ méiyǒu shíjiān., distract: [ bù, shì ] }

@@ -139,7 +139,7 @@ export function TypedResult({ typed, solution, verdict }: { typed: string; solut
               )
             : <span className="faint">(leer)</span>}
       </span>
-      <span className="lbl">{VERDICT_LABEL[verdict]}</span>
+      <span className="lbl">{verdict === 'accent' && course().reading ? 'Ton fehlt' : VERDICT_LABEL[verdict]}</span>
     </div>
   )
 }

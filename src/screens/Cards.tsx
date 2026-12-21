@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { course } from '../course'
 import { decks } from '../data/cards'
 import type { CardDef, DeckId } from '../data/types'
-import { normalize } from '../lib/check'
+import { normalize, pinyinMarks } from '../lib/check'
 import { maturity, formatDelay } from '../lib/srs'
 import { activeCards, addCustom, currentStreak, deleteCustom, dueCards, useAppState, useNow, type AppState } from '../store'
 import { Back, Bolt, Close, Plus, Search } from '../components/Icons'
@@ -181,10 +181,11 @@ function AddCard({ onClose }: { onClose: () => void }) {
   const [fr, setFr] = useState('')
   const [de, setDe] = useState('')
   const [note, setNote] = useState('')
+  const [py, setPy] = useState('')
   const ok = fr.trim() && de.trim()
   const save = () => {
     if (!ok) return
-    addCustom({ fr: fr.trim(), de: de.trim(), note: note.trim() || undefined }, deck)
+    addCustom({ fr: fr.trim(), de: de.trim(), note: note.trim() || undefined, py: pinyinMarks(py.trim()) || undefined }, deck)
     onClose()
   }
   return (
@@ -199,6 +200,9 @@ function AddCard({ onClose }: { onClose: () => void }) {
           <button className={deck === 'phrase' ? 'on' : ''} onClick={() => setDeck('phrase')}>Phrase</button>
         </div>
         <div className="field"><label>{course().name}</label><input autoFocus lang={course().id} value={fr} onChange={(e) => setFr(e.target.value)} placeholder={course().text.sampleCard[0]} /></div>
+        {course().reading && (
+          <div className="field"><label>Pinyin (optional)</label><input lang="zh-Latn" value={py} onChange={(e) => setPy(e.target.value)} placeholder="miànbāo diàn oder mian4bao1 dian4" autoCapitalize="off" autoCorrect="off" spellCheck={false} /></div>
+        )}
         <div className="field"><label>Deutsch</label><input value={de} onChange={(e) => setDe(e.target.value)} placeholder={course().text.sampleCard[1]} /></div>
         <div className="field"><label>Notiz (optional)</label><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="z. B. Merkhilfe" onKeyDown={(e) => e.key === 'Enter' && save()} /></div>
         <p className="small muted" style={{ margin: 0 }}>Wird in beide Richtungen abgefragt: DE → {course().code} und {course().code} → DE.</p>

@@ -18,7 +18,7 @@ export function ExerciseView({ ex, onDone: done }: { ex: Exercise; onDone: Done 
   }
   switch (ex.type) {
     case 'listen': return <Listen ex={ex} onDone={onDone} />
-    case 'build': return <Listen ex={{ type: 'listen', fr: ex.fr, de: ex.de, distract: ex.distract }} build={ex} onDone={onDone} />
+    case 'build': return <Listen ex={{ type: 'listen', fr: ex.fr, de: ex.de, py: ex.py, distract: ex.distract }} build={ex} onDone={onDone} />
     case 'cloze': return <Cloze ex={ex} onDone={onDone} />
     case 'translate': return <Translate ex={ex} onDone={onDone} />
     case 'choose': return <Choose ex={ex} onDone={onDone} />
@@ -103,8 +103,9 @@ function MistakeButton({ onSave }: { onSave: () => void }) {
 
 /** Listening dictation – or, with `build`, assembling the sentence for a German one. */
 function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' }>; onDone: Done; build?: Extract<Exercise, { type: 'build' }> }) {
-  const words = useMemo(() => tokenize(ex.fr), [ex.fr])
-  const solutions = build ? [build.fr, ...(build.alt ?? [])] : [ex.fr]
+  // Chinese is written without spaces: the tiles are the pinyin words
+  const words = useMemo(() => tokenize(ex.py ?? ex.fr), [ex.py, ex.fr])
+  const solutions = [ex.fr, ...(ex.py ? [ex.py] : []), ...(build?.alt ?? [])]
   const bank = useMemo(() => {
     const extra = [...(ex.distract ?? [])]
     if (extra.length < 3) extra.push(...autoDistract(words, 3 - extra.length + (words.length < 3 ? 1 : 0)))
@@ -125,8 +126,9 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
     if (r.verdict === 'wrong') saveMistake()
   }
   const saveMistake = () => {
-    if (build) addMistake({ kind: 'de-fr', prompt: build.de, answers: solutions, note: build.explain, speak: build.fr })
-    else addMistake({ kind: 'fr-de', prompt: ex.fr, answers: [ex.de], speak: ex.fr })
+    const reading = ex.py ? { reading: ex.py } : {}
+    if (build) addMistake({ kind: 'de-fr', prompt: build.de, answers: solutions, note: build.explain, speak: build.fr, ...reading })
+    else addMistake({ kind: 'fr-de', prompt: ex.fr, answers: [ex.de], speak: ex.fr, ...reading })
   }
   const reveal = () => {
     p.peek()
@@ -179,6 +181,7 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
           extra={build ? <SpeakButtonLight text={build.fr} /> : undefined}>
           <div>
             <div className="sol serif" style={{ fontWeight: 700, fontSize: 19 }}>{ex.fr}</div>
+            {ex.py && <div className="reading" style={{ marginTop: 2 }}>{ex.py}</div>}
             <p style={{ marginTop: 4 }}>{ex.de}</p>
             {build?.explain && <p style={{ marginTop: 4 }}>{build.explain}</p>}
           </div>
@@ -197,9 +200,26 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
 const WORD_POOL: Partial<Record<LangId, string[]>> = {}
 function autoDistract(words: string[], n: number) {
   const c = course()
-  const pool = (WORD_POOL[c.id] ??= [...new Set(c.lessons.flatMap((l) => l.phrases.flatMap((p) => tokenize(p.fr))))])
+  const pool = (WORD_POOL[c.id] ??= [...new Set(c.lessons.flatMap((l) => l.phrases.flatMap((p) => tokenize(p.py ?? p.fr))))])
   const have = new Set(words.map((w) => w.toLowerCase()))
   return shuffle(pool.filter((w) => !have.has(w.toLowerCase()))).slice(0, n)
+}
+
+/** Pinyin for a Chinese text that also occurs as a word, phrase or example with a reading. */
+const READINGS: Partial<Record<LangId, Map<string, string>>> = {}
+function readingOf(text: string): string | undefined {
+  const c = course()
+  if (!c.reading) return undefined
+  let m = READINGS[c.id]
+  if (!m) {
+    m = READINGS[c.id] = new Map()
+    const key = (s: string) => s.replace(/[\s。，？！.,?!]/g, '')
+    for (const l of c.lessons) {
+      for (const it of [...l.vocab, ...l.phrases, ...l.exercises, ...(l.grammar ?? []).flatMap((g) => g.examples ?? [])])
+        if ('fr' in it && 'py' in it && it.py) m.set(key(it.fr), it.py)
+    }
+  }
+  return m.get(text.replace(/[\s。，？！.,?!]/g, ''))
 }
 
 // ---------------- Cloze ----------------
@@ -218,7 +238,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
     if (r.some((x) => x === 'wrong')) saveMistake()
   }
   const saveMistake = () =>
-    addMistake({ kind: 'de-fr', prompt: ex.text, answers: [ex.answers.map((a) => a[0]).join(' … ')], note: ex.de, speak: fill(ex) })
+    addMistake({ kind: 'de-fr', prompt: ex.text, answers: [ex.answers.map((a) => a[0]).join(' … ')], hint: ex.hint, note: ex.de, speak: fill(ex) })
   const reveal = () => {
     p.peek()
     setRevealed(true)
@@ -270,7 +290,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
       {res ? (
         <FeedbackSheet ok={!!ok} revealed={revealed} onHide={() => { setRevealed(false); setRes(null) }} title={ok ? praise() : almost()} onNext={() => onDone(!!ok && !p.peeked)}
           extra={<SpeakButtonLight text={solution} />}>
-          {res.some((r) => r === 'accent') && <p><b>Achte auf die Akzente:</b> {ex.answers.map((a) => a[0]).join(', ')}</p>}
+          {res.some((r) => r === 'accent') && <p><b>Achte auf die {course().reading ? 'Töne' : 'Akzente'}:</b> {ex.answers.map((a) => a[0]).join(', ')}</p>}
           {ex.explain && <p>{ex.explain}</p>}
           {!ok && !ex.explain && <p className="sol">{solution}</p>}
         </FeedbackSheet>
@@ -319,6 +339,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
             <h2 className="title" style={{ fontSize: 28, lineHeight: '34px', flex: 1 }}>{ex.src}</h2>
             {!toFr && <SpeakButton text={ex.src} auto />}
           </div>
+          {!toFr && readingOf(ex.src) && <div className="reading" style={{ marginTop: 0 }}>{readingOf(ex.src)}</div>}
         </div>
         {res?.revealed ? null : res?.verdict === 'wrong' ? (
           <div className="textbox">
@@ -359,9 +380,10 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div className="eyebrow" style={{ color: 'inherit' }}>{ok ? 'Genau so' : 'Richtig'}</div>
               <div className="sol">{res.best}</div>
+              {toFr && readingOf(res.best) && <div className="reading" style={{ marginTop: 0 }}>{readingOf(res.best)}</div>}
             </div>
           )}
-          {res.verdict === 'accent' && <p>Fast perfekt – nur die Akzente fehlen.</p>}
+          {res.verdict === 'accent' && <p>Fast perfekt – nur die {course().reading ? 'Töne' : 'Akzente'} fehlen.</p>}
           {ex.explain && <p>{ex.explain}</p>}
         </FeedbackSheet>
       ) : (

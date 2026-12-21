@@ -10,14 +10,41 @@ grammar:
       - { fr: Je ne peux pas., de: Ich kann nicht. }
       - { fr: Il n'est pas là., de: Er ist nicht da. }
       - { fr: Je n'ai pas de voiture., de: Ich habe kein Auto. }
+    quiz:
+      - q: "Welcher Satz ist richtig?"
+        options: [ "Je ne peux venir pas.", "Je ne pas peux venir.", "Je ne peux pas venir." ]
+        answer: 2
+        explain: "ne … pas umschließt nur das konjugierte Verb (peux). Der Infinitiv kommt erst danach."
+      - q: "Im Gespräch hörst du « Je sais pas ». Was fehlt?"
+        options: [ "ne", "pas", "nichts – so ist es korrekt" ]
+        answer: 0
+        explain: "Gesprochen fällt « ne » oft weg, « pas » trägt die Verneinung allein. Geschrieben gehört ne dazu: Je ne sais pas."
   - title: Modalverb + Infinitiv
     trivia: « Vouloir, c’est pouvoir » – wörtlich „Wollen ist Können“ – ist das französische „Wo ein Wille ist, ist auch ein Weg“.
     rule: Nach pouvoir, vouloir und devoir folgt der Infinitiv direkt – nicht am Satzende wie im Deutschen.
     examples: [ { fr: Je peux venir demain., de: Ich kann morgen kommen. }, { fr: Tu veux aller au cinéma ?, de: Willst du ins Kino gehen? } ]
+    quiz:
+      - q: "„Ich kann morgen kommen.“"
+        options: [ "Je peux demain venir.", "Je peux venir demain." ]
+        answer: 1
+        explain: "Französisch kennt keine Satzklammer: Der Infinitiv folgt direkt auf das Modalverb, Zeitangaben kommen danach."
+      - q: "Wie viele Verben sind in « Tu veux aller au cinéma ? » konjugiert?"
+        options: [ "eins", "zwei" ]
+        answer: 0
+        explain: "Nur das Modalverb wird konjugiert (veux), aller bleibt im Infinitiv – genau wie bei „willst … gehen“."
   - title: « on » = wir
     trivia: "Oft hört man beides zusammen: « Nous, on va au cinéma. » Das nous betont, das on macht den Satz."
     rule: Im Alltag sagt man « on » statt « nous » – mit der Verbform von il / elle.
     examples: [ { fr: On va à la plage ?, de: Gehen wir an den Strand? } ]
+    quiz:
+      - q: "« Nous, on va au cinéma. » – welche Rolle hat « nous »?"
+        options: [ "Es betont nur, das Subjekt ist « on »", "Es ist das Subjekt" ]
+        answer: 0
+        explain: "Das vorangestellte nous wirkt wie „Also wir …“. Die Verbform va zeigt, dass on das eigentliche Subjekt ist."
+      - q: "« On parle français ici. » heißt …"
+        options: [ "Wir sprechen hier Französisch.", "Hier spricht man Französisch.", "beides möglich" ]
+        answer: 2
+        explain: "« on » bedeutet „man“ und „wir“. Welche Bedeutung gemeint ist, entscheidet der Zusammenhang."
 verbs: [ [ faire, present ], [ pouvoir, present ] ]
 vocab:
   - { fr: le week-end, de: das Wochenende }

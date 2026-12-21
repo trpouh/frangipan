@@ -8,6 +8,15 @@ grammar:
     trivia: "In den Wochentagen stecken Himmelskörper: lundi (Lune, Mond), mardi (Mars), mercredi (Merkur), jeudi (Jupiter), vendredi (Venus)."
     rule: "Wochentage und Monate schreibt man klein. Ohne Artikel = dieser eine Tag, mit « le » = jedes Mal. Im Monat: en mai."
     examples: [ { fr: Je viens lundi., de: Ich komme am Montag. }, { fr: Je travaille le lundi., de: Ich arbeite montags. }, { fr: en juillet, de: im Juli } ]
+    quiz:
+      - q: "« Je travaille le lundi. » heißt …"
+        options: [ "Ich arbeite diesen Montag.", "Ich arbeite montags." ]
+        answer: 1
+        explain: "Mit « le » wird der Tag zur Gewohnheit – jeder Montag. Ohne Artikel ist ein einzelner Montag gemeint: Je viens lundi."
+      - q: "Wie schreibt man „im Mai“?"
+        options: [ "en Mai", "en mai", "au mai" ]
+        answer: 1
+        explain: "Monate sind im Französischen gewöhnliche Wörter und werden klein geschrieben. „Im“ + Monat heißt en."
 vocab:
   - { fr: lundi, de: Montag }
   - { fr: mardi, de: Dienstag }

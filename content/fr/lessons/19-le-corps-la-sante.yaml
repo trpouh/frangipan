@@ -8,6 +8,15 @@ grammar:
     trivia: "Falle: « J’ai mal au cœur » heißt nicht, dass das Herz wehtut, sondern „Mir ist übel“."
     rule: „Mir tut … weh“ = j’ai mal + à + Körperteil. Achtung auf die Verschmelzung.
     table: [ [ à la tête, Kopfschmerzen ], [ au ventre, Bauchschmerzen (à + le) ], [ à l'oreille, Ohrenschmerzen ], [ aux dents, Zahnschmerzen (à + les) ] ]
+    quiz:
+      - q: "„Ich habe Bauchschmerzen.“"
+        options: [ "J’ai mal à le ventre.", "Je suis mal au ventre.", "J’ai mal au ventre." ]
+        answer: 2
+        explain: "Schmerzen „hat“ man – also avoir. Und à + le verschmilzt immer zu au."
+      - q: "„Mir tun die Zähne weh.“"
+        options: [ "J’ai mal aux dents.", "J’ai mal à les dents." ]
+        answer: 0
+        explain: "Auch à + les verschmilzt: aux. Den Körperteil nennt man mit Artikel, nicht mit mon / ma."
 vocab:
   - { fr: la tête, de: der Kopf }
   - { fr: le bras, de: der Arm }

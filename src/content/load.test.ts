@@ -1,6 +1,6 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from './load'
 
@@ -49,4 +49,27 @@ describe('loadContent', () => {
     expect(lesson('topic: X', 'topic: [')).toThrow('es/lessons/01-a.yaml')
     expect(() => load({ 'lessons/01-a.yaml': LESSON, 'lessons/02-b.yaml': LESSON })).toThrow('already used by 01-a.yaml')
   })
+  it('reads grammar questions and checks the answer position', () => {
+    const quiz = `grammar:\n  - title: G\n    rule: R\n    quiz:\n      - { q: Wo?, options: [a, b], answer: 1, explain: Weil. }\nunit: U`
+    expect(load({ 'lessons/01-a.yaml': LESSON.replace('unit: U', quiz) }).lessons[0].grammar![0].quiz![0].answer).toBe(1)
+    expect(lesson('unit: U', quiz.replace('answer: 1', 'answer: 2'))).toThrow('grammar 1 quiz 1: answer is the position')
+    expect(lesson('unit: U', quiz.replace(', explain: Weil.', ''))).toThrow('"explain" is missing')
+  })
+  it('needs pinyin for Chinese and does not need a verbs file', () => {
+    const root = mkdtempSync(join(tmpdir(), 'content-'))
+    mkdirSync(join(root, 'zh/lessons'), { recursive: true })
+    const zh = 'id: 1\nunit: U\ntitle: T\ntopic: X\nvocab: [{ zh: 你好, de: hallo, py: nǐ hǎo }]\nphrases: []\nexercises: []\n'
+    writeFileSync(join(root, 'zh/lessons/01-a.yaml'), zh)
+    expect(loadContent(root, 'zh').lessons[0]).toMatchObject({ id: 2001, vocab: [{ fr: '你好', py: 'nǐ hǎo' }] })
+    writeFileSync(join(root, 'zh/lessons/01-a.yaml'), zh.replace(', py: nǐ hǎo', ''))
+    expect(() => loadContent(root, 'zh')).toThrow('"py" is missing')
+  })
+})
+
+describe('course files', () => {
+  for (const lang of ['fr', 'es', 'zh'] as const) {
+    it(`content/${lang} is valid`, () => {
+      expect(loadContent(resolve(import.meta.dirname, '../../content'), lang).lessons.length).toBeGreaterThan(0)
+    })
+  }
 })

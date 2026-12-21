@@ -4,7 +4,7 @@ import { course } from '../course'
 import { lessonById, lessonNo, sentenceOptsFor } from '../data/lessons'
 import { formsOf, pronounFor } from '../data/verbs'
 import { lessonCards } from '../data/cards'
-import type { Exercise, Lesson } from '../data/types'
+import type { Exercise, GrammarQuiz, Lesson } from '../data/types'
 import { shuffle } from '../lib/check'
 import { formatNumber } from '../lib/numbers'
 import { sentenceExercise } from '../lib/sentence'
@@ -137,6 +137,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
               {g.examples?.map((e) => (
                 <div className="g-ex" key={e.fr}>
                   <div className="fr">{e.fr}<SpeakButton text={e.fr} size={30} /></div>
+                  {e.py && <div className="reading">{e.py}</div>}
                   <div className="muted small">{e.de}</div>
                 </div>
               ))}
@@ -146,6 +147,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
                   <span>{g.trivia.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</span>
                 </div>
               )}
+              {g.quiz?.map((q) => <QuizQuestion key={q.q} quiz={q} />)}
             </div>
           ))}
         </div>
@@ -157,6 +159,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
           {lesson.vocab.map((it) => (
             <div className="intro-word" key={it.fr}>
               <div className="fr">{it.fr}<SpeakButton text={it.fr} size={34} /></div>
+              {it.py && <div className="reading" style={{ marginTop: -8 }}>{it.py}</div>}
               <div className="muted" style={{ marginTop: -6 }}>{it.de}</div>
               {it.note && <div className="small faint">{it.note}</div>}
             </div>
@@ -170,6 +173,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
           {lesson.phrases.map((it) => (
             <div className="intro-word" key={it.fr}>
               <div className="fr">{it.fr}<SpeakButton text={it.fr} size={34} /></div>
+              {it.py && <div className="reading" style={{ marginTop: -8 }}>{it.py}</div>}
               <div className="muted" style={{ marginTop: -6 }}>{it.de}</div>
               {it.note && <div className="note" style={{ marginTop: 4 }}><span>{it.note}</span></div>}
             </div>
@@ -196,6 +200,29 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
       <div className="bottom" style={{ paddingTop: 28, position: 'sticky', bottom: 0, background: 'linear-gradient(transparent, #fff 24px)' }}>
         <button className="btn primary" onClick={onStart}>Übungen starten <Arrow /></button>
       </div>
+    </div>
+  )
+}
+
+/** A question about a grammar rule: answered by tapping, explained right away – no score, no card. */
+function QuizQuestion({ quiz }: { quiz: GrammarQuiz }) {
+  const [picked, setPicked] = useState<number | null>(null)
+  const order = useMemo(() => shuffle(quiz.options.map((_, i) => i)), [quiz])
+  return (
+    <div className="g-quiz">
+      <div className="q">{quiz.q}</div>
+      <div className="opts">
+        {order.map((i) => (
+          <button key={i} disabled={picked !== null}
+            className={picked === null ? '' : i === quiz.answer ? 'ok' : i === picked ? 'bad' : ''}
+            onClick={() => setPicked(i)}>
+            {quiz.options[i]}
+          </button>
+        ))}
+      </div>
+      {picked !== null && (
+        <div className="explain"><b>{picked === quiz.answer ? 'Genau. ' : 'Nicht ganz. '}</b>{quiz.explain}</div>
+      )}
     </div>
   )
 }

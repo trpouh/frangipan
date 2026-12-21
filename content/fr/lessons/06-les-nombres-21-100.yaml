@@ -13,6 +13,15 @@ grammar:
       - [ "81", "quatre-vingt-un (kein s, kein et)" ]
       - [ "90", quatre-vingt-dix (4 × 20 + 10) ]
       - [ "99", quatre-vingt-dix-neuf ]
+    quiz:
+      - q: "Wie ist quatre-vingt-dix gebaut?"
+        options: [ "4 × 20 + 10", "4 + 20 + 10", "40 + 20 + 10" ]
+        answer: 0
+        explain: "Ab 70 zählt Französisch in Zwanzigern – ein Rest des alten Zwanzigersystems. 90 ist also „vier Zwanziger und zehn“."
+      - q: "Welche Zahl hat ein « et »?"
+        options: [ "81", "71", "91" ]
+        answer: 1
+        explain: "« et » gibt es nur bei 21, 31 … 71: soixante et onze. Ab 80 nicht mehr: quatre-vingt-un, quatre-vingt-onze."
 numbers: [ 21, 100 ]
 vocab:
   - { fr: le prix, de: der Preis }

@@ -13,6 +13,15 @@ grammar:
       - [ 8:45, neuf heures moins le quart ]
       - [ 12:00 · 0:00, midi · minuit ]
       - [ 20:10, vingt heures dix ]
+    quiz:
+      - q: "8:45 heißt « neuf heures moins le quart » – wörtlich?"
+        options: [ "neun Uhr weniger das Viertel", "acht Uhr dreiviertel", "acht Uhr und drei Viertel" ]
+        answer: 0
+        explain: "Ab der halben Stunde zählt man zur nächsten Stunde und zieht ab – wie im Deutschen „Viertel vor neun“."
+      - q: "Am Bahnhof steht 20:45. Was sagt die Durchsage?"
+        options: [ "vingt heures quarante-cinq", "neuf heures moins le quart du soir" ]
+        answer: 0
+        explain: "Im 24-Stunden-System zählt man einfach die Minuten. quart, demie und moins gehören zur 12-Stunden-Uhr im Alltag."
 vocab:
   - { fr: l'heure, de: die Uhrzeit, deAlt: [ die Stunde, die Uhr ], note: "Feminin: une heure. Bei Uhrzeiten = „Uhr“." }
   - { fr: la minute, de: die Minute }

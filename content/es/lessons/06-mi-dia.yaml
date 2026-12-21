@@ -7,12 +7,30 @@ grammar:
     trivia: "Neue Verben kommen fast immer in die erste Gruppe – chatear (chatten) oder googlear (googeln)."
     rule: "Die Endung des Infinitivs entscheidet. Nimm -ar, -er oder -ir weg und häng die passende Endung an."
     table: [ [ hablar, "hablo, hablas, habla, hablamos, habláis, hablan" ], [ comer, "como, comes, come, comemos, coméis, comen" ], [ vivir, "vivo, vives, vive, vivimos, vivís, viven" ] ]
+    quiz:
+      - q: "Wo unterscheiden sich die Endungen von -er und -ir im Präsens?"
+        options: [ "überall", "nur bei nosotros und vosotros", "nirgends" ]
+        answer: 1
+        explain: "comemos / vivimos, coméis / vivís – sonst sind die Endungen gleich. Wer -er kann, kann -ir fast schon mit."
+      - q: "Wie endet die yo-Form im Präsens?"
+        options: [ "in allen drei Gruppen auf -o", "je nach Gruppe verschieden" ]
+        answer: 0
+        explain: "hablo, como, vivo – das -o für „ich“ ist bei allen regelmäßigen Verben gleich."
   - title: Verneinen mit no
     trivia: "Doppelt verneinen ist im Spanischen richtig – „No como nada“ heißt „Ich esse nichts“."
     rule: "no steht direkt vor dem Verb."
     examples:
       - { es: No trabajo hoy., de: Ich arbeite heute nicht. }
       - { es: No hablo alemán., de: Ich spreche kein Deutsch. }
+    quiz:
+      - q: "„Ich arbeite heute nicht.“"
+        options: [ "Trabajo no hoy.", "Trabajo hoy no.", "No trabajo hoy." ]
+        answer: 2
+        explain: "no steht immer direkt vor dem Verb – nicht danach wie das deutsche „nicht“."
+      - q: "„Ich esse nichts.“"
+        options: [ "No como nada.", "Como nada." ]
+        answer: 0
+        explain: "Steht nada nach dem Verb, braucht es zusätzlich no davor. Die doppelte Verneinung hebt sich nicht auf – sie ist Pflicht."
 verbs: [ [ hablar, present ], [ trabajar, present ], [ comer, present ], [ vivir, present ] ]
 vocab:
   - { es: hoy, de: heute }

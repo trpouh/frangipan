@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Eine Web-App fürs Handy, mit der du auf Deutsch <b>Französisch</b> und <b>Spanisch</b> lernst.<br>
+  Eine Web-App fürs Handy, mit der du auf Deutsch <b>Französisch</b>, <b>Spanisch</b> und <b>Chinesisch</b> lernst.<br>
   Ohne Konto nutzbar. Mit Login auf allen Geräten gleich weit.
 </p>
 
@@ -22,7 +22,8 @@
 
 | | |
 |---|---|
-| **Lektionen** | 20 für Französisch, 6 für Spanisch, mit Wörtern, Phrasen, Grammatik und Übungen |
+| **Lektionen** | 20 für Französisch, 6 für Spanisch, 6 für Chinesisch, mit Wörtern, Phrasen, Grammatik und Übungen |
+| **Grammatik** | vor jeder Lektion die Regeln mit kurzen Fragen zum Satzbau – nur zum Verstehen, ohne Punkte und ohne Karten |
 | **Karten** | Wiederholung in wachsenden Abständen wie bei Anki, zum Tippen **oder** Aufdecken, auch mit eigenen Karten |
 | **Üben** | Hören, Lückentexte, Übersetzen, Verben und Zahlen, für Französisch auch zufällige Sätze |
 | **Fehler** | landen automatisch in einem eigenen Deck und kommen wieder dran |
@@ -79,6 +80,7 @@ content/fr/lessons/01-bonjour.yaml …   Lektionen – die Dateinamen bestimmen 
 content/fr/verbs.yaml                  Konjugationstabellen
 content/fr/everyday.yaml               Alltagssätze für „Sätze“ (nur Französisch)
 content/es/…                           dasselbe für Spanisch
+content/zh/lessons/…                   Chinesisch (keine verbs.yaml – chinesische Verben werden nicht konjugiert)
 ```
 
 Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder Änderung neu. Fehler (fehlende
@@ -88,6 +90,13 @@ Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder �
 - **Wörter und Phrasen**: Der fremdsprachige Text ist zugleich die Karten-ID. Wer ihn ändert, setzt den Fortschritt
   dieser Karte zurück; `de`, `alt`, `deAlt` und `note` sind frei änderbar. Für Französisch prüft das
   `src/lib/course.test.ts` gegen `src/lib/fixtures/fr-card-ids.json`.
+- **Grammatikfragen**: Jede Regel unter `grammar` kann eine `quiz`-Liste haben
+  (`{ q: Frage, options: [ … ], answer: 0, explain: Warum }`, `answer` zählt ab 0). Sie stehen in der Einführung
+  der Lektion, werden sofort erklärt und weder gewertet noch zu Karten.
+- **Chinesisch**: Zu jedem Wort, jeder Phrase, jedem Beispiel und jeder `listen`-/`build`-Übung gehört `py`
+  (Pinyin mit Tonzeichen, Wörter mit Leerzeichen getrennt). Die Wortkacheln sind die Pinyin-Wörter. In Lücken
+  und Übersetzungen nach Chinesisch Zeichen **und** Pinyin als Antwort eintragen. Getippt werden darf Pinyin mit
+  Tonzeichen, mit Tonziffern (`ni3 hao3`) oder Zeichen; ohne Töne gilt es als „fast richtig“.
 - Texte mit Komma, Doppelpunkt, `?` am Anfang oder nur aus Ziffern in Anführungszeichen setzen.
 - Karten entstehen automatisch aus den Lektionen (`src/data/cards.ts`).
 - Im Code (`src/course.ts`) steht nur, was Sprachlogik ist: Zahlwörter, Stimme, Akzenttasten, kurze Texte.

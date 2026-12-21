@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { course } from '../course'
 import { sentenceOptsFor } from '../data/lessons'
+import { hasVerbs } from '../data/cards'
 import { expandForm, formsOf, pronounFor } from '../data/verbs'
 import { everydayExercises, sentenceExercise } from '../lib/sentence'
 import type { Exercise, ExerciseKind } from '../data/types'
@@ -38,6 +39,7 @@ function buildRound(kind: ExerciseKind): Exercise[] {
     return shuffle([...everyday, ...gen])
   }
   if (kind === 'verbs') {
+    if (!hasVerbs(co)) return []
     const pairs = lessons.flatMap((l) => l.verbs ?? [])
     const pool = shuffle(pairs.length ? pairs : co.starterVerbs)
     // without generated sentences the whole round consists of drills (verbs may repeat with another person)
@@ -66,11 +68,11 @@ function buildRound(kind: ExerciseKind): Exercise[] {
   const pool = lessons.flatMap((l) => l.exercises).filter((e) => e.type === kind)
   // phrases from finished lessons make extra listening / translation tasks
   const phrases = lessons.flatMap((l) => l.phrases)
-  if (kind === 'listen') pool.push(...phrases.map((p): Exercise => ({ type: 'listen', fr: p.fr, de: p.de })))
+  if (kind === 'listen') pool.push(...phrases.map((p): Exercise => ({ type: 'listen', fr: p.fr, de: p.de, py: p.py })))
   if (kind === 'translate') {
     pool.push(...phrases.map((p, i): Exercise =>
       i % 2 ? { type: 'translate', dir: 'fr-de', src: p.fr, answers: [p.de, ...(p.deAlt ?? [])] }
-            : { type: 'translate', dir: 'de-fr', src: p.de, answers: [p.fr, ...(p.alt ?? [])], explain: p.note }))
+            : { type: 'translate', dir: 'de-fr', src: p.de, answers: [p.fr, ...(p.py ? [p.py] : []), ...(p.alt ?? [])], explain: p.note }))
   }
   return shuffle(pool).slice(0, ROUND)
 }
@@ -84,7 +86,7 @@ export default function Practice() {
   const [i, setI] = useState(0)
   const [correct, setCorrect] = useState(0)
 
-  if (!TITLES[kind] || (kind === 'satz' && !course().sentences)) return <Navigate to="/" replace />
+  if (!TITLES[kind] || (kind === 'satz' && !course().sentences) || (kind === 'verbs' && !hasVerbs())) return <Navigate to="/" replace />
 
   if (i >= round.length) {
     return (

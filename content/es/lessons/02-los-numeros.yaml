@@ -7,12 +7,30 @@ grammar:
     trivia: Früher schrieb man „diez y seis“ in drei Wörtern. Daraus ist dieciséis geworden – die 10 steckt also vorne drin, anders als bei sechzehn.
     rule: Bis 15 hat jede Zahl ihren eigenen Namen. Ab 16 setzt sie sich aus „dieci-“ und der Einerzahl zusammen.
     table: [ [ 11 · 12 · 13, once · doce · trece ], [ 14 · 15, catorce · quince ], [ 16 · 17, dieciséis · diecisiete ], [ 18 · 19, dieciocho · diecinueve ] ]
+    quiz:
+      - q: "Wie ist dieciocho (18) gebaut?"
+        options: [ "erst die 10, dann die 8", "erst die 8, dann die 10 – wie im Deutschen" ]
+        answer: 0
+        explain: "dieciocho kommt von „diez y ocho“ – „zehn und acht“. Das Deutsche nennt den Einer zuerst."
+      - q: "Warum hat dieciséis einen Akzent?"
+        options: [ "Weil die Betonung auf der letzten Silbe liegt", "Weil seis allein auch einen hat" ]
+        answer: 0
+        explain: "Wörter, die auf -s enden, betont man normalerweise auf der vorletzten Silbe. dieciséis betont das Ende – das muss der Akzent zeigen. seis allein braucht keinen."
   - title: uno, un, una
     trivia: Das ñ in años ist wichtig, denn ano ohne Tilde heißt „After“.
     rule: Vor einem maskulinen Nomen wird uno zu un, vor einem femininen zu una. Das Alter sagt man mit tener.
     examples:
       - { es: Tengo un hermano., de: Ich habe einen Bruder. }
       - { es: Tengo veinte años., de: Ich bin zwanzig Jahre alt. }
+    quiz:
+      - q: "„Ich habe einen Hund.“"
+        options: [ "Tengo uno perro.", "Tengo un perro." ]
+        answer: 1
+        explain: "Vor einem Nomen verliert uno sein -o. uno allein steht nur ohne Nomen: „¿Cuántos? – Uno.“"
+      - q: "„Ich bin zwanzig.“"
+        options: [ "Tengo veinte años.", "Soy veinte años." ]
+        answer: 0
+        explain: "Wie im Französischen „hat“ man sein Alter – also tener, und años gehört dazu."
 numbers: [ 0, 20 ]
 vocab:
   - { es: el número, de: die Zahl, deAlt: [ die Nummer ] }

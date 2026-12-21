@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { course } from '../course'
+import { hasVerbs } from '../data/cards'
 import { ChevronRight, Gaps, Hash, Headphones, Shuffle, Translate, VerbIcon } from './Icons'
 
 /** Card on the home screen that opens the choice of exercises. */
@@ -31,7 +32,7 @@ export default function PracticePicker() {
               <Link to="/ueben/listen" className="tile"><Headphones />Hören</Link>
               <Link to="/ueben/translate" className="tile"><Translate />Übersetzen</Link>
               <Link to="/ueben/cloze" className="tile"><Gaps />Lücken</Link>
-              <Link to="/ueben/verbs" className="tile"><VerbIcon />Verben</Link>
+              {hasVerbs() && <Link to="/ueben/verbs" className="tile"><VerbIcon />Verben</Link>}
               <Link to="/ueben/numbers" className="tile"><Hash />Zahlen</Link>
             </div>
           </div>

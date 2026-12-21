@@ -45,13 +45,40 @@ grammar:
       - [ 1 500, mille cinq cents ]
       - [ 1 000 000, un million ]
       - [ 2 000 000, deux millions ]
+    quiz:
+      - q: "Welche Zahl schreibt man mit einem -s an « cent »?"
+        options: [ "300", "310", "3 000" ]
+        answer: 0
+        explain: "trois cents: cent wird multipliziert und nichts folgt. Bei trois cent dix folgt noch etwas, und 3 000 ist trois mille – mille bleibt immer ohne s."
+      - q: "„zwei Millionen Einwohner“"
+        options: [ "deux millions habitants", "deux millions d’habitants", "deux million d’habitants" ]
+        answer: 1
+        explain: "million ist ein Nomen wie „eine Million“ – also Plural-s und de davor, wie bei un kilo de."
   - title: Jahreszahlen
     trivia: Für Jahre vor 2000 hörst du manchmal auch « dix-neuf cent … ». Das ist nicht falsch, klingt heute aber etwas älter.
     rule: "Jahre liest man als ganze Zahl – nicht „neunzehnhundert“. Im Jahr: en 2026."
     examples: [ { fr: en mille neuf cent quatre-vingt-quinze, de: "1995" }, { fr: en deux mille vingt-six, de: "2026" } ]
+    quiz:
+      - q: "Wie liest man 1995 heute normalerweise?"
+        options: [ "mille neuf cent quatre-vingt-quinze", "dix-neuf cent quatre-vingt-quinze" ]
+        answer: 0
+        explain: "Jahre liest man als ganze Zahl. Die Variante mit dix-neuf cent ist nicht falsch, klingt aber älter."
+      - q: "„im Jahr 2026“"
+        options: [ "à 2026", "en 2026", "dans 2026" ]
+        answer: 1
+        explain: "Für Jahre nimmt man en – genau wie für Monate (en mai)."
   - title: Schreibweise
     trivia: "Abstände gibt es auch vor Satzzeichen: Vor ? ! : und ; steht im Französischen ein Leerzeichen. Ça va ?"
     rule: Tausender trennt man mit einem Leerzeichen (1 500), das Komma ist das Dezimalzeichen (2,50 €).
+    quiz:
+      - q: "Ein Preisschild zeigt « 2,500 kg ». Wie viel ist das?"
+        options: [ "zweieinhalb Kilo", "zweitausendfünfhundert Kilo" ]
+        answer: 0
+        explain: "Wie im Deutschen ist das Komma das Dezimalzeichen. 2 500 würde man mit Leerzeichen schreiben."
+      - q: "Welche Schreibweise ist französisch korrekt?"
+        options: [ "Ça va?", "Ça va ?" ]
+        answer: 1
+        explain: "Vor ? ! : und ; steht im Französischen ein (schmales) Leerzeichen – im Deutschen nicht."
 vocab:
   - { fr: cent, de: hundert }
   - { fr: mille, de: tausend }

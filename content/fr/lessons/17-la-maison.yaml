@@ -8,6 +8,15 @@ grammar:
     trivia: « chez » (bei) kommt vom lateinischen casa, Haus. « Chez moi » heißt also im Kern „in meinem Haus“.
     rule: "Präpositionen des Ortes – « à côté de » und « près de » verschmelzen mit le / les: à côté du lit."
     table: [ [ dans, in ], [ sur, auf ], [ sous, unter ], [ devant, vor ], [ derrière, hinter ], [ à côté de, neben ] ]
+    quiz:
+      - q: "„neben dem Bett“"
+        options: [ "à côté de le lit", "à côté du lit", "à côté le lit" ]
+        answer: 1
+        explain: "Auch wenn de Teil einer längeren Präposition ist, verschmilzt es mit le zu du."
+      - q: "„unter dem Tisch“"
+        options: [ "sous de la table", "sous la table" ]
+        answer: 1
+        explain: "dans, sur, sous, devant und derrière stehen direkt vor dem Artikel. de brauchen nur die zusammengesetzten wie à côté de und près de."
 vocab:
   - { fr: la maison, de: das Haus }
   - { fr: l'appartement, de: die Wohnung }

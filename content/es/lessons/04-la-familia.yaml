@@ -7,12 +7,30 @@ grammar:
     trivia: su ist sehr sparsam – es kann „sein“, „ihr“ und „Ihr“ heißen. Wer gemeint ist, zeigt nur der Zusammenhang.
     rule: "Die Wörter sind für beide Geschlechter gleich. Vor einem Plural kommt ein -s dazu."
     table: [ [ mi hermano · mi hermana, mein Bruder · meine Schwester ], [ tu padre, dein Vater ], [ su madre, seine / ihre Mutter ], [ mis hermanos, meine Geschwister ] ]
+    quiz:
+      - q: "„meine Schwester“"
+        options: [ "mia hermana", "ma hermana", "mi hermana" ]
+        answer: 2
+        explain: "mi ändert sich nicht nach dem Geschlecht – anders als das französische mon / ma. Nur die Zahl zählt: mis hermanas."
+      - q: "„su madre“ kann heißen …"
+        options: [ "seine, ihre oder Ihre Mutter", "nur „seine Mutter“" ]
+        answer: 0
+        explain: "su richtet sich nur nach der Zahl des Besitzes, nicht nach dem Besitzer. Wer gemeint ist, verrät der Zusammenhang."
   - title: Männliche Mehrzahl für alle
     trivia: Für „Geschwister“ und „Eltern“ gibt es kein eigenes Wort – los padres heißt wörtlich „die Väter“.
     rule: "Bei gemischten Gruppen nimmt man die maskuline Form."
     examples:
       - { es: Tengo dos hermanos., de: Ich habe zwei Geschwister. }
       - { es: Mis padres viven en Madrid., de: Meine Eltern wohnen in Madrid. }
+    quiz:
+      - q: "Du hast einen Bruder und eine Schwester. Was sagst du?"
+        options: [ "Tengo dos hermanas.", "Tengo dos hermanos." ]
+        answer: 1
+        explain: "Gemischte Gruppen stehen in der maskulinen Form – hermanos heißt also „Brüder“ oder „Geschwister“."
+      - q: "Was bedeutet los reyes meistens?"
+        options: [ "König und Königin", "die Könige" ]
+        answer: 0
+        explain: "Wie bei los padres (Eltern) steht die männliche Mehrzahl für ein gemischtes Paar – so spricht man vom spanischen Königspaar."
 verbs: [ [ tener, present ] ]
 vocab:
   - { es: la familia, de: die Familie }

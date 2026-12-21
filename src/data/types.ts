@@ -1,6 +1,6 @@
 export type DeckId = 'vocab' | 'phrase' | 'conj' | 'numbers' | 'mistakes'
 
-export type LangId = 'fr' | 'es'
+export type LangId = 'fr' | 'es' | 'zh'
 
 // In all these types `fr` stands for the language being learned, whichever course it is (stored progress
 // and card kinds rely on the name). The YAML files use the real code: `es:`, `dir: de-es` …
@@ -12,17 +12,20 @@ export interface Item {
   alt?: string[]
   deAlt?: string[]
   note?: string
+  /** pronunciation for scripts that need it (Chinese: pinyin with tone marks); also accepted as an answer */
+  py?: string
 }
 
 export type TenseId = 'present' | 'passe' | 'futur'
 
 export type Exercise =
-  | { type: 'listen'; fr: string; de: string; distract?: string[] }
+  /** `py` (Chinese): the word tiles are pinyin words, the characters have no spaces */
+  | { type: 'listen'; fr: string; de: string; py?: string; distract?: string[] }
   /** text uses ___ for each gap; answers[i] lists accepted words for gap i */
   | { type: 'cloze'; text: string; answers: string[][]; de: string; hint?: string; explain?: string }
   | { type: 'translate'; dir: 'fr-de' | 'de-fr'; src: string; answers: string[]; explain?: string }
   /** build the French sentence for a German one from word tiles (or type it) */
-  | { type: 'build'; de: string; fr: string; alt?: string[]; distract?: string[]; explain?: string }
+  | { type: 'build'; de: string; fr: string; py?: string; alt?: string[]; distract?: string[]; explain?: string }
   | { type: 'choose'; prompt: string; options: string[]; answer: number; explain?: string; speak?: string }
   /** hear a number and type it as digits */
   | { type: 'number'; min: number; max: number }
@@ -41,7 +44,17 @@ export interface GrammarNote {
   trivia?: string
   /** optional table, e.g. endings or articles: [left, right] */
   table?: [string, string][]
-  examples?: { fr: string; de: string }[]
+  examples?: { fr: string; de: string; py?: string }[]
+  /** questions about the rule in the lesson intro – only explained, never scored or turned into cards */
+  quiz?: GrammarQuiz[]
+}
+
+export interface GrammarQuiz {
+  q: string
+  options: string[]
+  /** position of the right option, counted from 0 */
+  answer: number
+  explain: string
 }
 
 export interface Lesson {
@@ -76,6 +89,10 @@ export interface CardDef {
   /** French text for speech output */
   speak?: string
   note?: string
+  /** shown on the front as a tag, e.g. „être · Présent“ for a gap sentence from a verb drill */
+  hint?: string
+  /** pronunciation shown with the learned-language text (Chinese: pinyin) */
+  reading?: string
   lesson?: number
   /** for conjugation cards */
   conj?: { verb: string; meaning: string; tense: TenseId; person: number }

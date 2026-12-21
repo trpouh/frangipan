@@ -8,9 +8,27 @@ grammar:
     rule: Bei unbestimmten Mengen („etwas Brot“) braucht Französisch einen Artikel – Deutsch nicht. Nach einer Verneinung steht nur « de ».
     table: [ [ maskulin, du pain ], [ feminin, de la confiture ], [ vor Vokal, de l'eau ], [ Plural, des croissants ], [ verneint, pas de sucre ] ]
     examples: [ { fr: Je prends du café., de: Ich nehme Kaffee. }, { fr: Je ne prends pas de sucre., de: Ich nehme keinen Zucker. } ]
+    quiz:
+      - q: "„Ich trinke Wasser.“"
+        options: [ "Je bois eau.", "Je bois de l’eau.", "Je bois l’eau." ]
+        answer: 1
+        explain: "Für eine unbestimmte Menge braucht Französisch den Teilungsartikel – Deutsch lässt ihn weg. « l’eau » wäre ein bestimmtes Wasser."
+      - q: "„Ich nehme keinen Zucker.“"
+        options: [ "Je ne prends pas du sucre.", "Je ne prends pas de sucre." ]
+        answer: 1
+        explain: "Nach der Verneinung gibt es keine Menge mehr – vom Teilungsartikel bleibt nur de."
   - title: Höflich bestellen
     trivia: "Ein Café in Nizza wurde 2013 mit Preisen nach Höflichkeit bekannt: « Un café » kostete 7 €, « Bonjour, un café, s’il vous plaît » nur 1,40 €."
     rule: "« Je veux » klingt fordernd. Besser: « Je voudrais … » (ich hätte gern) oder « Je prends … »."
+    quiz:
+      - q: "Was für eine Form ist « je voudrais »?"
+        options: [ "Präsens von vouloir", "Konditional („ich würde wollen“)", "Vergangenheit" ]
+        answer: 1
+        explain: "voudrais ist der Konditional, wie das deutsche „ich möchte / hätte gern“. Die Möglichkeitsform macht aus der Forderung eine Bitte."
+      - q: "Welche Bestellung kommt in Frankreich am besten an?"
+        options: [ "Je veux un café.", "Un café !", "Bonjour, je voudrais un café, s’il vous plaît." ]
+        answer: 2
+        explain: "Zuerst kommt das « Bonjour » – ohne Gruß wirkt jede Bestellung schroff, egal wie höflich das Verb ist."
 verbs: [ [ vouloir, present ], [ prendre, present ] ]
 vocab:
   - { fr: le café, de: der Kaffee, deAlt: [ das Café ] }

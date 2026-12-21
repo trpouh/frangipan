@@ -1,0 +1,55 @@
+id: 2
+unit: 第一步 – Erste Schritte
+title: 数字
+topic: Zahlen von 0 bis 20
+grammar:
+  - title: Zahlen bauen wie Lego
+    trivia: "Die chinesische Handzahl: Für 6 bis 10 gibt es eigene Gesten mit einer Hand – 10 ist zum Beispiel ein Kreuz aus zwei Zeigefingern, wie das Zeichen 十."
+    rule: "Mit 零 bis 十 kannst du alles bis 99 bauen: 十 + 一 = 十一 (11), 二 × 十 = 二十 (20). Steht die kleine Zahl vorne, wird multipliziert, steht sie hinten, wird addiert."
+    table: [ [ "0 · 1 · 2 · 3 · 4 · 5", "零 líng · 一 yī · 二 èr · 三 sān · 四 sì · 五 wǔ" ], [ "6 · 7 · 8 · 9 · 10", "六 liù · 七 qī · 八 bā · 九 jiǔ · 十 shí" ], [ "11 · 12 · 15", "十一 shíyī · 十二 shí'èr · 十五 shíwǔ" ], [ "20", "二十 èrshí" ] ]
+    quiz:
+      - q: Was bedeutet 十八？
+        options: [ "80", "18", "108" ]
+        answer: 1
+        explain: "十 vorne, 八 hinten: 10 + 8. 八十 wäre 8 × 10 = 80."
+      - q: Warum gilt die 4 in China als Unglückszahl?
+        options: [ "四 sì klingt wie 死 sǐ (sterben)", Sie ist das Zeichen für Regen, Sie ist schwer zu schreiben ]
+        answer: 0
+        explain: "Deshalb fehlt in manchen Häusern der 4. Stock. Die 8 (bā) dagegen klingt wie 发 fā (reich werden) und ist sehr beliebt."
+  - title: 两 oder 二?
+    trivia: "In Telefonnummern sagt man für 1 oft yāo statt yī – so verwechselt man es nicht mit qī (7)."
+    rule: "Beim Zählen sagt man 二 èr. Vor einem Zählwort (zwei Stück, zwei Jahre …) nimmt man 两 liǎng. Das Alter braucht kein „sein“: 我二十岁."
+    examples:
+      - { zh: 我有两个妹妹。, py: Wǒ yǒu liǎng ge mèimei., de: Ich habe zwei jüngere Schwestern. }
+      - { zh: 我二十岁。, py: Wǒ èrshí suì., de: Ich bin zwanzig Jahre alt. }
+    quiz:
+      - q: "„Zwei Bücher“ heißt …"
+        options: [ 二本书, 两本书 ]
+        answer: 1
+        explain: "Vor einem Zählwort (本 für Bücher) steht 两. 二 nimmt man beim Zählen, in Zahlen wie 十二 und bei Nummern."
+numbers: [ 0, 20 ]
+vocab:
+  - { zh: 数字, py: shùzì, de: die Zahl, deAlt: [ die Ziffer, Zahl ] }
+  - { zh: 两, py: liǎng, de: zwei (vor Zählwörtern), deAlt: [ zwei ] }
+  - { zh: 几, py: jǐ, de: wie viele, deAlt: [ wie viel ], note: Für kleine Zahlen bis etwa zehn. }
+  - { zh: 多少, py: duōshao, de: wie viel, deAlt: [ wie viele ], note: Für alle Mengen. }
+  - { zh: 岁, py: suì, de: Jahre (alt), deAlt: [ Jahre, Lebensjahr ] }
+  - { zh: 电话, py: diànhuà, de: das Telefon, deAlt: [ Telefon, der Anruf ] }
+  - { zh: 号码, py: hàomǎ, de: die Nummer, deAlt: [ Nummer ] }
+  - { zh: 零, py: líng, de: "null" }
+phrases:
+  - { zh: 你多大？, py: Nǐ duō dà?, de: Wie alt bist du?, note: "Wörtlich „Du wie groß?“. Kinder fragt man 你几岁？" }
+  - { zh: 我二十岁。, py: Wǒ èrshí suì., de: Ich bin zwanzig Jahre alt., deAlt: [ Ich bin 20 Jahre alt., Ich bin zwanzig., Ich bin 20. ] }
+  - { zh: 你几岁？, py: Nǐ jǐ suì?, de: Wie alt bist du? (zu Kindern), deAlt: [ Wie alt bist du? ] }
+  - { zh: 你的电话号码是多少？, py: Nǐ de diànhuà hàomǎ shì duōshao?, de: Wie ist deine Telefonnummer?, deAlt: [ Was ist deine Telefonnummer? ] }
+exercises:
+  - { type: number, min: 0, max: 10 }
+  - { type: choose, prompt: Welche Zahl ist 十四？, options: [ "4", "14", "40" ], answer: 1, speak: 十四 }
+  - { type: number, min: 0, max: 20 }
+  - { type: cloze, text: 我十五___。, answers: [ [ 岁, suì ] ], de: Ich bin 15 Jahre alt., explain: "Kein 是 nötig – das Alter folgt direkt auf das Subjekt." }
+  - { type: choose, prompt: Wie schreibt man 20?, options: [ 十二, 二十, 两十 ], answer: 1, explain: "2 × 10 = 二十. 十二 ist 10 + 2 = 12." }
+  - { type: number, min: 11, max: 20 }
+  - { type: translate, dir: de-zh, src: Wie alt bist du?, answers: [ 你多大？, Nǐ duō dà?, 你几岁？, Nǐ jǐ suì? ] }
+  - { type: build, de: Ich bin achtzehn Jahre alt., zh: 我十八岁。, py: Wǒ shíbā suì., distract: [ shì, bāshí ], explain: "Beim Alter fällt 是 weg." }
+  - { type: listen, zh: 你的电话号码是多少？, py: Nǐ de diànhuà hàomǎ shì duōshao?, de: Wie ist deine Telefonnummer?, distract: [ jǐ, suì ] }
+  - { type: number, min: 0, max: 20 }

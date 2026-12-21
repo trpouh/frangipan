@@ -9,12 +9,15 @@ import type { CourseContent, Everyday, Exercise, LangId, Lesson, TenseId, Verb }
 type Obj = Record<string, unknown>
 
 /** Lesson ids of every language share one progress record, so each language gets its own range. */
-const ID_OFFSET: Record<LangId, number> = { fr: 0, es: 1000 }
-const TENSES: Record<LangId, TenseId[]> = { fr: ['present', 'passe', 'futur'], es: ['present'] }
+const ID_OFFSET: Record<LangId, number> = { fr: 0, es: 1000, zh: 2000 }
+const TENSES: Record<LangId, TenseId[]> = { fr: ['present', 'passe', 'futur'], es: ['present'], zh: [] }
 const EXERCISES: Record<LangId, string[]> = {
   fr: ['listen', 'cloze', 'translate', 'build', 'choose', 'number', 'price', 'time'],
   es: ['listen', 'cloze', 'translate', 'build', 'choose', 'number', 'price'],
+  zh: ['listen', 'cloze', 'translate', 'build', 'choose', 'number', 'price'],
 }
+/** Languages whose text needs a reading (`py`) next to it – it is also what the word tiles are made of. */
+const READING: Partial<Record<LangId, boolean>> = { zh: true }
 
 class Checker {
   constructor(private lang: LangId, private file: string) {}
@@ -54,9 +57,11 @@ class Checker {
   native(o: Obj): Obj {
     return Object.fromEntries(Object.entries(o).map(([k, v]) => [k === this.lang ? 'fr' : k, v]))
   }
+  /** `py` is required for languages with a reading and not allowed otherwise */
+  reading = (): string[] => (READING[this.lang] ? ['py'] : [])
   item(v: unknown, at: string) {
-    const o = this.obj(v, at, [this.lang, 'de'], ['alt', 'deAlt', 'note'])
-    this.texts(o, [this.lang, 'de', 'note'], at)
+    const o = this.obj(v, at, [this.lang, 'de', ...this.reading()], ['alt', 'deAlt', 'note'])
+    this.texts(o, [this.lang, 'de', 'note', 'py'], at)
     for (const k of ['alt', 'deAlt']) if (o[k] !== undefined) this.strs(o[k], `${at} ${k}`)
     return this.native(o)
   }
@@ -69,8 +74,8 @@ function checkExercise(c: Checker, lang: LangId, v: unknown, at: string): Exerci
   switch (type) {
     case 'listen':
     case 'build': {
-      const o = c.obj(v, where, ['type', lang, 'de'], type === 'build' ? ['alt', 'distract', 'explain'] : ['distract'])
-      c.texts(o, [lang, 'de', 'explain'], where)
+      const o = c.obj(v, where, ['type', lang, 'de', ...c.reading()], type === 'build' ? ['alt', 'distract', 'explain'] : ['distract'])
+      c.texts(o, [lang, 'de', 'explain', 'py'], where)
       for (const k of ['alt', 'distract']) if (o[k] !== undefined) c.strs(o[k], `${where} ${k}`)
       return c.native(o) as Exercise
     }
@@ -133,15 +138,21 @@ function checkLesson(c: Checker, lang: LangId, raw: unknown, verbs: Record<strin
   }
   if (o.grammar !== undefined) {
     out.grammar = c.list(o.grammar, 'grammar', (x, a) => {
-      const g = c.obj(x, a, ['title', 'rule'], ['trivia', 'table', 'examples'])
+      const g = c.obj(x, a, ['title', 'rule'], ['trivia', 'table', 'examples', 'quiz'])
       c.texts(g, ['title', 'rule', 'trivia'], a)
       if (g.table !== undefined) c.list(g.table, `${a} table`, (r, ra) => {
         if (c.strs(r, ra).length !== 2) c.fail(ra, 'needs exactly two columns')
       })
+      if (g.quiz !== undefined) c.list(g.quiz, `${a} quiz`, (q, qa) => {
+        const o = c.obj(q, qa, ['q', 'options', 'answer', 'explain'])
+        c.texts(o, ['q', 'explain'], qa)
+        const options = c.strs(o.options, `${qa} options`, 2)
+        if (c.int(o.answer, `${qa} answer`) >= options.length) c.fail(qa, 'answer is the position of the right option, counted from 0')
+      }, 1)
       if (g.examples === undefined) return g
       return { ...g, examples: c.list(g.examples, `${a} examples`, (e, ea) => {
-        const ex = c.obj(e, ea, [lang, 'de'])
-        c.texts(ex, [lang, 'de'], ea)
+        const ex = c.obj(e, ea, [lang, 'de', ...c.reading()])
+        c.texts(ex, [lang, 'de', 'py'], ea)
         return c.native(ex)
       }) }
     })
@@ -161,7 +172,8 @@ export function loadContent(root: string, lang: LangId): CourseContent {
   }
 
   const vc = new Checker(lang, `${lang}/verbs.yaml`)
-  const verbs = read('verbs.yaml') as Record<string, Verb>
+  // languages without conjugation (Chinese) have no verbs.yaml
+  const verbs = (existsSync(join(dir, 'verbs.yaml')) ? read('verbs.yaml') ?? {} : {}) as Record<string, Verb>
   for (const [key, v] of Object.entries(verbs)) {
     const o = vc.obj(v, key, ['inf', 'de', 'present'], lang === 'fr' ? ['passe', 'note'] : ['note'])
     vc.texts(o, ['inf', 'de', 'note'], key)

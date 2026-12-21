@@ -20,7 +20,7 @@ export interface AppState {
   days: Record<string, { reviews: number; fresh: number; ex: number }>
   streak: { last: string; count: number }
   settings: {
-    mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null; voiceEs?: string | null
+    mode: CardMode; newPerDay: number; slowAudio: boolean; voice: string | null; voiceEs?: string | null; voiceZh?: string | null
     /** include the numbers deck in the daily review (off by default) */
     numbers?: boolean
   }
@@ -216,9 +216,14 @@ export function addCustom(item: Item, deck: 'vocab' | 'phrase') {
   set((s) => introduce({ ...s, custom: [...s.custom, ...cards] }, cards))
 }
 
+/** A mistake card from a cloze exercise: the front alone does not say what is asked. */
+export const isGap = (card: Pick<CardDef, 'prompt'>) => card.prompt.includes('___')
+
 /** Store a mistake from an exercise as a card in the "Aus Fehlern" deck. */
 export function addMistake(card: Omit<CardDef, 'id' | 'deck'>) {
-  const id = `${cardPrefix(course().id)}m:${card.kind}:${card.prompt.toLowerCase().replace(/\s+/g, '-').slice(0, 60)}`
+  // a gap sentence like „Vous ___“ only becomes unique together with what it asks for (verb, tense)
+  const key = isGap(card) ? `${card.prompt} ${card.hint ?? card.note ?? ''}` : card.prompt
+  const id = `${cardPrefix(course().id)}m:${card.kind}:${key.toLowerCase().replace(/\s+/g, '-').slice(0, 60)}`
   set((s) => {
     if (s.custom.some((c) => c.id === id)) {
       // already collected – just make it due again
@@ -244,18 +249,18 @@ export function updateSettings(p: Partial<AppState['settings']>) {
 
 /** chosen voice of the active course (null = automatic) */
 export function voiceOf(s: AppState) {
-  return (course().id === 'es' ? s.settings.voiceEs : s.settings.voice) ?? null
+  return ({ fr: s.settings.voice, es: s.settings.voiceEs, zh: s.settings.voiceZh }[course().id]) ?? null
 }
 
 export function setVoice(name: string | null) {
-  updateSettings(course().id === 'es' ? { voiceEs: name } : { voice: name })
+  updateSettings({ fr: { voice: name }, es: { voiceEs: name }, zh: { voiceZh: name } }[course().id])
   applyVoice()
 }
 
 /** Which course the stored progress belongs to – for devices that never chose one. */
 export function inferLang(s: AppState): LangId | null {
   const langs = new Set([...Object.keys(s.srs).map(langOfCard), ...Object.keys(s.lessons).map((id) => langOfLesson(+id))])
-  return langs.has('fr') ? 'fr' : langs.has('es') ? 'es' : null
+  return (['fr', 'es', 'zh'] as const).find((l) => langs.has(l)) ?? null
 }
 
 export function exportData() {

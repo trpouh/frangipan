@@ -14,10 +14,24 @@ grammar:
       - [ nous allons partir, wir werden abfahren ]
       - [ vous allez partir, ihr werdet abfahren ]
       - [ ils / elles vont partir, sie werden abfahren ]
+    quiz:
+      - q: "„Ich werde morgen arbeiten.“"
+        options: [ "Je vais travailler demain.", "Je travaille aller demain.", "Je vais demain travailler." ]
+        answer: 0
+        explain: "Wie bei den Modalverben: aller wird konjugiert, der Infinitiv folgt direkt dahinter. Kein Verb wandert ans Ende."
+      - q: "Geht « Je vais aller à Paris » ?"
+        options: [ "Ja, ganz normal", "Nein, doppeltes aller ist falsch" ]
+        answer: 0
+        explain: "Das erste aller ist das Hilfsverb („werden“), das zweite das Vollverb („fahren“): „Ich werde nach Paris fahren.“"
   - title: Verneinung
     trivia: « Ça va pas, non ? » ist keine Frage nach dem Befinden, sondern heißt „Spinnst du?“.
     rule: ne … pas umschließt aller, der Infinitiv bleibt dahinter.
     examples: [ { fr: Je ne vais pas travailler demain., de: Ich werde morgen nicht arbeiten. } ]
+    quiz:
+      - q: "„Ich werde nicht abfahren.“"
+        options: [ "Je ne vais partir pas.", "Je ne vais pas partir." ]
+        answer: 1
+        explain: "ne … pas umschließt das konjugierte Verb – hier also vais. Der Infinitiv bleibt dahinter."
 vocab:
   - { fr: la semaine prochaine, de: nächste Woche }
   - { fr: l'année prochaine, de: nächstes Jahr }

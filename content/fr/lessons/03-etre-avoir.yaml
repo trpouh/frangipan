@@ -7,10 +7,28 @@ grammar:
     trivia: « on » kommt vom lateinischen homo (Mensch) – genau wie das deutsche „man“ von „Mann“ kommt.
     rule: « on » ist im Alltag das normale Wort für „wir“ – mit der Verbform von il/elle.
     table: [ [ je (j’), ich ], [ tu, du ], [ il / elle / on, er / sie / man (= wir) ], [ nous, wir ], [ vous, ihr / Sie ], [ ils / elles, sie (Plural) ] ]
+    quiz:
+      - q: "Welches Pronomen benutzt man im Alltag meist für „wir“?"
+        options: [ "nous", "on", "vous" ]
+        answer: 1
+        explain: "« on » ist im Gespräch das normale „wir“. « nous » klingt korrekter und steht eher in Texten."
+      - q: "Welche Verbform passt zu « on »?"
+        options: [ "on allons", "on vont", "on va" ]
+        answer: 2
+        explain: "Grammatisch ist « on » 3. Person Singular, wie das deutsche „man“ – auch wenn es „wir“ bedeutet."
   - title: "Artikel: un, une, le, la"
     trivia: "Sonne und Mond sind vertauscht: le soleil ist maskulin, la lune feminin."
     rule: Jedes Nomen ist maskulin oder feminin – lern den Artikel immer mit! Vor Vokal oder stummem h wird le / la zu l’.
     table: [ [ maskulin, un chien · le chien ], [ feminin, une sœur · la sœur ], [ vor Vokal, l'ami · l'heure ], [ Plural, des chats · les chats ] ]
+    quiz:
+      - q: "Warum heißt es « l’ami » und nicht « le ami »?"
+        options: [ "Weil ami feminin ist", "Weil sonst zwei Vokale aufeinanderstoßen", "Weil es Plural ist" ]
+        answer: 1
+        explain: "Vor Vokal oder stummem h fällt der Vokal von le / la weg – so fließt die Aussprache. Das Geschlecht sieht man dann nicht mehr, darum le / la gleich mitlernen."
+      - q: "le soleil, la lune – wie ist es im Deutschen?"
+        options: [ "genauso", "genau umgekehrt" ]
+        answer: 1
+        explain: "Die Sonne ist feminin, der Mond maskulin. Das Geschlecht eines Nomens ist Konvention, keine Logik – darum den Artikel immer mitlernen."
   - title: être oder avoir?
     trivia: "« être » ist aus zwei lateinischen Verben zusammengewachsen: esse (sein) und stare (stehen). Darum sehen suis, est und été so verschieden aus."
     rule: Wie im Deutschen – aber Alter, Hunger, Durst und Angst gehen mit avoir.
@@ -18,6 +36,15 @@ grammar:
       - { fr: J'ai faim., de: Ich habe Hunger. }
       - { fr: Il a vingt ans., de: Er ist zwanzig. }
       - { fr: Nous sommes français., de: Wir sind Franzosen. }
+    quiz:
+      - q: "„Ich habe Hunger“ heißt …"
+        options: [ "J’ai faim.", "Je suis faim." ]
+        answer: 0
+        explain: "faim ist ein Nomen („Hunger“), kein Adjektiv – und ein Nomen „hat“ man. Genauso: j’ai soif, j’ai peur."
+      - q: "„Mir ist kalt“ heißt …"
+        options: [ "J’ai froid.", "Je suis froid." ]
+        answer: 0
+        explain: "Auch Kälte und Wärme „hat“ man: j’ai froid, j’ai chaud. « Je suis froid » würde eher heißen, dass du ein kalter, gefühlloser Mensch bist."
 verbs: [ [ être, present ], [ avoir, present ] ]
 vocab:
   - { fr: content, de: froh, deAlt: [ zufrieden ] }

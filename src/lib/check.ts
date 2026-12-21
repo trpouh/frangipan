@@ -4,11 +4,32 @@ export type Verdict = 'correct' | 'accent' | 'typo' | 'wrong'
 
 const APOS = /[’‘`´]/g
 
+const CJK = /[\u3400-\u9fff]/
+
 export function normalize(s: string, keepAccents = true) {
-  let t = s.toLowerCase().replace(APOS, "'").replace(/[«»"“”„.,!?;:¿¡()…–—-]/g, ' ')
+  let t = pinyinMarks(s.normalize('NFC').toLowerCase()).replace(APOS, "'").replace(/[«»"“”„.,!?;:¿¡()…–—\-。，？！、：；“”（）]/g, ' ')
   t = t.replace(/\s+/g, ' ').replace(/\s*'\s*/g, "'").trim()
+  // Chinese characters are written without spaces
+  if (CJK.test(t)) t = t.replace(/ (?=[\u3400-\u9fff])|(?<=[\u3400-\u9fff]) /g, '')
   if (!keepAccents) t = stripAccents(t)
   return t
+}
+
+const TONES: Record<string, string> = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' }
+
+/** Pinyin typed with tone numbers → tone marks: ni3 hao3 → nǐ hǎo, nv3 → nǚ (5 = neutral tone) */
+export function pinyinMarks(s: string) {
+  return s.replace(/([a-zü:]+?)([1-5])(?![0-9])/gi, (all, syl: string, tone: string) => {
+    let w = syl.replace(/v|u:/gi, 'ü')
+    if (!/[aeiouü]/i.test(w)) return all
+    if (tone === '5') return w
+    const lower = w.toLowerCase()
+    // a or e takes the mark, in „ou“ the o, otherwise the last vowel
+    const at = lower.search(/[ae]/) >= 0 ? lower.search(/[ae]/) : lower.includes('ou') ? lower.indexOf('o') : Math.max(...[...'iouü'].map((v) => lower.lastIndexOf(v)))
+    const mark = TONES[lower[at]][+tone - 1]
+    w = w.slice(0, at) + (w[at] === lower[at] ? mark : mark.toUpperCase()) + w.slice(at + 1)
+    return w
+  })
 }
 
 export function stripAccents(s: string) {
@@ -36,10 +57,12 @@ export function check(input: string, solutions: string[]): { verdict: Verdict; b
   if (!inp) return { verdict: 'wrong', best: solutions[0] }
   let best = solutions[0]
   let bestDist = Infinity
+  // Chinese: pinyin may be typed with or without spaces between syllables
+  const squash = solutions.some((x) => CJK.test(x)) ? (x: string) => x.replace(/ /g, '') : (x: string) => x
   for (const sol of solutions) {
     const s = normalize(sol)
-    if (inp === s) return { verdict: 'correct', best: sol }
-    if (normalize(input, false) === normalize(sol, false)) return { verdict: 'accent', best: sol }
+    if (squash(inp) === squash(s)) return { verdict: 'correct', best: sol }
+    if (squash(normalize(input, false)) === squash(normalize(sol, false))) return { verdict: 'accent', best: sol }
     const d = levenshtein(inp, s)
     if (d < bestDist) {
       bestDist = d
