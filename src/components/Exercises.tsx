@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Exercise, LangId } from '../data/types'
 import { course } from '../course'
-import { check, shuffle, tokenize, type Verdict } from '../lib/check'
+import { check, parseAnswer, shuffle, tokenize, type Verdict } from '../lib/check'
 import { formatNumber, formatPrice } from '../lib/numbers'
 import { countAnswer, resetCombo } from '../lib/combo'
 import { speak } from '../lib/speech'
@@ -496,7 +496,7 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
         <Heading eyebrow={task.eyebrow} title={task.title} />
         <Player text={task.say} />
         {ok === null ? (
-          <TypeInput value={val} onChange={setVal} onSubmit={submit} numeric placeholder={task.ph} />
+          <TypeInput value={val} onChange={setVal} onSubmit={submit} numeric keys={ex.type === 'time' ? [':'] : undefined} placeholder={task.ph} />
         ) : revealed ? null : (
           <div className={`typed ${ok ? 'ok' : 'bad'}`}>
             <span>{val}</span>
@@ -514,17 +514,3 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
     </>
   )
 }
-
-function parseAnswer(type: 'number' | 'price' | 'time', v: string) {
-  const s = v.trim().replace(/€|euros?|uhr|h$/gi, '').trim()
-  if (type === 'number') return String(parseInt(s.replace(/\D/g, ''), 10))
-  if (type === 'price') {
-    const m = s.replace(/\s/g, '').match(/^(\d+)(?:[.,](\d{1,2}))?$/)
-    if (!m) return ''
-    return String(parseInt(m[1], 10) * 100 + (m[2] ? parseInt(m[2].padEnd(2, '0'), 10) : 0))
-  }
-  const m = s.match(/^(\d{1,2})(?:[:.h ](\d{1,2}))?$/)
-  if (!m) return ''
-  return `${parseInt(m[1], 10)}:${String(m[2] ? parseInt(m[2], 10) : 0).padStart(2, '0')}`
-}
-

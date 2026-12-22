@@ -44,7 +44,7 @@ export function SpeakButton({ text, size = 40, auto }: { text: string; size?: nu
 }
 
 export function TypeInput({
-  value, onChange, onSubmit, placeholder = 'Antwort tippen …', numeric, autoFocus = true, accents = true, actions,
+  value, onChange, onSubmit, placeholder = 'Antwort tippen …', numeric, autoFocus = true, accents = true, keys, actions,
 }: {
   value: string
   onChange: (v: string) => void
@@ -53,6 +53,8 @@ export function TypeInput({
   numeric?: boolean
   autoFocus?: boolean
   accents?: boolean
+  /** extra keys below the input; default: the course's accents, none for numeric input */
+  keys?: string[]
   /** buttons shown directly below the input, above the accent keys */
   actions?: ReactNode
 }) {
@@ -60,6 +62,7 @@ export function TypeInput({
   useEffect(() => {
     if (autoFocus) ref.current?.focus()
   }, [autoFocus])
+  const extraKeys = keys ?? (accents && !numeric ? course().accents : [])
   const insert = (ch: string) => {
     const el = ref.current
     if (!el) return onChange(value + ch)
@@ -94,9 +97,9 @@ export function TypeInput({
         />
       </div>
       {actions}
-      {accents && !numeric && (
+      {extraKeys.length > 0 && (
         <div className="accents">
-          {course().accents.map((a) => (
+          {extraKeys.map((a) => (
             <button key={a} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(a)}>
               {a}
             </button>

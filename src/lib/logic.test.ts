@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { check, diff, markTyped, normalize, pinyinMarks } from './check'
+import { check, diff, markTyped, normalize, parseAnswer, pinyinMarks } from './check'
 import { chineseNumber, chinesePriceChars, chineseSolutions } from './numbers.zh'
 import { frenchNumber, frenchPrice, numberSolutions } from './numbers'
 import { newState, schedule } from './srs'
@@ -14,6 +14,13 @@ describe('numbers', () => {
   ])('%i → %s', (n, w) => expect(frenchNumber(n)).toBe(w))
   it('accepts hyphenated spelling', () => expect(numberSolutions(21)).toContain('vingt-et-un'))
   it('prices', () => expect(frenchPrice(750)).toBe('sept euros cinquante'))
+})
+
+describe('typed times', () => {
+  it.each([
+    ['8:15', '8:15'], ['8.15', '8:15'], ['8h15', '8:15'], ['8 Uhr', '8:00'], ['8', '8:00'],
+    ['8,15', '8:15'], ['815', '8:15'], ['0815', '8:15'], ['1430', '14:30'], ['14305', ''],
+  ])('%s → %s', (typed, time) => expect(parseAnswer('time', typed)).toBe(time))
 })
 
 describe('check', () => {

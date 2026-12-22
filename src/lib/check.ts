@@ -168,3 +168,18 @@ export function tokenize(s: string) {
   }
   return out
 }
+
+/** Bring a typed number, price or time into the form the exercise expects. */
+export function parseAnswer(type: 'number' | 'price' | 'time', v: string) {
+  const s = v.trim().replace(/€|euros?|uhr|h$/gi, '').trim()
+  if (type === 'number') return String(parseInt(s.replace(/\D/g, ''), 10))
+  if (type === 'price') {
+    const m = s.replace(/\s/g, '').match(/^(\d+)(?:[.,](\d{1,2}))?$/)
+    if (!m) return ''
+    return String(parseInt(m[1], 10) * 100 + (m[2] ? parseInt(m[2].padEnd(2, '0'), 10) : 0))
+  }
+  // phone number pads have no colon: accept a comma or just the digits (815, 1430)
+  const m = s.match(/^(\d{1,2})(?:[:.,h ](\d{1,2}))?$/) ?? s.match(/^(\d{1,2})(\d{2})$/)
+  if (!m) return ''
+  return `${parseInt(m[1], 10)}:${String(m[2] ? parseInt(m[2], 10) : 0).padStart(2, '0')}`
+}
