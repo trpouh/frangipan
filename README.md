@@ -22,7 +22,7 @@
 
 | | |
 |---|---|
-| **Lektionen** | 20 für Französisch, 6 für Spanisch, 6 für Chinesisch, mit Wörtern, Phrasen, Grammatik und Übungen |
+| **Lektionen** | 20 für Französisch, 6 für Spanisch, 11 für Chinesisch, mit Wörtern, Phrasen, Grammatik und Übungen |
 | **Grammatik** | vor jeder Lektion die Regeln mit kurzen Fragen zum Satzbau – nur zum Verstehen, ohne Punkte und ohne Karten |
 | **Karten** | Wiederholung in wachsenden Abständen wie bei Anki, zum Tippen **oder** Aufdecken, auch mit eigenen Karten |
 | **Üben** | Hören, Lückentexte, Übersetzen, Verben und Zahlen, für Französisch auch zufällige Sätze |
@@ -81,6 +81,7 @@ content/fr/verbs.yaml                  Konjugationstabellen
 content/fr/everyday.yaml               Alltagssätze für „Sätze“ (nur Französisch)
 content/es/…                           dasselbe für Spanisch
 content/zh/lessons/…                   Chinesisch (keine verbs.yaml – chinesische Verben werden nicht konjugiert)
+content/zh/readings.yaml               Pinyin für Wörter, die in keiner Wortliste stehen
 ```
 
 Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder Änderung neu. Fehler (fehlende
@@ -97,6 +98,11 @@ Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder �
   (Pinyin mit Tonzeichen, Wörter mit Leerzeichen getrennt). Die Wortkacheln sind die Pinyin-Wörter. In Lücken
   und Übersetzungen nach Chinesisch Zeichen **und** Pinyin als Antwort eintragen. Getippt werden darf Pinyin mit
   Tonzeichen, mit Tonziffern (`ni3 hao3`) oder Zeichen; ohne Töne gilt es als „fast richtig“.
+- **Pinyin über den Zeichen** erscheint in Übungen und Erklärungen automatisch, aus den Wortlisten und
+  `content/zh/readings.yaml`. Fehlt ein Wort, nennt `npm test` es.
+- **Sanfter Einstieg**: `tap: true` macht eine Lektion ohne Tippen (nur `choose`, `listen`, `build`; ihre Karten werden
+  aufgedeckt statt getippt). `kind: theory` erklärt nur: eine Regel pro Seite, danach ein kurzes Quiz, keine Wörter und
+  keine Karten.
 - Texte mit Komma, Doppelpunkt, `?` am Anfang oder nur aus Ziffern in Anführungszeichen setzen.
 - Karten entstehen automatisch aus den Lektionen (`src/data/cards.ts`).
 - Im Code (`src/course.ts`) steht nur, was Sprachlogik ist: Zahlwörter, Stimme, Akzenttasten, kurze Texte.

@@ -50,7 +50,7 @@ export default function Today() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div className="eyebrow" style={{ color: 'var(--white)' }}>{noLessons ? 'Willkommen' : 'Alles wiederholt'}</div>
             <div className="done">
-              {noLessons ? 'Starte mit Lektion 1 – danach landen die Wörter als Karten in deinen Decks.' : 'Keine Karten fällig. Zeit für eine neue Lektion?'}
+              {noLessons ? 'Starte mit Lektion 1 – neue Wörter landen danach als Karten in deinen Decks.' : 'Keine Karten fällig. Zeit für eine neue Lektion?'}
             </div>
           </div>
           {lesson && <Link to={`/lektion/${lesson.id}`} className="btn almond">Lektion {lessonNo(lesson)} starten <Arrow /></Link>}

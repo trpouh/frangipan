@@ -1,0 +1,36 @@
+id: 1
+unit: 第一步 – Erste Schritte
+title: 你叫什么名字？
+topic: Sich vorstellen · zum ersten Mal selbst tippen
+grammar:
+  - title: Nach dem Namen fragen
+    trivia: "Der Familienname steht vorne: Bei 李明 ist 李 (Lǐ) der Nachname und 明 (Míng) der Vorname."
+    rule: "叫 heißt „heißen“ und ändert sich nie: 我叫, 你叫, 她叫. In der Frage steht 什么名字 (welcher Name) genau dort, wo in der Antwort der Name steht."
+    examples:
+      - { zh: 我叫李明。, py: Wǒ jiào Lǐ Míng., de: Ich heiße Li Ming. }
+      - { zh: 她叫什么名字？, py: Tā jiào shénme míngzi?, de: Wie heißt sie? }
+    quiz:
+      - q: "„Ich heiße“ ist 我叫. Wie heißt „er heißt“?"
+        options: [ 他叫, 他叫了, 他们叫 ]
+        answer: 0
+        explain: "Nur das Pronomen wechselt, das Verb bleibt jiào. 他们 wäre „sie“ (Mehrzahl)."
+      - q: "Wo steht 什么 (was) in 你叫什么名字？"
+        options: [ am Satzanfang, dort wo die Antwort stehen würde, am Satzende ]
+        answer: 1
+        explain: "Fragewörter rücken nicht nach vorne: 我叫李明 → 你叫什么名字？ Die Frage hat dieselbe Wortstellung wie die Antwort."
+vocab:
+  - { zh: 叫, py: jiào, de: heißen, deAlt: [ rufen ] }
+  - { zh: 名字, py: míngzi, de: der Name, deAlt: [ Name ] }
+  - { zh: 什么, py: shénme, de: was, deAlt: [ welcher ] }
+phrases:
+  - { zh: 你叫什么名字？, py: Nǐ jiào shénme míngzi?, de: Wie heißt du?, deAlt: [ Wie ist dein Name? ] }
+  - { zh: 我叫李明。, py: Wǒ jiào Lǐ Míng., de: Ich heiße Li Ming. }
+  - { zh: 认识你很高兴。, py: Rènshi nǐ hěn gāoxìng., de: Freut mich., alt: [ 很高兴认识你。 ], deAlt: [ Freut mich dich kennenzulernen., Schön dich kennenzulernen. ] }
+exercises:
+  - { type: listen, zh: 你好，你叫什么名字？, py: "Nǐ hǎo, nǐ jiào shénme míngzi?", de: "Hallo, wie heißt du?", distract: [ xièxie, tā, ma ] }
+  - { type: cloze, text: 我___李明。, answers: [ [ 叫, jiào ] ], de: Ich heiße Li Ming. }
+  - { type: build, de: Ich heiße Li Ming., zh: 我叫李明。, py: Wǒ jiào Lǐ Míng., distract: [ nǐ, shénme, míngzi ] }
+  - { type: cloze, text: 你叫___名字？, answers: [ [ 什么, shénme ] ], de: Wie heißt du? }
+  - { type: translate, dir: zh-de, src: 你好，我叫王芳。, answers: [ "Hallo, ich heiße Wang Fang.", "Guten Tag, ich heiße Wang Fang." ] }
+  - { type: translate, dir: de-zh, src: Auf Wiedersehen!, answers: [ 再见！, Zàijiàn! ] }
+  - { type: listen, zh: 认识你很高兴。, py: Rènshi nǐ hěn gāoxìng., de: Freut mich., distract: [ hǎo, jiào, ma ] }

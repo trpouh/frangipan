@@ -1,0 +1,31 @@
+id: 10
+unit: 第一步 – Erste Schritte
+title: 你好吗？
+topic: Wie geht's? · ich, du, er, sie
+tap: true
+grammar:
+  - title: Zwei dritte Töne hintereinander
+    trivia: "Darüber denkt in China niemand nach. Wer schnell spricht, macht es ganz von selbst."
+    rule: "Treffen zwei 3. Töne aufeinander, spricht man den ersten wie den 2. Ton, also steigend. Geschrieben wird weiter der 3. Ton. Hör einfach hin und sprich nach."
+    examples:
+      - { zh: 你好！, py: Nǐ hǎo!, de: "Hallo! (gesprochen ní hǎo)" }
+      - { zh: 很好！, py: Hěn hǎo!, de: "Sehr gut! (gesprochen hén hǎo)" }
+    quiz:
+      - q: "Geschrieben wird nǐ hǎo. Wie spricht man es aus?"
+        options: [ "ní hǎo", "nǐ hào", "nì hǎo" ]
+        answer: 0
+        explain: "Der erste 3. Ton wird zum 2. Ton, der zweite bleibt."
+vocab:
+  - { zh: 我, py: wǒ, de: ich }
+  - { zh: 你, py: nǐ, de: du }
+  - { zh: 他, py: tā, de: er }
+  - { zh: 她, py: tā, de: sie (Einzahl), deAlt: [ sie ] }
+phrases:
+  - { zh: 你好吗？, py: Nǐ hǎo ma?, de: "Wie geht's?", deAlt: [ "Wie geht es dir?" ], note: "Klingt etwas lehrbuchhaft – im Alltag reicht 你好." }
+  - { zh: 我很好，谢谢。, py: "Wǒ hěn hǎo, xièxie.", de: "Mir geht's gut, danke.", alt: [ 很好，谢谢。 ], deAlt: [ "Gut, danke.", "Mir geht es gut, danke." ] }
+exercises:
+  - { type: choose, prompt: "Aus 你好 wird 你好吗？ Was macht das 吗？", options: [ Es macht eine Frage daraus, Es macht den Satz höflicher, Es heißt „danke“ ], answer: 0 }
+  - { type: listen, zh: 你好吗？, py: Nǐ hǎo ma?, de: "Wie geht's?", distract: [ wǒ, tā, xièxie ] }
+  - { type: choose, prompt: Was antwortest du auf 你好吗？, options: [ 我很好，谢谢。, 再见！, 不客气。 ], answer: 0 }
+  - { type: build, de: "Mir geht's gut, danke.", zh: 我很好，谢谢。, py: "Wǒ hěn hǎo, xièxie.", alt: [ 很好，谢谢。, "Hěn hǎo, xièxie." ], distract: [ nǐ, ma, tā ] }
+  - { type: choose, prompt: "Was heißt 她很好？", options: [ Ihr geht es gut., Mir geht es gut., Geht es dir gut? ], answer: 0, explain: "她 ist „sie“, 很好 heißt „sehr gut“." }

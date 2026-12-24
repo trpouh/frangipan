@@ -18,6 +18,8 @@ const EXERCISES: Record<LangId, string[]> = {
 }
 /** Languages whose text needs a reading (`py`) next to it – it is also what the word tiles are made of. */
 const READING: Partial<Record<LangId, boolean>> = { zh: true }
+/** The only exercises allowed in lessons without typing (`tap: true` or `kind: theory`). */
+const TAP_EXERCISES = ['choose', 'listen', 'build']
 
 class Checker {
   constructor(private lang: LangId, private file: string) {}
@@ -117,17 +119,28 @@ function checkExercise(c: Checker, lang: LangId, v: unknown, at: string): Exerci
 }
 
 function checkLesson(c: Checker, lang: LangId, raw: unknown, verbs: Record<string, Verb>): Lesson {
-  const o = c.obj(raw, '', ['id', 'unit', 'title', 'topic', 'vocab', 'phrases', 'exercises'], ['kind', 'verbs', 'grammar', 'numbers', 'numberCards'])
+  const o = c.obj(raw, '', ['id', 'unit', 'title', 'topic', 'vocab', 'phrases', 'exercises'], ['kind', 'tap', 'verbs', 'grammar', 'numbers', 'numberCards'])
   c.texts(o, ['unit', 'title', 'topic'], '')
   const id = c.int(o.id, 'id')
   if (id < 1 || id >= 1000) c.fail('id', 'must be between 1 and 999')
-  if (o.kind !== undefined && o.kind !== 'vocab') c.fail('kind', 'can only be "vocab"')
+  if (o.kind !== undefined && o.kind !== 'vocab' && o.kind !== 'theory') c.fail('kind', 'can only be "vocab" or "theory"')
+  if (o.tap !== undefined && o.tap !== true) c.fail('tap', 'can only be true')
   if (o.numbers !== undefined) c.range(o.numbers, 'numbers')
   if (o.numberCards !== undefined) c.list(o.numberCards, 'numberCards', (x, a) => c.int(x, a))
   const out: Obj = { ...o, id: id + ID_OFFSET[lang] }
   out.vocab = c.list(o.vocab, 'vocab', (x, a) => c.item(x, a))
   out.phrases = c.list(o.phrases, 'phrases', (x, a) => c.item(x, a))
   out.exercises = c.list(o.exercises, 'exercises', (x, a) => checkExercise(c, lang, x, a))
+  const exercises = out.exercises as Exercise[]
+  if (o.tap || o.kind === 'theory') {
+    const typed = exercises.findIndex((e) => !TAP_EXERCISES.includes(e.type))
+    if (typed >= 0) c.fail(`exercises ${typed + 1}`, `needs typing, a lesson with tap or theory can only have ${TAP_EXERCISES.join(', ')}`)
+  }
+  if (o.kind === 'theory') {
+    if ((o.vocab as unknown[]).length || (o.phrases as unknown[]).length) c.fail('kind', 'a theory lesson has no vocab and no phrases')
+    if (!Array.isArray(o.grammar) || !o.grammar.length) c.fail('grammar', 'a theory lesson needs at least 1 entry')
+    if (!exercises.length) c.fail('exercises', 'a theory lesson needs at least 1 entry')
+  }
   if (o.verbs !== undefined) {
     c.list(o.verbs, 'verbs', (x, a) => {
       const [verb, tense] = c.strs(x, a, 2)
@@ -204,5 +217,10 @@ export function loadContent(root: string, lang: LangId): CourseContent {
       return c.native(o) as unknown as Everyday
     })
   }
-  return { lessons, verbs, everyday }
+  const readings: Record<string, string> = {}
+  if (READING[lang] && existsSync(join(dir, 'readings.yaml'))) {
+    const c = new Checker(lang, `${lang}/readings.yaml`)
+    for (const [word, py] of Object.entries((read('readings.yaml') ?? {}) as Obj)) readings[word] = c.str(py, word)
+  }
+  return { lessons, verbs, everyday, readings }
 }

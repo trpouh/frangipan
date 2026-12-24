@@ -188,6 +188,8 @@ a { color: inherit; text-decoration: none; }
 .answer { display: flex; flex-direction: column; gap: 14px; }
 .answer .a { font-family: var(--serif); font-size: 34px; font-weight: 700; line-height: 40px; letter-spacing: -0.015em; }
 /* pinyin under Chinese characters */
+ruby { ruby-align: center; }
+rt { padding: 0 2px; font-family: var(--sans); font-size: max(11px, .5em); font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--blue); }
 .reading { font-size: 17px; line-height: 22px; color: var(--blue); margin-top: -6px; }
 .g-quiz { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .g-quiz .q { font-weight: 600; font-size: 15px; line-height: 20px; }

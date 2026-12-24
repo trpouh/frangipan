@@ -63,8 +63,10 @@ export interface Lesson {
   unit: string
   title: string
   topic: string
-  /** 'vocab' = pure everyday-vocabulary lesson (exercises are generated) */
-  kind?: 'vocab'
+  /** 'vocab' = pure everyday-vocabulary lesson (exercises are generated); 'theory' = only explains, no words and no cards */
+  kind?: 'vocab' | 'theory'
+  /** first steps: everything is answered by tapping, nothing has to be typed */
+  tap?: boolean
   vocab: Item[]
   phrases: Item[]
   verbs?: [string, TenseId][]
@@ -126,4 +128,6 @@ export interface CourseContent {
   lessons: Lesson[]
   verbs: Record<string, Verb>
   everyday: Everyday[]
+  /** pronunciation of words that are in no lesson's word list (Chinese only, see lib/reading.ts) */
+  readings: Record<string, string>
 }

@@ -64,6 +64,16 @@ describe('loadContent', () => {
     writeFileSync(join(root, 'zh/lessons/01-a.yaml'), zh.replace(', py: nǐ hǎo', ''))
     expect(() => loadContent(root, 'zh')).toThrow('"py" is missing')
   })
+  it('allows no typing in tap and theory lessons', () => {
+    const root = mkdtempSync(join(tmpdir(), 'content-'))
+    mkdirSync(join(root, 'zh/lessons'), { recursive: true })
+    const file = join(root, 'zh/lessons/01-a.yaml')
+    const head = 'id: 1\nunit: U\ntitle: T\ntopic: X\nvocab: []\nphrases: []\n'
+    writeFileSync(file, `${head}tap: true\nexercises: [{ type: cloze, text: 我___, answers: [[叫]], de: x }]\n`)
+    expect(() => loadContent(root, 'zh')).toThrow('needs typing')
+    writeFileSync(file, `${head}kind: theory\nexercises: []\n`)
+    expect(() => loadContent(root, 'zh')).toThrow('grammar')
+  })
 })
 
 describe('course files', () => {

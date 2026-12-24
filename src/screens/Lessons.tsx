@@ -35,7 +35,7 @@ export default function Lessons() {
               const unlocked = isUnlocked(s, l.id)
               const counts = [
                 l.kind === 'vocab' && 'Wortschatz',
-                l.grammar?.length && 'Grammatik',
+                l.kind === 'theory' ? 'Zum Verstehen, ohne Karten' : l.grammar?.length && 'Grammatik',
                 l.vocab.length && `${l.vocab.length} Wörter`,
                 l.phrases.length && `${l.phrases.length} Phrasen`,
                 ...(l.verbs ?? []).map(([v]) => verbs[v].inf).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2),

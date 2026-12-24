@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { diff, markTyped, type Verdict } from '../lib/check'
 import { comboWithCurrent, isMilestone, resetCombo } from '../lib/combo'
+import { readingParts } from '../lib/reading'
 import { speak } from '../lib/speech'
 import { course } from '../course'
 import { getState } from '../store'
@@ -41,6 +42,11 @@ export function SpeakButton({ text, size = 40, auto }: { text: string; size?: nu
       <Speaker size={size * 0.45} />
     </button>
   )
+}
+
+/** Text with the pronunciation above every Chinese word; other languages stay as they are. */
+export function Ruby({ text }: { text: string }) {
+  return <>{readingParts(text).map((p, i) => (p.py ? <ruby key={i}>{p.t}<rt>{p.py}</rt></ruby> : p.t))}</>
 }
 
 export function TypeInput({

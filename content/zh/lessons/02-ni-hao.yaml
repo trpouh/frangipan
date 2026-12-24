@@ -1,0 +1,18 @@
+id: 8
+unit: 第一步 – Erste Schritte
+title: 你好！
+topic: Deine ersten vier Wörter
+tap: true
+vocab:
+  - { zh: 你好, py: nǐ hǎo, de: hallo, deAlt: [ guten Tag, hi ] }
+  - { zh: 谢谢, py: xièxie, de: danke }
+  - { zh: 不客气, py: bù kèqi, de: gern geschehen, deAlt: [ bitte, keine Ursache ], note: "Antwort auf 谢谢. Gesprochen bú kèqi – 不 wird vor einem 4. Ton zum 2. Ton." }
+  - { zh: 再见, py: zàijiàn, de: auf Wiedersehen, deAlt: [ tschüss ], note: "Wörtlich „wieder sehen“." }
+phrases: []
+exercises:
+  - { type: choose, prompt: Was hörst du?, options: [ 你好, 谢谢, 再见 ], answer: 0, speak: 你好, explain: "你好 heißt „hallo“." }
+  - { type: choose, prompt: Was hörst du?, options: [ 你好, 谢谢, 再见 ], answer: 1, speak: 谢谢, explain: "谢谢 heißt „danke“." }
+  - { type: choose, prompt: "Jemand hält dir die Tür auf. Was sagst du?", options: [ 再见, 谢谢, 你好 ], answer: 1 }
+  - { type: choose, prompt: Was antwortest du auf 谢谢？, options: [ 不客气, 你好, 再见 ], answer: 0, explain: "不客气 heißt wörtlich „sei nicht so höflich“." }
+  - { type: listen, zh: 再见！, py: Zàijiàn!, de: Auf Wiedersehen!, distract: [ xièxie, nǐ, hǎo ] }
+  - { type: build, de: "Hallo!", zh: 你好！, py: Nǐ hǎo!, distract: [ xièxie, zàijiàn, kèqi ] }

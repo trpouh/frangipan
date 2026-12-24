@@ -4,19 +4,20 @@ import { course } from '../course'
 import { lessonById, lessonNo, sentenceOptsFor } from '../data/lessons'
 import { formsOf, pronounFor } from '../data/verbs'
 import { lessonCards } from '../data/cards'
-import type { Exercise, GrammarQuiz, Lesson } from '../data/types'
+import type { Exercise, GrammarNote, GrammarQuiz, Lesson } from '../data/types'
 import { shuffle } from '../lib/check'
 import { formatNumber } from '../lib/numbers'
 import { sentenceExercise } from '../lib/sentence'
 import { completeLesson, getState, isUnlocked } from '../store'
 import { ExerciseView } from '../components/Exercises'
-import { SessionHeader, SpeakButton } from '../components/ui'
+import { Ruby, SessionHeader, SpeakButton } from '../components/ui'
 import LessonDone from '../components/LessonDone'
 import { Arrow, Bulb } from '../components/Icons'
 
 function vocabQuestion(l: Lesson, it: Lesson['vocab'][number], i: number): Exercise {
   const others = shuffle(l.vocab.filter((v) => v !== it)).slice(0, 2)
-  switch (i % 4) {
+  // tap-only lessons: just the two kinds with options to choose from
+  switch (l.tap ? (i % 2) * 2 : i % 4) {
     case 0: {
       const options = shuffle([it.de, ...others.map((v) => v.de)])
       return { type: 'choose', prompt: `Was heißt «\u00a0${it.fr}\u00a0»\u00a0?`, options, answer: options.indexOf(it.de), speak: it.fr }
@@ -39,6 +40,7 @@ function buildExercises(l: Lesson): Exercise[] {
       i % 2 ? { type: 'listen', fr: p.fr, de: p.de } : { type: 'build', de: p.de, fr: p.fr, alt: p.alt, explain: p.note })
     return [...l.exercises, ...shuffle([...words, ...phrases])]
   }
+  if (l.kind === 'theory') return l.exercises
   const authored = [...l.exercises]
   const generated: Exercise[] = shuffle(l.vocab).slice(0, 3).map((it, i) => vocabQuestion(l, it, i))
   // lessons with verbs get two random sentences built from everything learned so far
@@ -70,6 +72,7 @@ function Run({ lesson }: { lesson: Lesson }) {
   const [correct, setCorrect] = useState(0)
   const [result, setResult] = useState({ score: 0, cards: 0, numbers: 0 })
 
+  if (phase === 'intro' && lesson.kind === 'theory') return <Theory lesson={lesson} onStart={() => setPhase('ex')} />
   if (phase === 'intro') return <Intro lesson={lesson} onStart={() => setPhase('ex')} />
 
   if (phase === 'done') return <LessonDone lesson={lesson} {...result} />
@@ -106,7 +109,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
       <SessionHeader done={0} total={1} label="Neu" onClose={() => nav('/lektionen')} />
       <div className="page-head" style={{ paddingBottom: 8 }}>
         <div className="eyebrow blue">Lektion {lessonNo(lesson)} · {lesson.unit}</div>
-        <h1 className="display">{lesson.title}</h1>
+        <h1 className="display"><Ruby text={lesson.title} /></h1>
         <div className="sub">{lesson.topic}</div>
       </div>
 
@@ -125,31 +128,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
       {lesson.grammar && lesson.grammar.length > 0 && (
         <div className="list">
           <div className="list-head" style={{ marginTop: 16 }}><div className="eyebrow ink">Grammatik</div><div className="small muted">{lesson.grammar.length} {lesson.grammar.length === 1 ? 'Regel' : 'Regeln'}</div></div>
-          {lesson.grammar.map((g) => (
-            <div className="grammar" key={g.title}>
-              <div className="g-title">{g.title}</div>
-              <p>{g.rule}</p>
-              {g.table && (
-                <div className="g-table">
-                  {g.table.map(([a, b]) => <div key={a}><span>{a}</span><span>{b}</span></div>)}
-                </div>
-              )}
-              {g.examples?.map((e) => (
-                <div className="g-ex" key={e.fr}>
-                  <div className="fr">{e.fr}<SpeakButton text={e.fr} size={30} /></div>
-                  {e.py && <div className="reading">{e.py}</div>}
-                  <div className="muted small">{e.de}</div>
-                </div>
-              ))}
-              {g.trivia && (
-                <div className="note">
-                  <b style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Bulb /> Wusstest du?</b>
-                  <span>{g.trivia.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</span>
-                </div>
-              )}
-              {g.quiz?.map((q) => <QuizQuestion key={q.q} quiz={q} />)}
-            </div>
-          ))}
+          {lesson.grammar.map((g) => <Grammar note={g} key={g.title} />)}
         </div>
       )}
 
@@ -161,7 +140,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
               <div className="fr">{it.fr}<SpeakButton text={it.fr} size={34} /></div>
               {it.py && <div className="reading" style={{ marginTop: -8 }}>{it.py}</div>}
               <div className="muted" style={{ marginTop: -6 }}>{it.de}</div>
-              {it.note && <div className="small faint">{it.note}</div>}
+              {it.note && <div className="small faint"><Ruby text={it.note} /></div>}
             </div>
           ))}
         </div>
@@ -175,7 +154,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
               <div className="fr">{it.fr}<SpeakButton text={it.fr} size={34} /></div>
               {it.py && <div className="reading" style={{ marginTop: -8 }}>{it.py}</div>}
               <div className="muted" style={{ marginTop: -6 }}>{it.de}</div>
-              {it.note && <div className="note" style={{ marginTop: 4 }}><span>{it.note}</span></div>}
+              {it.note && <div className="note" style={{ marginTop: 4 }}><span><Ruby text={it.note} /></span></div>}
             </div>
           ))}
         </div>
@@ -204,24 +183,78 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
   )
 }
 
+/** Theory lessons explain one thing per page, followed by the questions. */
+function Theory({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
+  const nav = useNavigate()
+  const notes = lesson.grammar ?? []
+  const [page, setPage] = useState(0)
+  const last = page + 1 >= notes.length
+  const go = (n: number) => {
+    setPage(n)
+    window.scrollTo(0, 0)
+  }
+  return (
+    <div className="screen">
+      <SessionHeader done={page} total={notes.length} onClose={() => nav('/lektionen')} />
+      <div className="page-head" style={{ paddingBottom: 8 }}>
+        <div className="eyebrow blue">Lektion {lessonNo(lesson)} · Kurz erklärt</div>
+        <h1 className="display">{lesson.title}</h1>
+      </div>
+      <div className="list"><Grammar note={notes[page]} key={page} /></div>
+      <div className="bottom" style={{ paddingTop: 28 }}>
+        <button className="btn primary" onClick={() => (last ? onStart() : go(page + 1))}>{last ? 'Kurzes Quiz starten' : 'Weiter'} <Arrow /></button>
+        {page > 0 && <button className="link-btn" onClick={() => go(page - 1)}>Zurück</button>}
+      </div>
+    </div>
+  )
+}
+
+function Grammar({ note: g }: { note: GrammarNote }) {
+  return (
+    <div className="grammar">
+      <div className="g-title"><Ruby text={g.title} /></div>
+      <p><Ruby text={g.rule} /></p>
+      {g.table && (
+        <div className="g-table">
+          {g.table.map(([a, b]) => <div key={a}><span><Ruby text={a} /></span><span><Ruby text={b} /></span></div>)}
+        </div>
+      )}
+      {g.examples?.map((e) => (
+        <div className="g-ex" key={e.fr}>
+          <div className="fr">{e.fr}<SpeakButton text={e.fr} size={30} /></div>
+          {e.py && <div className="reading">{e.py}</div>}
+          <div className="muted small"><Ruby text={e.de} /></div>
+        </div>
+      ))}
+      {g.trivia && (
+        <div className="note">
+          <b style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Bulb /> Wusstest du?</b>
+          <span><Ruby text={g.trivia.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')} /></span>
+        </div>
+      )}
+      {g.quiz?.map((q) => <QuizQuestion key={q.q} quiz={q} />)}
+    </div>
+  )
+}
+
 /** A question about a grammar rule: answered by tapping, explained right away – no score, no card. */
 function QuizQuestion({ quiz }: { quiz: GrammarQuiz }) {
   const [picked, setPicked] = useState<number | null>(null)
   const order = useMemo(() => shuffle(quiz.options.map((_, i) => i)), [quiz])
   return (
     <div className="g-quiz">
-      <div className="q">{quiz.q}</div>
+      <div className="q"><Ruby text={quiz.q} /></div>
       <div className="opts">
         {order.map((i) => (
           <button key={i} disabled={picked !== null}
             className={picked === null ? '' : i === quiz.answer ? 'ok' : i === picked ? 'bad' : ''}
             onClick={() => setPicked(i)}>
-            {quiz.options[i]}
+            <Ruby text={quiz.options[i]} />
           </button>
         ))}
       </div>
       {picked !== null && (
-        <div className="explain"><b>{picked === quiz.answer ? 'Genau. ' : 'Nicht ganz. '}</b>{quiz.explain}</div>
+        <div className="explain"><b>{picked === quiz.answer ? 'Genau. ' : 'Nicht ganz. '}</b><Ruby text={quiz.explain} /></div>
       )}
     </div>
   )

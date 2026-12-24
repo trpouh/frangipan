@@ -5,7 +5,7 @@ import { sentenceOptsFor } from '../data/lessons'
 import { hasVerbs } from '../data/cards'
 import { expandForm, formsOf, pronounFor } from '../data/verbs'
 import { everydayExercises, sentenceExercise } from '../lib/sentence'
-import type { Exercise, ExerciseKind } from '../data/types'
+import type { Exercise, ExerciseKind, Lesson } from '../data/types'
 import { shuffle } from '../lib/check'
 import { getState } from '../store'
 import { ExerciseView } from '../components/Exercises'
@@ -16,7 +16,7 @@ import Reward from '../components/Reward'
 const TITLES: Record<ExerciseKind, string> = { listen: 'Hören', cloze: 'Lücken', translate: 'Übersetzen', numbers: 'Zahlen & Zeit', verbs: 'Verben', satz: 'Zufallssätze' }
 const ROUND = 8
 
-function buildRound(kind: ExerciseKind): Exercise[] {
+export function buildRound(kind: ExerciseKind): Exercise[] {
   const s = getState()
   const co = course()
   const done = co.lessons.filter((l) => s.lessons[l.id]?.done)
@@ -65,6 +65,16 @@ function buildRound(kind: ExerciseKind): Exercise[] {
     const sentences = Array.from({ length: ROUND - drills.length }, () => sentenceExercise(opts, 'cloze'))
     return shuffle([...drills, ...sentences])
   }
+  const pool = exercisePool(lessons, kind)
+  // nothing to practise yet (e.g. only a theory lesson finished): take the first lesson that has something
+  for (const l of co.lessons) {
+    if (pool.length) break
+    pool.push(...exercisePool([l], kind))
+  }
+  return shuffle(pool).slice(0, ROUND)
+}
+
+function exercisePool(lessons: Lesson[], kind: ExerciseKind): Exercise[] {
   const pool = lessons.flatMap((l) => l.exercises).filter((e) => e.type === kind)
   // phrases from finished lessons make extra listening / translation tasks
   const phrases = lessons.flatMap((l) => l.phrases)
@@ -74,7 +84,7 @@ function buildRound(kind: ExerciseKind): Exercise[] {
       i % 2 ? { type: 'translate', dir: 'fr-de', src: p.fr, answers: [p.de, ...(p.deAlt ?? [])] }
             : { type: 'translate', dir: 'de-fr', src: p.de, answers: [p.fr, ...(p.py ? [p.py] : []), ...(p.alt ?? [])], explain: p.note }))
   }
-  return shuffle(pool).slice(0, ROUND)
+  return pool
 }
 
 export default function Practice() {

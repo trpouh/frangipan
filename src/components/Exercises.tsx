@@ -4,10 +4,11 @@ import { course } from '../course'
 import { check, parseAnswer, shuffle, tokenize, type Verdict } from '../lib/check'
 import { formatNumber, formatPrice } from '../lib/numbers'
 import { countAnswer, resetCombo } from '../lib/combo'
+import { readingOf } from '../lib/reading'
 import { speak } from '../lib/speech'
 import { addMistake, getState, logExercise } from '../store'
 import { Eye, Keyboard, Play, Tiles } from './Icons'
-import { FeedbackSheet, Marked, SpeakButton, TypeInput, TypedResult, almost, praise } from './ui'
+import { FeedbackSheet, Marked, Ruby, SpeakButton, TypeInput, TypedResult, almost, praise } from './ui'
 
 type Done = (ok: boolean) => void
 
@@ -183,7 +184,7 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
             <div className="sol serif" style={{ fontWeight: 700, fontSize: 19 }}>{ex.fr}</div>
             {ex.py && <div className="reading" style={{ marginTop: 2 }}>{ex.py}</div>}
             <p style={{ marginTop: 4 }}>{ex.de}</p>
-            {build?.explain && <p style={{ marginTop: 4 }}>{build.explain}</p>}
+            {build?.explain && <p style={{ marginTop: 4 }}><Ruby text={build.explain} /></p>}
           </div>
         </FeedbackSheet>
       ) : (
@@ -203,23 +204,6 @@ function autoDistract(words: string[], n: number) {
   const pool = (WORD_POOL[c.id] ??= [...new Set(c.lessons.flatMap((l) => l.phrases.flatMap((p) => tokenize(p.py ?? p.fr))))])
   const have = new Set(words.map((w) => w.toLowerCase()))
   return shuffle(pool.filter((w) => !have.has(w.toLowerCase()))).slice(0, n)
-}
-
-/** Pinyin for a Chinese text that also occurs as a word, phrase or example with a reading. */
-const READINGS: Partial<Record<LangId, Map<string, string>>> = {}
-function readingOf(text: string): string | undefined {
-  const c = course()
-  if (!c.reading) return undefined
-  let m = READINGS[c.id]
-  if (!m) {
-    m = READINGS[c.id] = new Map()
-    const key = (s: string) => s.replace(/[\s。，？！.,?!]/g, '')
-    for (const l of c.lessons) {
-      for (const it of [...l.vocab, ...l.phrases, ...l.exercises, ...(l.grammar ?? []).flatMap((g) => g.examples ?? [])])
-        if ('fr' in it && 'py' in it && it.py) m.set(key(it.fr), it.py)
-    }
-  }
-  return m.get(text.replace(/[\s。，？！.,?!]/g, ''))
 }
 
 // ---------------- Cloze ----------------
@@ -254,7 +238,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
         <div className="cloze">
           {parts.map((part, i) => (
             <span key={i}>
-              {part}
+              <Ruby text={part} />
               {i < parts.length - 1 &&
                 (res ? (
                   <span className={res[i] === 'wrong' && !revealed ? 'bad' : 'ok'}>{res[i] === 'wrong' ? ex.answers[i][0] : vals[i]}</span>
@@ -291,8 +275,8 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
         <FeedbackSheet ok={!!ok} revealed={revealed} onHide={() => { setRevealed(false); setRes(null) }} title={ok ? praise() : almost()} onNext={() => onDone(!!ok && !p.peeked)}
           extra={<SpeakButtonLight text={solution} />}>
           {res.some((r) => r === 'accent') && <p><b>Achte auf die {course().reading ? 'Töne' : 'Akzente'}:</b> {ex.answers.map((a) => a[0]).join(', ')}</p>}
-          {ex.explain && <p>{ex.explain}</p>}
-          {!ok && !ex.explain && <p className="sol">{solution}</p>}
+          {ex.explain && <p><Ruby text={ex.explain} /></p>}
+          {!ok && !ex.explain && <p className="sol"><Ruby text={solution} /></p>}
         </FeedbackSheet>
       ) : (
         <Footer disabled={vals.some((v) => !v.trim())} onCheck={submit} onReveal={reveal} />
@@ -336,10 +320,9 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div className="eyebrow blue">Übersetzen · {toFr ? `DE → ${course().code}` : `${course().code} → DE`}</div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-            <h2 className="title" style={{ fontSize: 28, lineHeight: '34px', flex: 1 }}>{ex.src}</h2>
+            <h2 className="title" style={{ fontSize: 28, lineHeight: '34px', flex: 1 }}><Ruby text={ex.src} /></h2>
             {!toFr && <SpeakButton text={ex.src} auto />}
           </div>
-          {!toFr && readingOf(ex.src) && <div className="reading" style={{ marginTop: 0 }}>{readingOf(ex.src)}</div>}
         </div>
         {res?.revealed ? null : res?.verdict === 'wrong' ? (
           <div className="textbox">
@@ -384,7 +367,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
             </div>
           )}
           {res.verdict === 'accent' && <p>Fast perfekt – nur die {course().reading ? 'Töne' : 'Akzente'} fehlen.</p>}
-          {ex.explain && <p>{ex.explain}</p>}
+          {ex.explain && <p><Ruby text={ex.explain} /></p>}
         </FeedbackSheet>
       ) : (
         <Footer disabled={!val.trim()} onCheck={submit} onReveal={reveal} />
@@ -424,14 +407,14 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div className="eyebrow blue">Auswählen</div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-            <h2 className="title" style={{ flex: 1 }}>{ex.prompt}</h2>
+            <h2 className="title" style={{ flex: 1 }}><Ruby text={ex.prompt} /></h2>
             {ex.speak && <SpeakButton text={ex.speak} />}
           </div>
         </div>
         <div className="choices">
           {order.map((i) => (
             <button key={i} className={`choice ${sel !== null && i === ex.answer ? 'ok' : ''} ${sel === i && i !== ex.answer ? 'bad' : ''}`} onClick={() => pick(i)}>
-              {ex.options[i]}
+              <Ruby text={ex.options[i]} />
             </button>
           ))}
         </div>
@@ -442,8 +425,8 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
         </div>
       ) : (
         <FeedbackSheet ok={ok} revealed={revealed} onHide={() => { setRevealed(false); setSel(null) }} title={ok ? praise() : almost()} onNext={() => onDone(ok && !p.peeked)}>
-          {!ok && <p className="sol">Richtig: <b>{ex.options[ex.answer]}</b></p>}
-          {ex.explain && <p>{ex.explain}</p>}
+          {!ok && <p className="sol">Richtig: <b><Ruby text={ex.options[ex.answer]} /></b></p>}
+          {ex.explain && <p><Ruby text={ex.explain} /></p>}
         </FeedbackSheet>
       )}
     </>

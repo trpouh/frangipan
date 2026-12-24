@@ -1,0 +1,17 @@
+id: 11
+unit: 第一步 – Erste Schritte
+title: 对不起！
+topic: Höflich sein und sich entschuldigen
+tap: true
+vocab:
+  - { zh: 您好, py: nín hǎo, de: guten Tag (höflich), deAlt: [ guten Tag, hallo ], note: "您 ist das höfliche „Sie“." }
+  - { zh: 对不起, py: duìbuqǐ, de: Entschuldigung, deAlt: [ Verzeihung, es tut mir leid ] }
+  - { zh: 没关系, py: méi guānxi, de: macht nichts, deAlt: [ kein Problem, schon gut ], note: Antwort auf 对不起. }
+phrases: []
+exercises:
+  - { type: choose, prompt: Was hörst du?, options: [ 对不起, 没关系, 不客气 ], answer: 0, speak: 对不起, explain: "对不起 heißt „Entschuldigung“." }
+  - { type: choose, prompt: Was antwortest du auf 对不起？, options: [ 没关系。, 谢谢。, 你好。 ], answer: 0 }
+  - { type: choose, prompt: "Du begrüßt eine ältere Dame. Was passt am besten?", options: [ 您好！, 再见！, 没关系！ ], answer: 0, explain: "您 ist das höfliche „Sie“. Unter Freunden sagt man 你好." }
+  - { type: listen, zh: 没关系。, py: Méi guānxi., de: Macht nichts., distract: [ kèqi, xièxie, bù ] }
+  - { type: build, de: "Hallo, wie geht's?", zh: 你好，你好吗？, py: "Nǐ hǎo, nǐ hǎo ma?", distract: [ wǒ, hěn, xièxie ] }
+  - { type: choose, prompt: "Jemand bedankt sich bei dir. Was sagst du?", options: [ 不客气。, 没关系。, 再见。 ], answer: 0, explain: "不客气 nach „danke“, 没关系 nach „Entschuldigung“." }

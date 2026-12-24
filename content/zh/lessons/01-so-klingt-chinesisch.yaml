@@ -1,0 +1,60 @@
+id: 7
+unit: 第一步 – Erste Schritte
+title: So klingt Chinesisch
+topic: Kurz erklärt · Zeichen, Pinyin, Töne
+kind: theory
+grammar:
+  - title: Keine Angst vor den Zeichen
+    trivia: "Es gibt über 50.000 Zeichen, aber niemand kennt sie alle. Mit rund 2.500 liest man problemlos Zeitung."
+    rule: "Chinesisch hat kein Alphabet. Jedes Zeichen steht für eine Silbe und hat meist eine eigene Bedeutung. Du musst die Zeichen jetzt nicht lesen können: Die Aussprache steht hier immer dabei."
+    examples:
+      - { zh: 你好, py: nǐ hǎo, de: "hallo – wörtlich „du gut“" }
+    quiz:
+      - q: Wie viele Silben hat ein Wort aus zwei Zeichen?
+        options: [ "eine", "zwei", "das kann man nicht wissen" ]
+        answer: 1
+        explain: "Ein Zeichen, eine Silbe: 你 ist nǐ und 好 ist hǎo."
+  - title: Zeichen bestehen aus Bausteinen
+    trivia: "Drei Bäume ergeben einen Wald: 木 ist ein Baum, 林 ein Wäldchen und 森 ein dichter Wald."
+    rule: "Viele Zeichen setzen sich aus kleineren zusammen. In 好 (gut) stecken links eine Frau und rechts ein Kind, in 明 (hell) stecken Sonne und Mond."
+    examples:
+      - { zh: 好, py: hǎo, de: "gut – Frau 女 + Kind 子" }
+      - { zh: 明, py: míng, de: "hell – Sonne 日 + Mond 月" }
+    quiz:
+      - q: "木 ist ein Baum. Was bedeutet wohl 林?"
+        options: [ Wäldchen, Tisch, Regen ]
+        answer: 0
+        explain: "Zwei Bäume nebeneinander sind ein Wäldchen. So logisch ist es nicht immer, aber oft hilft es beim Merken."
+  - title: Pinyin – Chinesisch in unseren Buchstaben
+    trivia: "Auch in China lernen Kinder zuerst Pinyin. Und am Handy tippt man Pinyin und wählt dann das passende Zeichen aus."
+    rule: "Pinyin schreibt die Aussprache mit lateinischen Buchstaben. Das meiste klingt ungefähr wie im Deutschen. Ein paar Buchstaben sind anders:"
+    table: [ [ x, "wie ch in „ich“, etwas schärfer" ], [ q, "wie dch in „Mädchen“" ], [ j, "wie q, nur weicher" ], [ zh, "etwa wie dsch in „Dschungel“" ], [ z, "wie ds" ], [ h, "eher wie ch in „ach“" ] ]
+    examples:
+      - { zh: 谢谢, py: xièxie, de: danke }
+      - { zh: 再见, py: zàijiàn, de: auf Wiedersehen }
+    quiz:
+      - q: Wie klingt das x in xièxie (danke)?
+        options: [ "wie ks in „Hexe“", "ähnlich wie ch in „ich“" ]
+        answer: 1
+        explain: "Also ungefähr „chjä-chjä“. Tipp auf den Lautsprecher und sprich es nach."
+  - title: Die vier Töne
+    trivia: "Der Satz 妈妈骂马 (Mama schimpft das Pferd) ist ein beliebter Zungenbrecher: viermal „ma“, drei verschiedene Töne und einmal ganz ohne."
+    rule: "Die Melodie einer Silbe gehört zum Wort. Der Strich über dem Buchstaben malt sie auf: ā bleibt hoch, á steigt wie bei „Ja?“, ǎ geht tief hinunter, à fällt scharf wie bei „Nein!“. Ohne Strich ist die Silbe kurz und leicht. Beim Tippen darfst du die Tonzeichen weglassen."
+    examples:
+      - { zh: 妈, py: mā, de: "1. Ton, hoch und gerade: Mutter" }
+      - { zh: 麻, py: má, de: "2. Ton, steigend: Hanf" }
+      - { zh: 马, py: mǎ, de: "3. Ton, tief: Pferd" }
+      - { zh: 骂, py: mà, de: "4. Ton, fallend: schimpfen" }
+    quiz:
+      - q: Wie viele Töne hat Hochchinesisch (ohne den tonlosen)?
+        options: [ "2", "4", "9" ]
+        answer: 1
+        explain: "Hochchinesisch hat vier Töne plus den leichten, tonlosen. Kantonesisch kommt je nach Zählung auf sechs bis neun."
+vocab: []
+phrases: []
+exercises:
+  - { type: choose, prompt: Was ist Pinyin?, options: [ Die Aussprache in lateinischen Buchstaben, Ein chinesischer Dialekt, Ein besonders schweres Zeichen ], answer: 0 }
+  - { type: choose, prompt: "Welcher Ton ist das Zeichen in mà?", options: [ 1. Ton, 2. Ton, 3. Ton, 4. Ton ], answer: 3, explain: "Der Strich fällt von links oben nach rechts unten – genau wie die Stimme." }
+  - { type: choose, prompt: "Welche Silbe steigt an, wie bei der Frage „Ja?“", options: [ mā, má, mà ], answer: 1, explain: "Der Strich steigt nach rechts oben: 2. Ton." }
+  - { type: choose, prompt: "In 明 stecken Sonne und Mond. Was bedeutet es?", options: [ hell, Pferd, danke ], answer: 0 }
+  - { type: choose, prompt: "妈 (mā) und 马 (mǎ) – ist das dasselbe Wort?", options: [ "Ja, nur anders betont", "Nein, der Ton macht ein anderes Wort daraus" ], answer: 1, explain: "妈 ist die Mutter, 马 das Pferd. Keine Sorge: Im Satz versteht man dich meist trotzdem." }

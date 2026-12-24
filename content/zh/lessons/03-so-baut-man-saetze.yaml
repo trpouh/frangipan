@@ -1,0 +1,58 @@
+id: 9
+unit: 第一步 – Erste Schritte
+title: So baut man einen Satz
+topic: Kurz erklärt · Wortstellung, Verben, Fragen
+kind: theory
+grammar:
+  - title: Wer – tut – was
+    trivia: "Zwischen den Wörtern stehen keine Leerzeichen: 我喝茶。 Der Punkt am Ende ist ein kleiner Kreis."
+    rule: "Der einfache Satz ist gebaut wie im Deutschen: erst wer, dann das Verb, dann was. 我 (ich) + 喝 (trinken) + 茶 (Tee) = „Ich trinke Tee“."
+    table: [ [ 我, ich ], [ 喝, trinke ], [ 茶, Tee ] ]
+    examples:
+      - { zh: 我喝茶。, py: Wǒ hē chá., de: Ich trinke Tee. }
+    quiz:
+      - q: "Welcher Satz heißt „Ich trinke Tee“?"
+        options: [ 茶喝我。, 我喝茶。, 我茶喝。 ]
+        answer: 1
+        explain: "Wer – tut – was: 我 (ich), 喝 (trinken), 茶 (Tee)."
+  - title: Verben ändern sich nie
+    trivia: "他 (er) und 她 (sie) klingen beide tā. Das Zeichen für „sie“ mit der Frau 女 darin kam erst um 1920 in Gebrauch."
+    rule: "Keine Endungen, keine Tabellen: „trinken“ heißt immer 喝, egal ob ich, du oder sie trinkt. Auch die Zeit ändert das Verb nicht. Wann etwas passiert, sagt ein Wort wie „gestern“ oder „morgen“."
+    table: [ [ ich trinke, 我喝 ], [ du trinkst, 你喝 ], [ er trinkt, 他喝 ] ]
+    examples:
+      - { zh: 她喝茶。, py: Tā hē chá., de: Sie trinkt Tee. }
+    quiz:
+      - q: "„Ich trinke“ ist 我喝. Was heißt 你喝？"
+        options: [ du trinkst, er trinkt, ich trank ]
+        answer: 0
+        explain: "Nur das erste Wort wechselt: 你 heißt „du“. Das Verb bleibt gleich."
+  - title: Kein der, die, das
+    trivia: "Selbst „ein“ und „mehrere“ lässt man oft weg. Ob es ein Freund ist oder fünf, zeigt der Zusammenhang."
+    rule: "Es gibt keine Artikel, keine Fälle und meistens keine eigene Mehrzahl. 朋友 kann „Freund“, „Freundin“ oder „Freunde“ heißen."
+    examples:
+      - { zh: 我有朋友。, py: Wǒ yǒu péngyou., de: Ich habe Freunde. (oder einen Freund) }
+    quiz:
+      - q: "茶 heißt „Tee“. Wie heißt „der Tee“?"
+        options: [ Auch 茶, 茶 mit einem kleinen Wort davor, 茶 mit einer Endung ]
+        answer: 0
+        explain: "Artikel gibt es nicht. Du lernst also nie, ob ein Wort der, die oder das hat."
+  - title: Fragen ohne Umstellen
+    trivia: "吗 besteht aus 口 (Mund) und 马 (Pferd, mǎ). Der Mund zeigt: ein Laut. Das Pferd liefert die Aussprache."
+    rule: "Für eine Ja-Nein-Frage hängst du nur 吗 ans Ende. Sonst bleibt alles stehen. Auch „was“ (什么) rückt nicht nach vorne, sondern steht dort, wo in der Antwort das Gesuchte steht."
+    examples:
+      - { zh: 你喝茶。, py: Nǐ hē chá., de: Du trinkst Tee. }
+      - { zh: 你喝茶吗？, py: Nǐ hē chá ma?, de: Trinkst du Tee? }
+      - { zh: 你喝什么？, py: Nǐ hē shénme?, de: "Was trinkst du? (wörtlich: du trinkst was?)" }
+    quiz:
+      - q: "Wie wird aus 他喝茶 (Er trinkt Tee) eine Frage?"
+        options: [ 喝他茶？, 他喝茶吗？, 吗他喝茶？ ]
+        answer: 1
+        explain: "Einfach 吗 ans Ende. Umgestellt wird nichts."
+vocab: []
+phrases: []
+exercises:
+  - { type: build, de: Ich trinke Tee., zh: 我喝茶。, py: Wǒ hē chá., distract: [ nǐ, tā, ma ], explain: "Wer – tut – was." }
+  - { type: choose, prompt: "Welcher Satz ist eine Frage?", options: [ 你喝茶。, 你喝茶吗？ ], answer: 1, explain: "吗 am Ende macht die Frage." }
+  - { type: choose, prompt: "我喝茶 heißt „Ich trinke Tee“. Was heißt 她喝茶？", options: [ Sie trinkt Tee., Ich trank Tee., Trinkt sie Tee? ], answer: 0, explain: "Das Verb 喝 bleibt gleich, nur die Person wechselt." }
+  - { type: build, de: Trinkst du Tee?, zh: 你喝茶吗？, py: Nǐ hē chá ma?, distract: [ wǒ, tā, shénme ], explain: "Nichts umstellen, nur 吗 ans Ende." }
+  - { type: choose, prompt: "Was hat Chinesisch nicht?", options: [ "der, die, das", Verben, Fragen ], answer: 0 }

@@ -10,7 +10,7 @@ import { previewLabel, type Rating } from '../lib/srs'
 import { dueCards, getState, isGap, rateCard, useAppState } from '../store'
 import { Check, Eye, EyeOff } from '../components/Icons'
 import Reward from '../components/Reward'
-import { SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
+import { Ruby, SessionHeader, SpeakButton, TypeInput, TypedResult } from '../components/ui'
 import { Play } from '../components/Icons'
 import { speak } from '../lib/speech'
 
@@ -56,7 +56,8 @@ export default function Review() {
   const mode =
     forceMode ??
     (state.settings.mode === 'mix'
-      ? card.kind === 'fr-de' ? 'reveal' : 'type'
+      // words from tap-only lessons do not have to be typed yet
+      ? card.kind === 'fr-de' || (card.lesson && lessonById(card.lesson)?.tap) ? 'reveal' : 'type'
       : state.settings.mode)
 
   const onRate = (r: Rating) => {
@@ -212,7 +213,7 @@ function Front({ card, sideLabel, dim }: { card: CardDef; sideLabel: string; dim
         {isFr && card.speak && <SpeakButton text={card.speak} auto />}
       </div>
       <div className={`q ${dim ? 'small' : ''}`} style={card.kind === 'num-read' && !dim ? { fontSize: 64, lineHeight: '64px' } : undefined}>
-        {card.prompt}
+        {card.reading ? card.prompt : <Ruby text={card.prompt} />}
       </div>
       {isFr && card.reading && <div className="reading">{card.reading}</div>}
       {!dim && card.kind === 'de-fr' && /^(der|die|das|ein|eine) /.test(card.prompt) && course().article.test(card.answers[0]) && card.answers[0].split(' ').length <= 3 && (
@@ -256,13 +257,13 @@ function Back({ card }: { card: CardDef }) {
         </div>
         {card.speak && isFrAnswer && <SpeakButton text={card.speak} />}
       </div>
-      <div className="a" style={card.kind === 'num-listen' ? { fontSize: 56, lineHeight: '56px' } : undefined}>{card.answers[0]}</div>
+      <div className="a" style={card.kind === 'num-listen' ? { fontSize: 56, lineHeight: '56px' } : undefined}>{card.reading ? card.answers[0] : <Ruby text={card.answers[0]} />}</div>
       {isFrAnswer && card.reading && <div className="reading">{card.reading}</div>}
       {card.kind === 'num-listen' && <div className="muted">{card.speak}</div>}
       {also.length > 0 && card.kind !== 'num-read' && (
         <div className="small muted">Auch richtig: {also.slice(0, 2).join(' · ')}</div>
       )}
-      {card.note && !isGap(card) && <div className="note"><span>{card.note}</span></div>}
+      {card.note && !isGap(card) && <div className="note"><span><Ruby text={card.note} /></span></div>}
     </div>
   )
 }
