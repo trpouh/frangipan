@@ -1,0 +1,184 @@
+# Kurze Texte für „Lesen“, vom leichtesten zum schwersten. Aufbau wie in content/fr/texts.yaml.
+# Jedes Wort: [Pinyin, Deutsch]. Chinesisch hat keine Leerzeichen – der längste passende Eintrag bestimmt, was ein Wort ist.
+glossary:
+  我: ["wǒ", "ich"]
+  你: ["nǐ", "du"]
+  他: ["tā", "er"]
+  她: ["tā", "sie (Einzahl)"]
+  他的: ["tā de", "sein"]
+  的: ["de", "(verbindet: gehört zu / Eigenschaft)"]
+  是: ["shì", "sein (ist, bin, bist …)"]
+  有: ["yǒu", "haben / es gibt"]
+  在: ["zài", "in / sein (Ort)"]
+  很: ["hěn", "sehr"]
+  也: ["yě", "auch"]
+  和: ["hé", "und"]
+  人: ["rén", "Mensch"]
+  一个: ["yī ge", "ein(e)"]
+  很多: ["hěn duō", "viele"]
+  买: ["mǎi", "kaufen"]
+  买了: ["mǎi le", "kaufte"]
+  面包: ["miànbāo", "Brot"]
+  说: ["shuō", "sagen"]
+  去: ["qù", "gehen"]
+  太: ["tài", "zu (zu groß …)"]
+  家: ["jiā", "Zuhause / Familie"]
+  妈妈: ["māma", "Mama"]
+  爸爸: ["bàba", "Papa"]
+  吃饭: ["chī fàn", "essen"]
+
+texts:
+  - title: "我的家"
+    topic: Familie
+    level: A1
+    text: "我叫王芳。我家有四口人：爸爸、妈妈、哥哥和我。爸爸是老师。妈妈在医院工作。哥哥二十岁，他是学生。我们还有一只猫。"
+    words:
+      叫: ["jiào", "heißen"]
+      王芳: ["Wáng Fāng", "Wang Fang (Name)"]
+      四: ["sì", "vier"]
+      口: ["kǒu", "(Zählwort für Familienmitglieder)"]
+      哥哥: ["gēge", "älterer Bruder"]
+      老师: ["lǎoshī", "Lehrer"]
+      医院: ["yīyuàn", "Krankenhaus"]
+      工作: ["gōngzuò", "arbeiten"]
+      二十: ["èrshí", "zwanzig"]
+      岁: ["suì", "Jahre alt"]
+      学生: ["xuésheng", "Student"]
+      我们: ["wǒmen", "wir"]
+      还: ["hái", "noch / außerdem"]
+      一只: ["yī zhī", "ein(e) (Zählwort für Tiere)"]
+      猫: ["māo", "Katze"]
+  - title: "在咖啡馆"
+    topic: Essen
+    level: A1
+    text: "李明在咖啡馆。他要一杯咖啡和一个面包。服务员说：“二十块。”李明找他的钱。钱在哪儿？在家里！"
+    words:
+      李明: ["Lǐ Míng", "Li Ming (Name)"]
+      咖啡馆: ["kāfēiguǎn", "Café"]
+      要: ["yào", "möchten"]
+      一杯: ["yī bēi", "eine Tasse"]
+      咖啡: ["kāfēi", "Kaffee"]
+      服务员: ["fúwùyuán", "Bedienung"]
+      二十: ["èrshí", "zwanzig"]
+      块: ["kuài", "Yuan"]
+      找: ["zhǎo", "suchen"]
+      钱: ["qián", "Geld"]
+      哪儿: ["nǎr", "wo"]
+      家里: ["jiā li", "zu Hause"]
+  - title: "我喜欢看书"
+    topic: Lesen
+    level: A1
+    text: "我喜欢看书。我可以念给谁听？妹妹在睡觉。妈妈和奶奶很忙。爸爸和爷爷也很忙。我可以念给谁听？我可以念给自己听！"
+    source:
+      title: "我喜欢看书"
+      by: Letta Machoga
+      transl: dohliam
+      url: https://africanstorybook.org/reader.php?id=10547
+      license: CC BY 3.0
+    words:
+      喜欢: ["xǐhuan", "mögen"]
+      看书: ["kàn shū", "lesen (Bücher)"]
+      可以: ["kěyǐ", "können / dürfen"]
+      念: ["niàn", "vorlesen"]
+      给: ["gěi", "für / geben"]
+      谁: ["shéi", "wer / wem"]
+      听: ["tīng", "hören"]
+      妹妹: ["mèimei", "jüngere Schwester"]
+      在: ["zài", "in; hier: gerade dabei sein"]
+      睡觉: ["shuìjiào", "schlafen"]
+      奶奶: ["nǎinai", "Oma (väterlicherseits)"]
+      忙: ["máng", "beschäftigt"]
+      爷爷: ["yéye", "Opa (väterlicherseits)"]
+      自己: ["zìjǐ", "selbst; hier: mir selbst"]
+  - title: "你在做什么？"
+    topic: Alltag
+    level: A1
+    text: "我在唱歌。她在挥手。我在拍手。他在叫朋友。我在回答。她在听。你在做什么？"
+    source:
+      title: "你在做什么？"
+      by: Nina Orange
+      transl: dohliam
+      url: https://africanstorybook.org/reader.php?id=7292
+      license: CC BY 3.0
+    words:
+      在: ["zài", "in; hier: gerade dabei sein"]
+      唱歌: ["chàng gē", "singen"]
+      挥手: ["huī shǒu", "winken"]
+      拍手: ["pāi shǒu", "klatschen"]
+      叫: ["jiào", "rufen"]
+      朋友: ["péngyou", "Freund"]
+      回答: ["huídá", "antworten"]
+      听: ["tīng", "zuhören"]
+      做: ["zuò", "machen"]
+      什么: ["shénme", "was"]
+  - title: "很高的人"
+    topic: Geschichte
+    level: A2
+    text: "有一个人，他太高了。他的门太低，他的床太短，他的自行车也太小。他做了一个很高的门和一张很长的床。他买了一辆很大的自行车。他坐在一把很高的椅子上吃饭。后来，他离开了家，住在一个很大的森林里。他在那里住了很多年。"
+    source:
+      title: "一个很高的人"
+      by: Cornelius Gulere
+      transl: dohliam
+      url: https://africanstorybook.org/reader.php?id=918
+      license: CC BY 3.0
+    words:
+      高: ["gāo", "groß / hoch"]
+      了: ["le", "(etwas ist so geworden; bei 太: Betonung)"]
+      门: ["mén", "Tür"]
+      低: ["dī", "niedrig"]
+      床: ["chuáng", "Bett"]
+      短: ["duǎn", "kurz"]
+      自行车: ["zìxíngchē", "Fahrrad"]
+      小: ["xiǎo", "klein"]
+      做了: ["zuò le", "machte"]
+      一张: ["yī zhāng", "ein(e) (Zählwort für Flaches)"]
+      长: ["cháng", "lang"]
+      一辆: ["yī liàng", "ein(e) (Zählwort für Fahrzeuge)"]
+      大: ["dà", "groß"]
+      坐: ["zuò", "sitzen"]
+      一把: ["yī bǎ", "ein(e) (Zählwort für Dinge mit Griff)"]
+      椅子: ["yǐzi", "Stuhl"]
+      上: ["shàng", "auf"]
+      后来: ["hòulái", "später"]
+      离开了: ["líkāi le", "verließ"]
+      住: ["zhù", "wohnen"]
+      森林: ["sēnlín", "Wald"]
+      里: ["lǐ", "in / innen"]
+      那里: ["nàli", "dort"]
+      住了: ["zhù le", "wohnte"]
+      年: ["nián", "Jahre"]
+  - title: "汤姆卖香蕉"
+    topic: Geschichte
+    level: A2
+    text: "汤姆去市场卖香蕉。很多人在市场买水果，但是没有人买汤姆的香蕉。人们说：“在我们这儿，只有女人卖水果。”汤姆不走。他说：“快来买我的香蕉！又大又甜！”一个女人看了看，买了五根。然后很多人来买。汤姆的香蕉都卖完了。他买了糖和面包，高兴地回家了。"
+    source:
+      title: "卖香蕉的汤姆"
+      by: Humphreys Odunga
+      transl: Vicky Liu
+      url: https://africanstorybook.org/reader.php?id=13627
+      license: CC BY 4.0
+    words:
+      汤姆: ["Tāngmǔ", "Tom (Name)"]
+      市场: ["shìchǎng", "Markt"]
+      卖: ["mài", "verkaufen"]
+      香蕉: ["xiāngjiāo", "Bananen"]
+      水果: ["shuǐguǒ", "Obst"]
+      但是: ["dànshì", "aber"]
+      没有人: ["méiyǒu rén", "niemand"]
+      人们: ["rénmen", "die Leute"]
+      我们这儿: ["wǒmen zhèr", "bei uns"]
+      只有: ["zhǐyǒu", "nur"]
+      女人: ["nǚrén", "Frau / Frauen"]
+      不: ["bù", "nicht"]
+      走: ["zǒu", "weggehen"]
+      快来: ["kuài lái", "kommt schnell"]
+      又大又甜: ["yòu dà yòu tián", "groß und süß"]
+      看了看: ["kàn le kàn", "schaute kurz"]
+      五根: ["wǔ gēn", "fünf (Zählwort für Längliches)"]
+      然后: ["ránhòu", "danach"]
+      来: ["lái", "kommen"]
+      都: ["dōu", "alle"]
+      卖完了: ["mài wán le", "ausverkauft"]
+      糖: ["táng", "Zucker"]
+      高兴地: ["gāoxìng de", "fröhlich"]
+      回家了: ["huí jiā le", "ging nach Hause"]

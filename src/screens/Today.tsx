@@ -76,7 +76,7 @@ export default function Today() {
             <span className="round"><TabBook size={20} color="var(--ink)" /></span>
             <span className="grow">
               <span className="name">Lesen</span>
-              <span className="sub">Kurze Texte, Wörter antippen</span>
+              <span className="sub">Kurze Texte, Wörter als Karten merken</span>
             </span>
             <ChevronRight color="var(--ink)" />
           </Link>

@@ -1,0 +1,261 @@
+# Kurze Texte für „Lesen“, vom leichtesten zum schwersten. Aufbau wie in content/fr/texts.yaml.
+verbs:
+  va a tener: tener
+  no se va: ir
+  era: ser
+  eran: ser
+  estaban: estar
+  salió: salir
+  hicieron: hacer
+  llevaron: llevar
+  trabajaban: trabajar
+  se fue: ir
+  compren: comprar
+  cantando: cantar
+glossary:
+  "un": "ein"
+  "una": "eine"
+  "el": "der / das"
+  "la": "die"
+  "los": "die (Plural)"
+  "las": "die (Plural)"
+  "de": "von / aus"
+  "y": "und"
+  "pero": "aber"
+  "con": "mit"
+  "sin": "ohne"
+  "en": "in"
+  "mi": "mein(e)"
+  "mis": "meine (Plural)"
+  "su": "sein(e) / ihr(e)"
+  "muy": "sehr"
+  "no": "nicht"
+  "es": "ist"
+  "está": "ist (Ort oder Zustand)"
+  "están": "sind (Ort oder Zustand)"
+  "tiene": "hat"
+  "en casa": "zu Hause"
+  "casa": "Haus"
+  "mucha": "viel"
+  "muchos": "viele"
+  "dinero": "Geld"
+
+texts:
+  - title: "Mi familia"
+    topic: Familie
+    level: A1
+    text: "Me llamo Lucía. Tengo un hermano y una hermana. Mi hermano tiene diez años. Mis padres trabajan mucho. Los domingos comemos en casa de mis abuelos. ¡Mi abuela hace una paella muy rica!"
+    words:
+      "me llamo": "ich heiße"
+      "lucía": "Lucía (Name)"
+      "tengo": "ich habe"
+      "hermano": "Bruder"
+      "hermana": "Schwester"
+      "tiene": "hat; beim Alter: ist"
+      "diez": "zehn"
+      "años": "Jahre"
+      "padres": "Eltern"
+      "trabajan": "arbeiten"
+      "mucho": "viel"
+      "los domingos": "sonntags"
+      "comemos": "wir essen"
+      "en casa de": "bei"
+      "abuelos": "Großeltern"
+      "abuela": "Großmutter"
+      "hace": "macht"
+      "paella": "Paella (Reisgericht)"
+      "rica": "lecker (feminin)"
+  - title: "En el café"
+    topic: Essen
+    level: A1
+    text: "Pablo está en un café. Quiere un café con leche y un bocadillo. La camarera es muy simpática. «Son seis euros.» Pablo busca su dinero. ¡Ay, no! Está en casa."
+    words:
+      "pablo": "Pablo (Name)"
+      "café": "Café; auch: Kaffee"
+      "quiere": "möchte"
+      "café con leche": "Milchkaffee"
+      "bocadillo": "belegtes Brötchen"
+      "camarera": "Kellnerin"
+      "simpática": "nett (feminin)"
+      "son": "sind; hier: das macht"
+      "seis": "sechs"
+      "euros": "Euro"
+      "busca": "sucht"
+      "ay": "oh"
+      "no": "nein"
+  - title: "Me gusta leer"
+    topic: Lesen
+    level: A1
+    text: "Me gusta leer. ¿Para quién puedo leer? Mi hermana duerme. Mi madre y mi abuela están ocupadas. Mi padre y mi abuelo también están ocupados. ¿Para quién puedo leer? ¡Puedo leer para mí!"
+    source:
+      title: "¡Me gusta leer!"
+      by: Letta Machoga
+      transl: Espen Stranger-Johannessen
+      url: https://africanstorybook.org/reader.php?id=10547
+      license: CC BY 3.0
+    words:
+      "me gusta": "ich mag (wörtlich: mir gefällt)"
+      "leer": "lesen; hier: vorlesen"
+      "para": "für"
+      "quién": "wen"
+      "puedo": "ich kann"
+      "hermana": "Schwester"
+      "duerme": "schläft"
+      "madre": "Mutter"
+      "abuela": "Großmutter"
+      "ocupadas": "beschäftigt (feminin, Mehrzahl)"
+      "padre": "Vater"
+      "abuelo": "Großvater"
+      "también": "auch"
+      "ocupados": "beschäftigt (Mehrzahl)"
+      "mí": "mich"
+  - title: "El cocodrilo tiene hambre"
+    topic: Geschichte
+    level: A1
+    text: "Un cocodrilo tiene mucha hambre. Busca comida, despacio y sin ruido. Y de repente, ¡el cocodrilo ataca! Ahora ya no tiene hambre y está muy contento. Pero mañana va a tener hambre otra vez."
+    source:
+      title: "El cocodrilo hambriento"
+      by: Christian G.
+      transl: Karina Vásquez
+      url: https://africanstorybook.org/reader.php?id=7043
+      license: CC BY 3.0
+    words:
+      "cocodrilo": "Krokodil"
+      "hambre": "Hunger"
+      "busca": "sucht"
+      "comida": "Essen"
+      "despacio": "langsam"
+      "ruido": "Lärm / Geräusch"
+      "de repente": "plötzlich"
+      "ataca": "greift an"
+      "ahora": "jetzt"
+      "ya no": "nicht mehr"
+      "contento": "zufrieden"
+      "mañana": "morgen"
+      "va a tener": "wird haben"
+      "otra vez": "wieder"
+  - title: "Un hombre muy alto"
+    topic: Geschichte
+    level: A2
+    text: "Un hombre es demasiado alto. Su puerta es demasiado baja, su cama es demasiado corta y su bicicleta es demasiado pequeña. Entonces hace una puerta muy alta y una cama muy larga. Compra una bicicleta muy grande. Come con un tenedor muy largo. Al final sale de su casa y vive muchos años en un bosque grande."
+    source:
+      title: "Un hombre muy alto"
+      by: Cornelius Gulere
+      transl: Karina Vásquez
+      url: https://africanstorybook.org/reader.php?id=918
+      license: CC BY 3.0
+    words:
+      "hombre": "Mann"
+      "demasiado": "zu (zu viel, zu groß …)"
+      "alto": "groß / hoch"
+      "puerta": "Tür"
+      "baja": "niedrig (feminin)"
+      "cama": "Bett"
+      "corta": "kurz (feminin)"
+      "bicicleta": "Fahrrad"
+      "pequeña": "klein (feminin)"
+      "entonces": "dann / also"
+      "hace": "macht"
+      "alta": "hoch (feminin)"
+      "larga": "lang (feminin)"
+      "compra": "kauft"
+      "grande": "groß"
+      "come": "isst"
+      "tenedor": "Gabel"
+      "largo": "lang"
+      "al final": "am Ende"
+      "sale": "geht hinaus"
+      "vive": "lebt"
+      "años": "Jahre"
+      "bosque": "Wald"
+  - title: "Tom vende plátanos"
+    topic: Geschichte
+    level: A2
+    text: "Tom va al mercado con una cesta de plátanos maduros. La gente compra fruta, pero nadie compra los plátanos de Tom. «Aquí solo las mujeres venden fruta», dice la gente. Pero Tom no se va. Grita: «¡Compren mis plátanos!» Una mujer mira los plátanos y compra cinco. Después vienen más personas. Pronto la cesta está vacía. Tom cuenta su dinero, compra jabón, azúcar y pan, y vuelve a casa."
+    source:
+      title: "Tom, el vendedor de plátanos"
+      by: Humphreys Odunga
+      transl: Karina Vásquez
+      url: https://africanstorybook.org/reader.php?id=13627
+      license: CC BY 4.0
+    words:
+      "tom": "Tom (Name)"
+      "va": "geht"
+      "al": "zum / auf den"
+      "mercado": "Markt"
+      "cesta": "Korb"
+      "plátanos": "Bananen"
+      "maduros": "reif (Mehrzahl)"
+      "gente": "Leute (im Spanischen Einzahl)"
+      "compra": "kauft; bei la gente: kaufen"
+      "fruta": "Obst"
+      "nadie": "niemand"
+      "aquí": "hier"
+      "solo": "nur"
+      "mujeres": "Frauen"
+      "venden": "verkaufen"
+      "dice": "sagt; bei la gente: sagen"
+      "no se va": "geht nicht weg"
+      "grita": "ruft"
+      "compren": "kauft (Aufforderung)"
+      "mujer": "Frau"
+      "mira": "schaut an"
+      "cinco": "fünf"
+      "después": "danach"
+      "vienen": "kommen"
+      "más": "mehr"
+      "personas": "Personen"
+      "pronto": "bald"
+      "vacía": "leer (feminin)"
+      "cuenta": "zählt"
+      "jabón": "Seife"
+      "azúcar": "Zucker"
+      "pan": "Brot"
+      "vuelve": "kehrt zurück"
+      "a casa": "nach Hause"
+  - title: "Los niños de cera"
+    topic: Märchen
+    level: B1
+    text: "Había una vez una familia muy feliz. Pero los niños eran de cera. Trabajaban por la noche, porque el sol era peligroso para ellos. Un día, uno de los chicos salió al sol. ¡Se derritió! Sus hermanos estaban muy tristes. Con la cera hicieron un pájaro y lo llevaron a una montaña. Por la mañana salió el sol, y el pájaro se fue cantando."
+    source:
+      title: "Niños de cera"
+      by: Märchen aus dem südlichen Afrika
+      transl: Karina Vásquez
+      url: https://africanstorybook.org/reader.php?id=2181
+      license: CC BY 3.0
+    words:
+      "había una vez": "es war einmal"
+      "familia": "Familie"
+      "feliz": "glücklich"
+      "niños": "Kinder"
+      "eran": "waren"
+      "de cera": "aus Wachs"
+      "trabajaban": "arbeiteten"
+      "por la noche": "nachts"
+      "porque": "weil"
+      "sol": "Sonne"
+      "el": "der / das; hier: die (sol ist maskulin)"
+      "era": "war"
+      "peligroso": "gefährlich"
+      "para": "für"
+      "ellos": "sie (Mehrzahl)"
+      "un día": "eines Tages"
+      "uno": "einer"
+      "chicos": "Jungen"
+      "salió": "ging hinaus; beim sol: ging auf"
+      "al": "in die"
+      "se derritió": "er schmolz"
+      "sus": "seine (Plural)"
+      "hermanos": "Geschwister / Brüder"
+      "estaban": "waren (Zustand)"
+      "tristes": "traurig (Mehrzahl)"
+      "cera": "Wachs"
+      "hicieron": "machten sie"
+      "pájaro": "Vogel"
+      "lo": "ihn"
+      "llevaron": "brachten sie"
+      "a": "zu / auf"
+      "montaña": "Berg"
+      "por la mañana": "am Morgen"
+      "se fue": "flog weg / ging weg"
+      "cantando": "singend"

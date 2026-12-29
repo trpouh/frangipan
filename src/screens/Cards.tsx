@@ -3,10 +3,11 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { course } from '../course'
 import { decks } from '../data/cards'
 import type { CardDef, DeckId } from '../data/types'
-import { normalize, pinyinMarks } from '../lib/check'
+import { normalize } from '../lib/check'
 import { maturity, formatDelay } from '../lib/srs'
-import { activeCards, addCustom, currentStreak, deleteCustom, dueCards, useAppState, useNow, type AppState } from '../store'
+import { activeCards, currentStreak, deleteCustom, dueCards, useAppState, useNow, type AppState } from '../store'
 import { Back, Bolt, Close, Plus, Search } from '../components/Icons'
+import AddCard from '../components/AddCard'
 import { PageHead } from '../components/ui'
 
 type Filter = 'all' | 'due' | 'hard' | 'new'
@@ -171,42 +172,6 @@ export function DeckDetail() {
       <div className="list">
         {shown.slice(0, 300).map((c) => <CardRow key={c.id} c={c} s={s} now={now} />)}
         {shown.length === 0 && <div className="empty">{deck === 'mistakes' ? 'Noch keine Fehler gesammelt – ' + course().text.noMistakes : 'Keine Karten.'}</div>}
-      </div>
-    </div>
-  )
-}
-
-function AddCard({ onClose }: { onClose: () => void }) {
-  const [deck, setDeck] = useState<'vocab' | 'phrase'>('vocab')
-  const [fr, setFr] = useState('')
-  const [de, setDe] = useState('')
-  const [note, setNote] = useState('')
-  const [py, setPy] = useState('')
-  const ok = fr.trim() && de.trim()
-  const save = () => {
-    if (!ok) return
-    addCustom({ fr: fr.trim(), de: de.trim(), note: note.trim() || undefined, py: pinyinMarks(py.trim()) || undefined }, deck)
-    onClose()
-  }
-  return (
-    <div className="modal-bg" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h2 className="title">Neue Karte</h2>
-          <button onClick={onClose} aria-label="Schließen"><Close /></button>
-        </div>
-        <div className="seg" style={{ alignSelf: 'flex-start' }}>
-          <button className={deck === 'vocab' ? 'on' : ''} onClick={() => setDeck('vocab')}>Vokabel</button>
-          <button className={deck === 'phrase' ? 'on' : ''} onClick={() => setDeck('phrase')}>Phrase</button>
-        </div>
-        <div className="field"><label>{course().name}</label><input autoFocus lang={course().id} value={fr} onChange={(e) => setFr(e.target.value)} placeholder={course().text.sampleCard[0]} /></div>
-        {course().reading && (
-          <div className="field"><label>Pinyin (optional)</label><input lang="zh-Latn" value={py} onChange={(e) => setPy(e.target.value)} placeholder="miànbāo diàn oder mian4bao1 dian4" autoCapitalize="off" autoCorrect="off" spellCheck={false} /></div>
-        )}
-        <div className="field"><label>Deutsch</label><input value={de} onChange={(e) => setDe(e.target.value)} placeholder={course().text.sampleCard[1]} /></div>
-        <div className="field"><label>Notiz (optional)</label><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="z. B. Merkhilfe" onKeyDown={(e) => e.key === 'Enter' && save()} /></div>
-        <p className="small muted" style={{ margin: 0 }}>Wird in beide Richtungen abgefragt: DE → {course().code} und {course().code} → DE.</p>
-        <button className="btn primary" disabled={!ok} onClick={save}>Karte anlegen</button>
       </div>
     </div>
   )

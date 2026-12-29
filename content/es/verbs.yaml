@@ -41,3 +41,83 @@ vivir:
   inf: vivir
   de: wohnen, leben
   present: [ vivo, vives, vive, vivimos, vivís, viven ]
+# Verben aus den Lesetexten
+hacer:
+  inf: hacer
+  de: machen
+  present: [ hago, haces, hace, hacemos, hacéis, hacen ]
+  note: Nur yo ist unregelmäßig – hago.
+ir:
+  inf: ir
+  de: gehen
+  present: [ voy, vas, va, vamos, vais, van ]
+  note: ir a + Infinitiv = Zukunft – voy a comer.
+poder:
+  inf: poder
+  de: können
+  present: [ puedo, puedes, puede, podemos, podéis, pueden ]
+  note: o wird zu ue, außer bei nosotros und vosotros.
+dormir:
+  inf: dormir
+  de: schlafen
+  present: [ duermo, duermes, duerme, dormimos, dormís, duermen ]
+  note: o wird zu ue, außer bei nosotros und vosotros.
+decir:
+  inf: decir
+  de: sagen
+  present: [ digo, dices, dice, decimos, decís, dicen ]
+venir:
+  inf: venir
+  de: kommen
+  present: [ vengo, vienes, viene, venimos, venís, vienen ]
+volver:
+  inf: volver
+  de: zurückkommen
+  present: [ vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven ]
+  note: o wird zu ue, außer bei nosotros und vosotros.
+contar:
+  inf: contar
+  de: "zählen, erzählen"
+  present: [ cuento, cuentas, cuenta, contamos, contáis, cuentan ]
+  note: o wird zu ue, außer bei nosotros und vosotros.
+salir:
+  inf: salir
+  de: "hinausgehen, ausgehen"
+  present: [ salgo, sales, sale, salimos, salís, salen ]
+  note: Nur yo ist unregelmäßig – salgo.
+buscar:
+  inf: buscar
+  de: suchen
+  present: [ busco, buscas, busca, buscamos, buscáis, buscan ]
+leer:
+  inf: leer
+  de: lesen
+  present: [ leo, lees, lee, leemos, leéis, leen ]
+atacar:
+  inf: atacar
+  de: angreifen
+  present: [ ataco, atacas, ataca, atacamos, atacáis, atacan ]
+comprar:
+  inf: comprar
+  de: kaufen
+  present: [ compro, compras, compra, compramos, compráis, compran ]
+vender:
+  inf: vender
+  de: verkaufen
+  present: [ vendo, vendes, vende, vendemos, vendéis, venden ]
+gritar:
+  inf: gritar
+  de: "rufen, schreien"
+  present: [ grito, gritas, grita, gritamos, gritáis, gritan ]
+mirar:
+  inf: mirar
+  de: anschauen
+  present: [ miro, miras, mira, miramos, miráis, miran ]
+llevar:
+  inf: llevar
+  de: "tragen, bringen"
+  present: [ llevo, llevas, lleva, llevamos, lleváis, llevan ]
+cantar:
+  inf: cantar
+  de: singen
+  present: [ canto, cantas, canta, cantamos, cantáis, cantan ]

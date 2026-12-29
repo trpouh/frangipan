@@ -1,5 +1,28 @@
 # Kurze Texte für „Lesen“, vom leichtesten zum schwersten.
 # glossary: gilt für alle Texte. words: nur für diesen Text, geht vor. Übersetzt wird die Form, wie sie im Text steht.
+# verbs: Formen, die nicht in verbs.yaml stehen (Imparfait, « c'est » …) → Verb oder [ Verb, Zeitform ]; false = sieht nur aus wie ein Verb.
+# level: unsere Einschätzung. source: Pflicht bei Geschichten von anderen (Lizenz CC BY).
+verbs:
+  c'est: être
+  c'était: être
+  t'es: être
+  était: être
+  étaient: être
+  voulait: vouloir
+  voulaient: vouloir
+  savaient: savoir
+  gardait: garder
+  le regardait: regarder
+  travaillaient: travailler
+  venait: venir
+  ça fait: faire
+  t'attend: attendre
+  a-t-il pensé: [ penser, passe ]
+  a-t-il demandé: [ demander, passe ]
+  n'attaches pas: attacher
+  s'est cassé: [ casser, passe ]
+  a commencé à: [ commencer, passe ]
+  est à: être
 glossary:
   je: ich
   j': ich
@@ -45,6 +68,7 @@ glossary:
 texts:
   - title: Le petit déjeuner
     topic: Essen
+    level: A1
     text: "Paul prend son petit déjeuner. Il mange du pain avec du beurre. Il boit un café sans sucre. Son chat regarde le pain. Paul dit : « Non, c'est pour moi ! »"
     words:
       paul: Paul (Name)
@@ -61,6 +85,7 @@ texts:
       moi: mich
   - title: Ma famille
     topic: Familie
+    level: A1
     text: "Je m'appelle Léa. J'ai un frère et une sœur. Mon frère a dix ans. Ma sœur est étudiante à Lyon. Le dimanche, nous mangeons ensemble chez mes parents."
     words:
       m'appelle: heiße
@@ -79,6 +104,7 @@ texts:
       à: in
   - title: Au marché
     topic: Einkaufen
+    level: A1
     text: "Le samedi, Marie va au marché. Elle achète des pommes, du fromage et des fleurs. Le vendeur est très gentil. « Ça fait douze euros, madame. » Marie cherche son argent. Oh non ! Il est à la maison."
     words:
       le samedi: samstags
@@ -102,6 +128,7 @@ texts:
       il: "er; hier: es (l'argent ist maskulin)"
   - title: Il pleut
     topic: Wetter
+    level: A1
     text: "Aujourd'hui, il pleut. Thomas ne veut pas sortir. Il reste à la maison et lit un livre. À midi, il fait une soupe. Et maintenant ? Le soleil est là !"
     words:
       aujourd'hui: heute
@@ -121,8 +148,64 @@ texts:
       soleil: Sonne
       le: "der / das; hier: die (soleil ist maskulin)"
       là: da
+  - title: J'aime lire
+    topic: Lesen
+    level: A1
+    text: "J'aime lire. À qui est-ce que je peux lire une histoire ? Ma sœur dort. Ma mère et ma grand-mère travaillent. Mon père et mon grand-père sont occupés. Alors, je lis pour moi !"
+    source:
+      title: "J’aime lire"
+      by: Letta Machoga
+      transl: Lina Scarpellini (Translators without Borders)
+      url: https://africanstorybook.org/reader.php?id=10547
+      license: CC BY 3.0
+    words:
+      "aime": "mag"
+      "lire": "lesen; hier: vorlesen"
+      "à qui": "wem"
+      "est-ce que": "(leitet eine Frage ein)"
+      "peux": "kann"
+      "histoire": "Geschichte"
+      "sœur": "Schwester"
+      "dort": "schläft"
+      "mère": "Mutter"
+      "grand-mère": "Großmutter"
+      "travaillent": "arbeiten"
+      "père": "Vater"
+      "grand-père": "Großvater"
+      "sont": "sind"
+      "occupés": "beschäftigt"
+      "alors": "also / dann"
+      "lis": "lese"
+      "moi": "mich"
+  - title: Le crocodile a faim
+    topic: Geschichte
+    level: A1
+    text: "Un crocodile a très faim. Il cherche à manger, lentement et sans bruit. Et soudain, le crocodile attaque ! Maintenant, il n'a plus faim. Il est content. Mais demain, il va avoir faim de nouveau."
+    source:
+      title: "Le crocodile qui avait très faim"
+      by: Christian G.
+      transl: Marianne Pasty-Abdul Wahid (Translators without Borders)
+      url: https://africanstorybook.org/reader.php?id=7043
+      license: CC BY 3.0
+    words:
+      "crocodile": "Krokodil"
+      "a": "hat"
+      "faim": "Hunger"
+      "cherche": "sucht"
+      "à manger": "etwas zu essen"
+      "lentement": "langsam"
+      "bruit": "Lärm / Geräusch"
+      "soudain": "plötzlich"
+      "attaque": "greift an"
+      "maintenant": "jetzt"
+      "n'a plus": "hat kein(e) … mehr"
+      "content": "zufrieden"
+      "demain": "morgen"
+      "va avoir": "wird haben"
+      "de nouveau": "wieder"
   - title: Dans le train
     topic: Unterwegs
+    level: A2
     text: "Le train part à huit heures. Nina arrive à la gare à huit heures moins cinq. Elle court vite. Elle trouve sa place et ferme les yeux. Une heure plus tard, une voix dit : « Bienvenue à Bruxelles ! » Mais Nina voulait aller à Paris."
     words:
       train: Zug
@@ -148,6 +231,7 @@ texts:
       paris: Paris
   - title: Un samedi à Paris
     topic: Vergangenheit
+    level: A2
     text: "Hier, nous sommes allés à Paris. Nous avons visité un musée et mangé une crêpe. Le soir, nous avons vu la tour Eiffel. J'ai pris beaucoup de photos. Ce matin, je suis très fatiguée, mais contente."
     words:
       hier: gestern
@@ -171,6 +255,7 @@ texts:
       contente: zufrieden / froh (feminin)
   - title: Le gâteau
     topic: Geburtstag
+    level: A2
     text: "Demain, c'est l'anniversaire de Julie. Son ami Karim va faire un gâteau. Il a des œufs, de la farine et du chocolat, mais il n'y a plus de sucre. Il sonne chez la voisine. C'est Julie ! « Un gâteau ? Pour qui ? »"
     words:
       demain: morgen
@@ -190,6 +275,7 @@ texts:
       qui: wen
   - title: T'es où ?
     topic: Chat · Alltagssprache
+    level: A2
     text: |-
       – T'es où ? On est au café et y a plus de place !
       – J'arrive ! J'ai pas trouvé mon vélo.
@@ -218,3 +304,221 @@ texts:
       un: "ein; un truc = etwas"
       chaud: warm / heiß
       s'te plaît: "bitte (locker für s'il te plaît)"
+  - title: Tom le vendeur de bananes
+    topic: Geschichte
+    level: A2
+    text: "Tom va au marché avec un plateau de bananes mûres. Les gens achètent des fruits, mais personne n'achète les bananes de Tom. « Ici, seules les femmes vendent des fruits », disent les gens. Tom continue. Il crie : « Achetez mes bananes ! » Une femme regarde les bananes et choisit les plus belles. Puis d'autres gens viennent. Bientôt, le plateau est vide. Tom compte son argent. Il achète du savon, du sucre et du pain, et il rentre à la maison."
+    source:
+      title: "Tom le vendeur de bananes"
+      by: Humphreys Odunga
+      transl: Alexandra Danahy
+      url: https://africanstorybook.org/reader.php?id=13627
+      license: CC BY 4.0
+    words:
+      "tom": "Tom (Name)"
+      "au": "zum / auf den"
+      "marché": "Markt"
+      "plateau": "Tablett"
+      "bananes": "Bananen"
+      "mûres": "reif"
+      "gens": "Leute"
+      "achètent": "kaufen"
+      "fruits": "Obst / Früchte"
+      "personne n'": "niemand"
+      "achète": "kauft"
+      "ici": "hier"
+      "seules": "nur (wörtlich: allein)"
+      "femmes": "Frauen"
+      "vendent": "verkaufen"
+      "disent": "sagen"
+      "continue": "macht weiter"
+      "crie": "ruft"
+      "achetez": "kauft (Aufforderung)"
+      "femme": "Frau"
+      "regarde": "schaut an"
+      "choisit": "sucht aus"
+      "les plus belles": "die schönsten"
+      "puis": "dann"
+      "d'autres": "andere"
+      "viennent": "kommen"
+      "bientôt": "bald"
+      "vide": "leer"
+      "compte": "zählt"
+      "son": "sein"
+      "argent": "Geld"
+      "savon": "Seife"
+      "pain": "Brot"
+      "rentre": "geht zurück"
+      "à la maison": "nach Hause"
+  - title: Les enfants de cire
+    topic: Märchen
+    level: A2
+    text: "Il était une fois une famille heureuse. Mais les enfants étaient en cire ! Ils travaillaient la nuit, parce que le soleil était dangereux pour eux. Un jour, un des garçons est sorti au soleil. Il a fondu ! Ses frères étaient très tristes. Avec la cire, ils ont fait un oiseau. Ils ont porté leur frère sur une montagne. Le matin, le soleil est arrivé et l'oiseau est parti en chantant."
+    source:
+      title: "Les enfants de cire"
+      by: Märchen aus dem südlichen Afrika
+      transl: Alexandra Danahy
+      url: https://africanstorybook.org/reader.php?id=2181
+      license: CC BY 3.0
+    words:
+      "il était une fois": "es war einmal"
+      "famille": "Familie"
+      "heureuse": "glücklich (feminin)"
+      "enfants": "Kinder"
+      "étaient": "waren"
+      "en cire": "aus Wachs"
+      "ils": "sie (Mehrzahl)"
+      "travaillaient": "arbeiteten"
+      "la nuit": "nachts"
+      "parce que": "weil"
+      "soleil": "Sonne"
+      "le": "der / das; hier: die (soleil ist maskulin)"
+      "était": "war"
+      "dangereux": "gefährlich"
+      "eux": "sie (Mehrzahl)"
+      "un jour": "eines Tages"
+      "un des": "einer der"
+      "garçons": "Jungen"
+      "est sorti": "ist hinausgegangen"
+      "au": "in die"
+      "a fondu": "ist geschmolzen"
+      "ses": "seine"
+      "frères": "Brüder"
+      "tristes": "traurig"
+      "cire": "Wachs"
+      "ont fait": "haben gemacht"
+      "oiseau": "Vogel"
+      "ont porté": "haben getragen"
+      "leur": "ihren"
+      "frère": "Bruder"
+      "sur": "auf"
+      "montagne": "Berg"
+      "le matin": "am Morgen"
+      "est arrivé": "ist gekommen"
+      "est parti": "ist weggeflogen / ist weggegangen"
+      "en chantant": "singend"
+  - title: La poule et le mille-pattes
+    topic: Märchen
+    level: B1
+    text: "La poule et le mille-pattes étaient amis, mais ils voulaient toujours être les meilleurs. Un jour, ils ont joué au football. La poule était rapide, mais le mille-pattes était encore plus rapide. Il a marqué cinq buts, la poule un seul. Elle était tellement furieuse qu'elle a ouvert le bec et a avalé son ami ! La maman du mille-pattes a cherché son enfant. Soudain, elle a entendu une petite voix : « Aide-moi, maman ! » La voix venait du ventre de la poule. « Fais une mauvaise odeur ! » a crié la maman. La poule a toussé, et le mille-pattes est sorti. Depuis ce jour, les poules et les mille-pattes ne sont plus amis."
+    source:
+      title: "La poule et le millepatte"
+      by: Winny Asara
+      transl: Isabelle Duston, Véronique Biddau
+      url: https://africanstorybook.org/reader.php?id=9094
+      license: CC BY 3.0
+    words:
+      "poule": "Henne"
+      "mille-pattes": "Tausendfüßler"
+      "étaient": "waren"
+      "amis": "Freunde"
+      "ils": "sie (Mehrzahl)"
+      "voulaient": "wollten"
+      "toujours": "immer"
+      "être": "sein"
+      "meilleurs": "Besten"
+      "un jour": "eines Tages"
+      "ont joué": "haben gespielt"
+      "au": "(beim Sport: jouer au …)"
+      "football": "Fußball"
+      "était": "war"
+      "rapide": "schnell"
+      "encore plus": "noch mehr"
+      "a marqué": "hat geschossen"
+      "cinq": "fünf"
+      "buts": "Tore"
+      "un seul": "ein einziges"
+      "tellement": "so"
+      "furieuse": "wütend (feminin)"
+      "qu'": "dass"
+      "a ouvert": "hat geöffnet"
+      "bec": "Schnabel"
+      "a avalé": "hat geschluckt"
+      "son": "ihr / ihren"
+      "ami": "Freund"
+      "maman": "Mama"
+      "a cherché": "hat gesucht"
+      "enfant": "Kind"
+      "soudain": "plötzlich"
+      "a entendu": "hat gehört"
+      "petite": "klein(e)"
+      "voix": "Stimme"
+      "aide-moi": "hilf mir"
+      "venait": "kam"
+      "ventre": "Bauch"
+      "fais": "mach"
+      "mauvaise": "schlecht(e)"
+      "odeur": "Geruch"
+      "a crié": "hat gerufen"
+      "a toussé": "hat gehustet"
+      "est sorti": "ist herausgekommen"
+      "depuis": "seit"
+      "ce": "diesem"
+      "jour": "Tag"
+      "poules": "Hennen"
+      "ne": "nicht (Teil 1 von ne … plus)"
+      "sont": "sind"
+      "plus": "mehr (Teil 2 von ne … plus: nicht mehr)"
+      "du": "vom / aus dem"
+  - title: Anansi et la sagesse
+    topic: Märchen
+    level: B1
+    text: "Il y a longtemps, les gens ne savaient rien. Le dieu Nyame gardait toute la sagesse du monde dans un pot. Un jour, il a donné ce pot à Anansi. Mais Anansi ne voulait pas partager. « Je vais cacher le pot en haut d'un arbre », a-t-il pensé. Il a attaché le pot à son ventre et il a commencé à grimper. C'était très difficile. Son fils le regardait. « Pourquoi est-ce que tu n'attaches pas le pot à ton dos ? » a-t-il demandé. C'était une bonne idée ! Mais Anansi était fâché : son fils était plus sage que lui. Il a jeté le pot, et le pot s'est cassé. Depuis ce jour, la sagesse est à tout le monde."
+    source:
+      title: "Anansi et la sagesse"
+      by: Märchen aus Ghana
+      transl: Alexandra Danahy
+      url: https://africanstorybook.org/reader.php?id=1938
+      license: CC BY 3.0
+    words:
+      "il y a longtemps": "vor langer Zeit"
+      "gens": "Leute"
+      "ne": "nicht (Teil 1 der Verneinung)"
+      "savaient": "wussten"
+      "rien": "nichts"
+      "dieu": "Gott"
+      "nyame": "Nyame (Name)"
+      "gardait": "bewahrte auf"
+      "toute": "ganze"
+      "sagesse": "Weisheit"
+      "du monde": "der Welt"
+      "dans": "in"
+      "pot": "Topf"
+      "un jour": "eines Tages"
+      "a donné": "hat gegeben"
+      "ce": "diesen"
+      "anansi": "Anansi (Name)"
+      "voulait": "wollte"
+      "pas": "nicht (Teil 2 von ne … pas)"
+      "partager": "teilen"
+      "vais cacher": "werde verstecken"
+      "en haut d'": "oben auf"
+      "arbre": "Baum"
+      "a-t-il pensé": "hat er gedacht"
+      "a attaché": "hat festgebunden"
+      "à": "an"
+      "ventre": "Bauch"
+      "a commencé à": "hat angefangen zu"
+      "grimper": "klettern"
+      "c'était": "das war"
+      "difficile": "schwierig"
+      "fils": "Sohn"
+      "le regardait": "schaute ihm zu"
+      "pourquoi": "warum"
+      "est-ce que": "(leitet eine Frage ein)"
+      "n'attaches pas": "bindest nicht fest"
+      "ton": "deinen"
+      "dos": "Rücken"
+      "a-t-il demandé": "hat er gefragt"
+      "bonne": "gute"
+      "idée": "Idee"
+      "était": "war"
+      "fâché": "verärgert"
+      "plus sage que": "klüger als"
+      "lui": "er"
+      "a jeté": "hat geworfen"
+      "s'est cassé": "ist zerbrochen"
+      "depuis": "seit"
+      "jour": "Tag"
+      "est à": "gehört"
+      "tout le monde": "alle / allen"

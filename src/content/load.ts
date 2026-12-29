@@ -4,7 +4,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
-import type { CourseContent, Everyday, Exercise, LangId, Lesson, Story, TenseId, Verb } from '../data/types'
+import type { CourseContent, Everyday, Exercise, LangId, Lesson, Level, Story, StoryPart, TenseId, Verb } from '../data/types'
+import { expandForm, futurProche } from '../data/forms.ts'
 
 type Obj = Record<string, unknown>
 
@@ -18,6 +19,9 @@ const EXERCISES: Record<LangId, string[]> = {
 }
 /** Languages whose text needs a reading (`py`) next to it – it is also what the word tiles are made of. */
 const READING: Partial<Record<LangId, boolean>> = { zh: true }
+const LEVELS: Level[] = ['A1', 'A2', 'B1']
+/** Only licences that allow adapting and any use, as long as the source is named */
+const LICENSES = ['CC BY 3.0', 'CC BY 4.0']
 /** The only exercises allowed in lessons without typing (`tap: true` or `kind: theory`). */
 const TAP_EXERCISES = ['choose', 'listen', 'build']
 
@@ -177,12 +181,36 @@ function checkLesson(c: Checker, lang: LangId, raw: unknown, verbs: Record<strin
 
 /** A word with the apostrophe that belongs to it: « J'ai » is two words, « week-end » one */
 const WORD = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*['’]?/gu
+/** Chinese has no spaces: every character can start a word, the glossary decides how long it is */
+const HAN_CHAR = /[\u3400-\u9fff]/g
 const wordKey = (s: string) => s.toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ').trim()
 
+type Gloss = Pick<StoryPart, 'de' | 'py'>
+type VerbRef = NonNullable<StoryPart['verb']>
+
+/** Every form in verbs.yaml → its verb. A participle alone („… et mangé“) counts as passé composé. */
+function verbForms(verbs: Record<string, Verb>, lang: LangId): Map<string, VerbRef> {
+  const forms = new Map<string, VerbRef>()
+  const add = (form: string, key: string, tense: TenseId) => {
+    const k = wordKey(form)
+    if (!forms.has(k)) forms.set(k, { key, tense })
+  }
+  const all = Object.entries(verbs)
+  for (const [key, v] of all) for (const f of [...v.present, v.inf]) add(f, key, 'present')
+  for (const [key, v] of all) {
+    for (const f of (v.passe ?? []).flatMap(expandForm)) {
+      add(f, key, 'passe')
+      add(f.split(' ').at(-1)!, key, 'passe')
+    }
+    if (lang === 'fr') for (const f of futurProche(v)) add(f, key, 'futur')
+  }
+  return forms
+}
+
 /** Cuts a text into tappable pieces. The longest entry wins, so « il y a » or « aujourd'hui » can be one piece. */
-function cutText(text: string, words: Map<string, string>): { parts: Story['parts']; missing: string[]; used: Set<string> } {
-  const found = [...text.matchAll(WORD)].map((m) => ({ from: m.index, to: m.index + m[0].length }))
-  const parts: Story['parts'] = []
+function cutText(text: string, words: Map<string, Gloss>, word: RegExp, verbOf: (key: string) => VerbRef | undefined): { parts: StoryPart[]; missing: string[]; used: Set<string> } {
+  const found = [...text.matchAll(word)].map((m) => ({ from: m.index, to: m.index + m[0].length }))
+  const parts: StoryPart[] = []
   const missing: string[] = []
   const used = new Set<string>()
   let pos = 0
@@ -192,10 +220,12 @@ function cutText(text: string, words: Map<string, string>): { parts: Story['part
     while (n > 1 && !words.has(wordKey(text.slice(from, found[i + n - 1].to)))) n--
     const { to } = found[i + n - 1]
     const t = text.slice(from, to)
-    const de = words.get(wordKey(t))
+    const key = wordKey(t)
+    const gloss = words.get(key)
+    const verb = verbOf(key)
     if (from > pos) parts.push({ t: text.slice(pos, from) })
-    parts.push({ t, de })
-    if (de) used.add(wordKey(t))
+    parts.push({ t, ...gloss, ...(verb ? { verb } : {}) })
+    if (gloss) used.add(key)
     else missing.push(t)
     pos = to
     i += n
@@ -251,24 +281,54 @@ export function loadContent(root: string, lang: LangId): CourseContent {
   let texts: Story[] = []
   if (existsSync(join(dir, 'texts.yaml'))) {
     const c = new Checker(lang, `${lang}/texts.yaml`)
-    if (READING[lang]) c.fail('', 'not supported for languages without spaces between words')
-    const o = c.obj(read('texts.yaml'), '', ['glossary', 'texts'])
-    const glossary = (v: unknown, at: string) => {
+    const o = c.obj(read('texts.yaml'), '', ['glossary', 'texts'], ['verbs'])
+    const map = (v: unknown, at: string): [string, unknown][] => {
       if (!v || typeof v !== 'object' || Array.isArray(v)) c.fail(at, 'expected a list of word: translation')
-      return Object.entries(v as Obj).map(([w, de]): [string, string] => [wordKey(w), c.str(de, `${at} "${w}"`)])
+      return Object.entries(v as Obj).map(([w, x]) => [wordKey(w), x])
     }
+    const glossary = (v: unknown, at: string) => map(v, at).map(([w, x]): [string, Gloss] => {
+      if (!READING[lang]) return [w, { de: c.str(x, `${at} "${w}"`) }]
+      const both = c.strs(x, `${at} "${w}"`)
+      if (both.length !== 2) c.fail(`${at} "${w}"`, 'expected [pinyin, German]')
+      return [w, { py: both[0], de: both[1] }]
+    })
     const shared = glossary(o.glossary, 'glossary')
+    const forms = verbForms(verbs, lang)
+    // forms that are not in the tables, or (with false) look like a verb but are none
+    const listed = new Set<string>()
+    for (const [w, key] of o.verbs === undefined ? [] : map(o.verbs, 'verbs')) {
+      listed.add(w)
+      if (key === false) {
+        forms.delete(w)
+        continue
+      }
+      const [verb, tense = 'present'] = c.strs(Array.isArray(key) ? key : [key], `verbs "${w}"`)
+      if (!verbs[verb]) c.fail(`verbs "${w}"`, `"${verb}" is not in verbs.yaml`)
+      if (!TENSES[lang].includes(tense as TenseId)) c.fail(`verbs "${w}"`, `unknown tense "${tense}"`)
+      forms.set(w, { key: verb, tense: tense as TenseId })
+    }
+    const seenWords = new Set<string>()
     texts = c.list(o.texts, 'text', (x, a) => {
-      const s = c.obj(x, a, ['title', 'topic', 'text'], ['words'])
+      const s = c.obj(x, a, ['title', 'topic', 'level', 'text'], ['words', 'source'])
       c.texts(s, ['title', 'topic', 'text'], a)
+      if (!LEVELS.includes(s.level as Level)) c.fail(`${a} level`, `must be one of ${LEVELS.join(', ')}`)
+      if (s.source !== undefined) {
+        const src = c.obj(s.source, `${a} source`, ['title', 'by', 'transl', 'url', 'license'])
+        c.texts(src, ['title', 'by', 'transl', 'url'], `${a} source`)
+        if (!LICENSES.includes(src.license as string)) c.fail(`${a} source license`, `must be one of ${LICENSES.join(', ')}`)
+      }
       const own = s.words === undefined ? [] : glossary(s.words, `${a} words`)
       const text = (s.text as string).trim()
-      const { parts, missing, used } = cutText(text, new Map([...shared, ...own]))
+      const { parts, missing, used } = cutText(text, new Map([...shared, ...own]), READING[lang] ? HAN_CHAR : WORD, (k) => forms.get(k))
       if (missing.length) c.fail(a, `no translation for ${missing.map((w) => `"${w}"`).join(', ')}`)
       const unused = own.filter(([w]) => !used.has(w)).map(([w]) => `"${w}"`)
       if (unused.length) c.fail(`${a} words`, `${unused.join(', ')} not in the text`)
-      return { title: s.title as string, topic: s.topic as string, text, parts }
+      used.forEach((w) => seenWords.add(w))
+      const { title, topic, level, source } = s as unknown as Story
+      return { title, topic, level, text, ...(source ? { source } : {}), parts }
     })
+    const idle = [...listed].filter((w) => !seenWords.has(w)).map((w) => `"${w}"`)
+    if (idle.length) c.fail('verbs', `${idle.join(', ')} not in any text`)
   }
   const readings: Record<string, string> = {}
   if (READING[lang] && existsSync(join(dir, 'readings.yaml'))) {

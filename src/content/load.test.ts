@@ -41,7 +41,7 @@ describe('loadContent', () => {
   describe('reading texts', () => {
     const texts = (glossary: string, words = '') => () => load({
       'lessons/01-a.yaml': LESSON,
-      'texts.yaml': `glossary: ${glossary}\ntexts:\n  - { title: T, topic: X, text: "Hola, por favor. L’ana hola!"${words} }\n`,
+      'texts.yaml': `glossary: ${glossary}\ntexts:\n  - { title: T, topic: X, level: A1, text: "Hola, por favor. L’ana hola!"${words} }\n`,
     }).texts[0].parts
     it('cuts a text into words with translation, the longest entry first', () => {
       const parts = texts(`{ hola: hallo, por: für, por favor: bitte, "l'": die, ana: Ana }`)()
@@ -54,6 +54,21 @@ describe('loadContent', () => {
       expect(texts(`{ hola: hallo, "l'": die }`)).toThrow('es/texts.yaml: text 1: no translation for "por", "favor", "ana"')
       expect(texts(`{ hola: hallo, por favor: bitte, "l'": die, ana: Ana }`, ', words: { adios: tschüss }')).toThrow('"adios" not in the text')
       expect(texts(`{ hola: hallo, por favor: bitte, "l'": die, ana: Ana }`, ', words: { ana: Anna }')()).toContainEqual({ t: 'ana', de: 'Anna' })
+    })
+    it('marks verb forms, listed ones too, and checks level and source', () => {
+      const text = (more: string, head = '') => () => load({
+        'lessons/01-a.yaml': LESSON,
+        'texts.yaml': `${head}glossary: { soy: bin, era: war, ana: Ana }\ntexts:\n  - { title: T, topic: X, text: "Soy Ana. Era Ana.", ${more} }\n`,
+      }).texts[0]
+      const verbs = 'verbs: { era: ser }\n'
+      expect(text('level: A1', verbs)().parts.filter((p) => p.verb)).toEqual([
+        { t: 'Soy', de: 'bin', verb: { key: 'ser', tense: 'present' } }, { t: 'Era', de: 'war', verb: { key: 'ser', tense: 'present' } },
+      ])
+      expect(text('level: A1', 'verbs: { soy: false }\n')().parts.some((p) => p.verb)).toBe(false)
+      expect(text('level: A1', 'verbs: { era: ir }\n')).toThrow('"ir" is not in verbs.yaml')
+      expect(text('level: A1', 'verbs: { fue: ser }\n')).toThrow('"fue" not in any text')
+      expect(text('level: C3')).toThrow('must be one of A1, A2, B1')
+      expect(text('level: A1, source: { title: T, by: X, transl: Y, url: Z, license: CC BY-NC 3.0 }')).toThrow('source license')
     })
   })
   it('orders lessons by file name', () => {

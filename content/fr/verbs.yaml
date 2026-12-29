@@ -167,3 +167,180 @@ se_lever:
   present: [ me lève, te lèves, se lève, nous levons, vous levez, se lèvent ]
   passe: [ me suis levé(e), t'es levé(e), s'est levé(e), nous sommes levé(e)s, vous êtes levé(e)(s), se sont levé(e)s ]
   note: "Reflexiv: das Pronomen (me, te, se …) steht vor dem Verb. Passé composé immer mit être."
+# Verben aus den Lesetexten
+chercher:
+  inf: chercher
+  de: suchen
+  present: [ cherche, cherches, cherche, cherchons, cherchez, cherchent ]
+  passe: [ ai cherché, as cherché, a cherché, avons cherché, avez cherché, ont cherché ]
+trouver:
+  inf: trouver
+  de: finden
+  present: [ trouve, trouves, trouve, trouvons, trouvez, trouvent ]
+  passe: [ ai trouvé, as trouvé, a trouvé, avons trouvé, avez trouvé, ont trouvé ]
+fermer:
+  inf: fermer
+  de: schließen
+  present: [ ferme, fermes, ferme, fermons, fermez, ferment ]
+  passe: [ ai fermé, as fermé, a fermé, avons fermé, avez fermé, ont fermé ]
+visiter:
+  inf: visiter
+  de: besichtigen
+  present: [ visite, visites, visite, visitons, visitez, visitent ]
+  passe: [ ai visité, as visité, a visité, avons visité, avez visité, ont visité ]
+sonner:
+  inf: sonner
+  de: klingeln
+  present: [ sonne, sonnes, sonne, sonnons, sonnez, sonnent ]
+  passe: [ ai sonné, as sonné, a sonné, avons sonné, avez sonné, ont sonné ]
+crier:
+  inf: crier
+  de: rufen, schreien
+  present: [ crie, cries, crie, crions, criez, crient ]
+  passe: [ ai crié, as crié, a crié, avons crié, avez crié, ont crié ]
+compter:
+  inf: compter
+  de: zählen
+  present: [ compte, comptes, compte, comptons, comptez, comptent ]
+  passe: [ ai compté, as compté, a compté, avons compté, avez compté, ont compté ]
+continuer:
+  inf: continuer
+  de: weitermachen
+  present: [ continue, continues, continue, continuons, continuez, continuent ]
+  passe: [ ai continué, as continué, a continué, avons continué, avez continué, ont continué ]
+attaquer:
+  inf: attaquer
+  de: angreifen
+  present: [ attaque, attaques, attaque, attaquons, attaquez, attaquent ]
+  passe: [ ai attaqué, as attaqué, a attaqué, avons attaqué, avez attaqué, ont attaqué ]
+porter:
+  inf: porter
+  de: tragen
+  present: [ porte, portes, porte, portons, portez, portent ]
+  passe: [ ai porté, as porté, a porté, avons porté, avez porté, ont porté ]
+marquer:
+  inf: marquer
+  de: "schießen (Tor), markieren"
+  present: [ marque, marques, marque, marquons, marquez, marquent ]
+  passe: [ ai marqué, as marqué, a marqué, avons marqué, avez marqué, ont marqué ]
+avaler:
+  inf: avaler
+  de: schlucken
+  present: [ avale, avales, avale, avalons, avalez, avalent ]
+  passe: [ ai avalé, as avalé, a avalé, avons avalé, avez avalé, ont avalé ]
+tousser:
+  inf: tousser
+  de: husten
+  present: [ tousse, tousses, tousse, toussons, toussez, toussent ]
+  passe: [ ai toussé, as toussé, a toussé, avons toussé, avez toussé, ont toussé ]
+donner:
+  inf: donner
+  de: geben
+  present: [ donne, donnes, donne, donnons, donnez, donnent ]
+  passe: [ ai donné, as donné, a donné, avons donné, avez donné, ont donné ]
+cacher:
+  inf: cacher
+  de: verstecken
+  present: [ cache, caches, cache, cachons, cachez, cachent ]
+  passe: [ ai caché, as caché, a caché, avons caché, avez caché, ont caché ]
+penser:
+  inf: penser
+  de: denken
+  present: [ pense, penses, pense, pensons, pensez, pensent ]
+  passe: [ ai pensé, as pensé, a pensé, avons pensé, avez pensé, ont pensé ]
+attacher:
+  inf: attacher
+  de: festbinden
+  present: [ attache, attaches, attache, attachons, attachez, attachent ]
+  passe: [ ai attaché, as attaché, a attaché, avons attaché, avez attaché, ont attaché ]
+grimper:
+  inf: grimper
+  de: klettern
+  present: [ grimpe, grimpes, grimpe, grimpons, grimpez, grimpent ]
+  passe: [ ai grimpé, as grimpé, a grimpé, avons grimpé, avez grimpé, ont grimpé ]
+demander:
+  inf: demander
+  de: fragen, bitten
+  present: [ demande, demandes, demande, demandons, demandez, demandent ]
+  passe: [ ai demandé, as demandé, a demandé, avons demandé, avez demandé, ont demandé ]
+rentrer:
+  inf: rentrer
+  de: nach Hause gehen
+  present: [ rentre, rentres, rentre, rentrons, rentrez, rentrent ]
+  passe: [ suis rentré(e), es rentré(e), est rentré(e), sommes rentré(e)s, êtes rentré(e)(s), sont rentré(e)s ]
+  note: Passé composé mit être.
+commencer:
+  inf: commencer
+  de: anfangen
+  present: [ commence, commences, commence, commençons, commencez, commencent ]
+  passe: [ ai commencé, as commencé, a commencé, avons commencé, avez commencé, ont commencé ]
+  note: Vor o wird c zu ç – nous commençons.
+partager:
+  inf: partager
+  de: teilen
+  present: [ partage, partages, partage, partageons, partagez, partagent ]
+  passe: [ ai partagé, as partagé, a partagé, avons partagé, avez partagé, ont partagé ]
+  note: Vor o bleibt ein e – nous partageons.
+jeter:
+  inf: jeter
+  de: werfen
+  present: [ jette, jettes, jette, jetons, jetez, jettent ]
+  passe: [ ai jeté, as jeté, a jeté, avons jeté, avez jeté, ont jeté ]
+  note: Doppeltes t, außer bei nous und vous.
+courir:
+  inf: courir
+  de: rennen
+  present: [ cours, cours, court, courons, courez, courent ]
+  passe: [ ai couru, as couru, a couru, avons couru, avez couru, ont couru ]
+attendre:
+  inf: attendre
+  de: warten
+  present: [ attends, attends, attend, attendons, attendez, attendent ]
+  passe: [ ai attendu, as attendu, a attendu, avons attendu, avez attendu, ont attendu ]
+vendre:
+  inf: vendre
+  de: verkaufen
+  present: [ vends, vends, vend, vendons, vendez, vendent ]
+  passe: [ ai vendu, as vendu, a vendu, avons vendu, avez vendu, ont vendu ]
+entendre:
+  inf: entendre
+  de: hören
+  present: [ entends, entends, entend, entendons, entendez, entendent ]
+  passe: [ ai entendu, as entendu, a entendu, avons entendu, avez entendu, ont entendu ]
+fondre:
+  inf: fondre
+  de: schmelzen
+  present: [ fonds, fonds, fond, fondons, fondez, fondent ]
+  passe: [ ai fondu, as fondu, a fondu, avons fondu, avez fondu, ont fondu ]
+choisir:
+  inf: choisir
+  de: "wählen, aussuchen"
+  present: [ choisis, choisis, choisit, choisissons, choisissez, choisissent ]
+  passe: [ ai choisi, as choisi, a choisi, avons choisi, avez choisi, ont choisi ]
+ouvrir:
+  inf: ouvrir
+  de: öffnen
+  present: [ ouvre, ouvres, ouvre, ouvrons, ouvrez, ouvrent ]
+  passe: [ ai ouvert, as ouvert, a ouvert, avons ouvert, avez ouvert, ont ouvert ]
+s_appeler:
+  inf: s'appeler
+  de: heißen
+  present: [ m'appelle, t'appelles, s'appelle, nous appelons, vous appelez, s'appellent ]
+  passe: [ me suis appelé(e), t'es appelé(e), s'est appelé(e), nous sommes appelé(e)s, vous êtes appelé(e)(s), se sont appelé(e)s ]
+  note: Doppeltes l, außer bei nous und vous.
+garder:
+  inf: garder
+  de: "aufbewahren, behalten"
+  present: [ garde, gardes, garde, gardons, gardez, gardent ]
+  passe: [ ai gardé, as gardé, a gardé, avons gardé, avez gardé, ont gardé ]
+casser:
+  inf: casser
+  de: "kaputt machen, zerbrechen"
+  present: [ casse, casses, casse, cassons, cassez, cassent ]
+  passe: [ ai cassé, as cassé, a cassé, avons cassé, avez cassé, ont cassé ]
+jouer:
+  inf: jouer
+  de: spielen
+  present: [ joue, joues, joue, jouons, jouez, jouent ]
+  passe: [ ai joué, as joué, a joué, avons joué, avez joué, ont joué ]
+  note: jouer au football – vor einem Sport steht à.

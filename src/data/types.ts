@@ -126,12 +126,35 @@ export interface Everyday {
   alt?: string[]
 }
 
-/** Short text of the reading feed, cut into pieces: words with their translation, spaces and punctuation without. */
+export type Level = 'A1' | 'A2' | 'B1'
+
+/** Piece of a reading text: a word with its translation, or spaces and punctuation (only `t`). */
+export interface StoryPart {
+  t: string
+  de?: string
+  /** pronunciation (Chinese) */
+  py?: string
+  /** the word is a form of this verb (key in verbs.yaml), used in this tense */
+  verb?: { key: string; tense: TenseId }
+}
+
+/** Where an adapted story comes from; the licence asks for all of this to be shown. */
+export interface StorySource {
+  title: string
+  by: string
+  transl: string
+  url: string
+  license: 'CC BY 3.0' | 'CC BY 4.0'
+}
+
+/** Short text of the reading feed. */
 export interface Story {
   title: string
   topic: string
+  level: Level
   text: string
-  parts: { t: string; de?: string }[]
+  source?: StorySource
+  parts: StoryPart[]
 }
 
 /** Everything that comes from content/<lang>/*.yaml */

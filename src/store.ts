@@ -2,9 +2,9 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { newState, schedule, type Rating, type SrsState } from './lib/srs'
 import { shuffle } from './lib/check'
 import { setSpeech } from './lib/speech'
-import { builtinCards, itemCards, lessonCards } from './data/cards'
+import { builtinCards, conjCards, itemCards, lessonCards } from './data/cards'
 import { cardPrefix, course, langOfCard, langOfLesson, onLangChange, type Course } from './course'
-import type { CardDef, DeckId, Item, LangId } from './data/types'
+import type { CardDef, DeckId, Item, LangId, TenseId } from './data/types'
 
 export type CardMode = 'mix' | 'type' | 'reveal'
 
@@ -214,6 +214,16 @@ export function logExercise() {
 export function addCustom(item: Item, deck: 'vocab' | 'phrase') {
   const cards = itemCards(item, deck, undefined, `${cardPrefix(course().id)}u${Date.now().toString(36)}:`).map((c) => ({ ...c, custom: true }))
   set((s) => introduce({ ...s, custom: [...s.custom, ...cards] }, cards))
+}
+
+/** Conjugation cards for single persons (0 = je). They share their ids with the lesson cards, so nothing is asked twice. */
+export function addConj(verb: string, tense: TenseId, persons: number[]) {
+  const all = conjCards(verb, tense)
+  set((s) => {
+    const cards = persons.map((p) => all[p]).filter((c) => !s.srs[c.id]).map((c) => ({ ...c, custom: true }))
+    const ids = new Set(cards.map((c) => c.id))
+    return introduce({ ...s, custom: [...s.custom.filter((c) => !ids.has(c.id)), ...cards] }, cards)
+  })
 }
 
 /** A mistake card from a cloze exercise: the front alone does not say what is asked. */
