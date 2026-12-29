@@ -1,0 +1,91 @@
+id: 21
+unit: Mein Alltag
+title: Comme on parle
+topic: Alltagssprache · so reden Franzosen wirklich
+grammar:
+  - title: Das ne fällt weg
+    trivia: "In lockeren Gesprächen lassen Franzosen das ne fast immer weg. In Briefen, Bewerbungen und Prüfungen gehört es aber hin."
+    rule: "Gesprochen reicht pas allein. Das gilt auch für plus, jamais und rien. Aus je n’ai wird j’ai, aus ce n’est wird c’est."
+    table:
+      - [ Je ne mange pas., Je mange pas. ]
+      - [ Je n’ai pas faim., J’ai pas faim. ]
+      - [ Ce n’est pas cher., C’est pas cher. ]
+      - [ Il ne vient jamais., Il vient jamais. ]
+    quiz:
+      - q: "« Je ne sais pas » – wie klingt das im Alltag?"
+        options: [ "Je ne sais.", "Je sais pas.", "Je pas sais." ]
+        answer: 1
+        explain: "Nur das ne verschwindet, pas bleibt an seinem Platz. Schnell gesprochen klingt es sogar wie « chais pas »."
+      - q: "Du schreibst eine Bewerbung. Darf das ne fehlen?"
+        options: [ "Ja, das macht jeder", "Nein, geschrieben gehört es hin" ]
+        answer: 1
+        explain: "Ohne ne klingt es gesprochen oder im Chat. In formellen Texten gilt es als Fehler."
+  - title: Verkürzen
+    trivia: "« T’es où ? » ist eine typische Handy-Nachricht: kurz, locker und genau so, wie man es spricht."
+    rule: "tu wird vor Vokal zu t’, und aus il y a wird y a. Beides ist nur locker, in korrektem Französisch bleibt tu immer ganz."
+    table:
+      - [ Tu es où ?, T’es où ? ]
+      - [ Tu as faim ?, T’as faim ? ]
+      - [ Il y a du pain., Y a du pain. ]
+      - [ Il n’y a pas de pain., Y a pas de pain. ]
+    quiz:
+      - q: "Bei welchem Satz kann tu zu t’ werden?"
+        options: [ "Tu manges ?", "Tu habites ici ?", "Tu viens ?" ]
+        answer: 1
+        explain: "Nur vor Vokal oder stummem h: « T’habites ici ? »"
+  - title: on statt nous
+    trivia: "Im Gespräch sagt kaum jemand nous allons. Als Betonung bleibt nous aber lebendig: « Nous, on reste ici. »"
+    rule: "„Wir“ heißt im Alltag on. Das Verb steht dann in der Form von il / elle."
+    table: [ [ Nous allons au cinéma., On va au cinéma. ], [ Nous ne sommes pas prêts., On est pas prêts. ] ]
+    quiz:
+      - q: "„Wir haben Hunger.“ – locker gesagt"
+        options: [ "On avons faim.", "On a faim.", "Nous a faim." ]
+        answer: 1
+        explain: "on bedeutet „wir“, nimmt aber die Verbform von il / elle: on a."
+  - title: Fragen ohne Umweg
+    trivia: "Aus que wird am Satzende quoi: « Que fais-tu ? » wird zu « Tu fais quoi ? »."
+    rule: "Im Alltag bleibt die Wortstellung wie im Aussagesatz. Das Fragewort steht oft einfach am Ende, est-ce que fällt weg."
+    table:
+      - [ Qu’est-ce que tu fais ?, Tu fais quoi ? ]
+      - [ Où est-ce que tu vas ?, Tu vas où ? ]
+      - [ Est-ce que tu viens ?, Tu viens ? ]
+    quiz:
+      - q: "« Quand est-ce que tu pars ? » – locker gesagt"
+        options: [ "Tu pars quand ?", "Pars quand tu ?", "Tu quand pars ?" ]
+        answer: 0
+        explain: "Aussagesatz + Fragewort am Ende: Tu pars + quand."
+vocab:
+  - { fr: ouais, de: ja (locker), deAlt: [ ja, jo, jep ], note: "Korrekt: oui." }
+  - { fr: le boulot, de: die Arbeit (locker), deAlt: [ die Arbeit, der Job ], note: "Korrekt: le travail." }
+  - { fr: bosser, de: arbeiten (locker), deAlt: [ arbeiten, schuften ], note: "Korrekt: travailler." }
+  - { fr: la bouffe, de: das Essen (locker), deAlt: [ das Essen ], note: "Korrekt: la nourriture. Nur unter Freunden." }
+  - { fr: le fric, de: das Geld (locker), deAlt: [ das Geld, die Kohle ], note: "Korrekt: l'argent." }
+  - { fr: la bagnole, de: das Auto (locker), deAlt: [ das Auto, die Karre ], note: "Korrekt: la voiture." }
+  - { fr: le bouquin, de: das Buch (locker), deAlt: [ das Buch ], note: "Korrekt: le livre." }
+  - { fr: les fringues, de: die Klamotten, deAlt: [ die Kleidung ], note: "Korrekt: les vêtements." }
+  - { fr: le pote, de: der Kumpel, deAlt: [ der Freund ], note: "Korrekt: l'ami." }
+  - { fr: le mec, de: der Typ, deAlt: [ der Kerl ], note: "Korrekt: l'homme. « mon mec » = mein Freund." }
+  - { fr: le truc, de: das Ding, deAlt: [ die Sache, das Dings ], note: "Korrekt: la chose. Praktisch, wenn dir ein Wort fehlt." }
+  - { fr: vachement, de: total (locker), deAlt: [ total, sehr, echt ], note: "Korrekt: très. « C'est vachement bien ! »" }
+phrases:
+  - { fr: Je sais pas., de: Ich weiß nicht. (locker), alt: [ J'sais pas., Chais pas. ], deAlt: [ Ich weiß nicht., Ich weiß es nicht. ], note: "Korrekt: Je ne sais pas." }
+  - { fr: C'est pas grave., de: Nicht schlimm. (locker), deAlt: [ Nicht schlimm., Das ist nicht schlimm., Macht nichts. ], note: "Korrekt: Ce n'est pas grave." }
+  - { fr: T'es où ?, de: Wo bist du? (locker), alt: [ Tu es où ? ], deAlt: [ Wo bist du? ], note: "Korrekt: Où es-tu ?" }
+  - { fr: Y a pas de problème., de: Kein Problem. (locker), alt: [ Y'a pas de problème., Il y a pas de problème., Pas de problème. ], deAlt: [ Kein Problem., Es gibt kein Problem. ], note: "Korrekt: Il n'y a pas de problème." }
+  - { fr: "T'inquiète !", de: Keine Sorge! (locker), alt: [ T'inquiète pas ! ], deAlt: [ Keine Sorge!, Mach dir keine Sorgen! ], note: "Korrekt: Ne t'inquiète pas ! Hier fällt sogar das pas weg." }
+  - { fr: J'ai pas le temps., de: Ich habe keine Zeit. (locker), deAlt: [ Ich habe keine Zeit. ], note: "Korrekt: Je n'ai pas le temps." }
+exercises:
+  - { type: choose, prompt: "« Je ne mange pas. » – wie sagt man das locker?", options: [ Je ne mange., Je mange pas., Je pas mange. ], answer: 1, explain: "Das ne fällt weg, pas bleibt." }
+  - { type: translate, dir: fr-fr, src: Je ne mange pas., answers: [ Je mange pas. ], explain: "„Ich esse nicht.“ – ne fällt weg." }
+  - { type: translate, dir: fr-fr, src: Ce n'est pas cher., answers: [ C'est pas cher. ], explain: "„Das ist nicht teuer.“ – ce n'est pas → c'est pas." }
+  - { type: translate, dir: fr-fr, src: Je n'ai pas compris., answers: [ J'ai pas compris. ], explain: "„Ich habe es nicht verstanden.“ – je n'ai → j'ai." }
+  - { type: listen, fr: Je sais pas., de: Ich weiß nicht., distract: [ ne, suis ] }
+  - { type: translate, dir: fr-fr, src: Tu n'as pas faim ?, answers: [ T'as pas faim ?, Tu as pas faim ? ], explain: "„Hast du keinen Hunger?“ – ne fällt weg, tu as → t'as." }
+  - { type: translate, dir: fr-fr, src: Il n'y a pas de pain., answers: [ Y a pas de pain., Y'a pas de pain., Il y a pas de pain. ], explain: "„Es gibt kein Brot.“ – il n'y a pas → y a pas." }
+  - { type: cloze, text: "___ va au cinéma ce soir ?", answers: [ [ On ] ], de: "Gehen wir heute Abend ins Kino? (locker)", explain: "Korrekt: Nous allons au cinéma ce soir ?" }
+  - { type: translate, dir: fr-fr, src: Nous mangeons à la maison., answers: [ On mange à la maison. ], explain: "„Wir essen zu Hause.“ – nous mangeons → on mange." }
+  - { type: translate, dir: fr-fr, src: Qu'est-ce que tu fais ?, answers: [ Tu fais quoi ? ], explain: "„Was machst du?“ – das Fragewort rückt ans Ende, que wird zu quoi." }
+  - { type: translate, dir: fr-fr, src: Où est-ce que tu habites ?, answers: [ T'habites où ?, Tu habites où ? ], explain: "„Wo wohnst du?“ – Fragewort ans Ende, tu → t' vor Vokal." }
+  - { type: choose, prompt: "Was passt nicht in eine Bewerbung?", options: [ le travail, le boulot, travailler ], answer: 1, explain: "le boulot ist locker. In der Bewerbung steht le travail." }
+  - { type: build, de: "Ich arbeite morgen nicht. (locker)", fr: Je bosse pas demain., alt: [ Je travaille pas demain., "Demain, je bosse pas.", "Demain, je travaille pas." ], distract: [ ne ], explain: "Korrekt: Je ne travaille pas demain." }
+  - { type: translate, dir: fr-de, src: Y a un truc dans la bagnole., answers: [ Da ist ein Ding im Auto., Es gibt ein Ding im Auto., Im Auto ist ein Ding., Da ist etwas im Auto., Im Auto ist etwas., Da ist was im Auto. ], explain: "Korrekt: Il y a une chose dans la voiture." }

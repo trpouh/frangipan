@@ -23,7 +23,8 @@ export type Exercise =
   | { type: 'listen'; fr: string; de: string; py?: string; distract?: string[] }
   /** text uses ___ for each gap; answers[i] lists accepted words for gap i */
   | { type: 'cloze'; text: string; answers: string[][]; de: string; hint?: string; explain?: string }
-  | { type: 'translate'; dir: 'fr-de' | 'de-fr'; src: string; answers: string[]; explain?: string }
+  /** `fr-fr`: say a correct sentence the way people really speak */
+  | { type: 'translate'; dir: 'fr-de' | 'de-fr' | 'fr-fr'; src: string; answers: string[]; explain?: string }
   /** build the French sentence for a German one from word tiles (or type it) */
   | { type: 'build'; de: string; fr: string; py?: string; alt?: string[]; distract?: string[]; explain?: string }
   | { type: 'choose'; prompt: string; options: string[]; answer: number; explain?: string; speak?: string }
@@ -93,6 +94,8 @@ export interface CardDef {
   note?: string
   /** shown on the front as a tag, e.g. „être · Présent“ for a gap sentence from a verb drill */
   hint?: string
+  /** the front is a correct sentence in the learned language, asked for in everyday language */
+  casual?: boolean
   /** pronunciation shown with the learned-language text (Chinese: pinyin) */
   reading?: string
   lesson?: number
@@ -123,11 +126,21 @@ export interface Everyday {
   alt?: string[]
 }
 
+/** Short text of the reading feed, cut into pieces: words with their translation, spaces and punctuation without. */
+export interface Story {
+  title: string
+  topic: string
+  text: string
+  parts: { t: string; de?: string }[]
+}
+
 /** Everything that comes from content/<lang>/*.yaml */
 export interface CourseContent {
   lessons: Lesson[]
   verbs: Record<string, Verb>
   everyday: Everyday[]
+  /** reading feed, in the order shown */
+  texts: Story[]
   /** pronunciation of words that are in no lesson's word list (Chinese only, see lib/reading.ts) */
   readings: Record<string, string>
 }

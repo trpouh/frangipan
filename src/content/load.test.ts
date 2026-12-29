@@ -34,6 +34,28 @@ describe('loadContent', () => {
     expect(l.vocab[0]).toEqual({ fr: 'hola', de: 'hallo' })
     expect(l.exercises[1]).toMatchObject({ dir: 'de-fr' })
   })
+  it('reads exercises that stay in the learned language', () => {
+    const [l] = load({ 'lessons/01-a.yaml': LESSON.replace('dir: de-es', 'dir: es-es') }).lessons
+    expect(l.exercises[1]).toMatchObject({ dir: 'fr-fr' })
+  })
+  describe('reading texts', () => {
+    const texts = (glossary: string, words = '') => () => load({
+      'lessons/01-a.yaml': LESSON,
+      'texts.yaml': `glossary: ${glossary}\ntexts:\n  - { title: T, topic: X, text: "Hola, por favor. L’ana hola!"${words} }\n`,
+    }).texts[0].parts
+    it('cuts a text into words with translation, the longest entry first', () => {
+      const parts = texts(`{ hola: hallo, por: für, por favor: bitte, "l'": die, ana: Ana }`)()
+      expect(parts.map((p) => p.t).join('')).toBe('Hola, por favor. L’ana hola!')
+      expect(parts.filter((p) => p.de)).toEqual([
+        { t: 'Hola', de: 'hallo' }, { t: 'por favor', de: 'bitte' }, { t: 'L’', de: 'die' }, { t: 'ana', de: 'Ana' }, { t: 'hola', de: 'hallo' },
+      ])
+    })
+    it('names words without translation and leftover entries', () => {
+      expect(texts(`{ hola: hallo, "l'": die }`)).toThrow('es/texts.yaml: text 1: no translation for "por", "favor", "ana"')
+      expect(texts(`{ hola: hallo, por favor: bitte, "l'": die, ana: Ana }`, ', words: { adios: tschüss }')).toThrow('"adios" not in the text')
+      expect(texts(`{ hola: hallo, por favor: bitte, "l'": die, ana: Ana }`, ', words: { ana: Anna }')()).toContainEqual({ t: 'ana', de: 'Anna' })
+    })
+  })
   it('orders lessons by file name', () => {
     const r = load({ 'lessons/02-b.yaml': LESSON, 'lessons/01-a.yaml': LESSON.replace('id: 1', 'id: 7') })
     expect(r.lessons.map((l) => l.id)).toEqual([1007, 1001])

@@ -300,7 +300,8 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
   const [val, setVal] = useState('')
   const p = usePeek()
   const [res, setRes] = useState<{ verdict: Verdict; best: string; revealed?: boolean } | null>(null)
-  const toFr = ex.dir === 'de-fr'
+  const casual = ex.dir === 'fr-fr'
+  const toFr = ex.dir !== 'fr-de'
   const submit = () => {
     if (!val.trim()) return
     p.log()
@@ -313,31 +314,31 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
   }
   const ok = res && res.verdict !== 'wrong'
   const saveMistake = () =>
-    addMistake({ kind: ex.dir, prompt: ex.src, answers: ex.answers, note: ex.explain, speak: toFr ? ex.answers[0] : ex.src })
+    addMistake({ kind: toFr ? 'de-fr' : 'fr-de', prompt: ex.src, answers: ex.answers, note: ex.explain, speak: toFr ? ex.answers[0] : ex.src, ...(casual ? { casual } : {}) })
   return (
     <>
       <div className="ex" style={{ gap: 24 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div className="eyebrow blue">Übersetzen · {toFr ? `DE → ${course().code}` : `${course().code} → DE`}</div>
+          <div className="eyebrow blue">{casual ? 'Sag es locker' : `Übersetzen · ${toFr ? `DE → ${course().code}` : `${course().code} → DE`}`}</div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
             <h2 className="title" style={{ fontSize: 28, lineHeight: '34px', flex: 1 }}><Ruby text={ex.src} /></h2>
-            {!toFr && <SpeakButton text={ex.src} auto />}
+            {(!toFr || casual) && <SpeakButton text={ex.src} auto />}
           </div>
         </div>
         {res?.revealed ? null : res?.verdict === 'wrong' ? (
           <div className="textbox">
-            <div className="small faint" style={{ fontWeight: 600 }}>Deine Übersetzung</div>
+            <div className="small faint" style={{ fontWeight: 600 }}>{casual ? 'Deine Antwort' : 'Deine Übersetzung'}</div>
             <div className="yours"><Marked typed={val} solution={res.best} /></div>
           </div>
         ) : res ? (
           <TypedResult typed={val} solution={res.best} verdict={res.verdict} />
         ) : (
           <div className="textbox">
-            <div className="small faint" style={{ fontWeight: 600 }}>{toFr ? `Auf ${course().name}` : 'Auf Deutsch'}</div>
+            <div className="small faint" style={{ fontWeight: 600 }}>{casual ? 'So sagt man es im Alltag' : toFr ? `Auf ${course().name}` : 'Auf Deutsch'}</div>
             <textarea
               autoFocus value={val} lang={toFr ? course().id : 'de'}
               autoCapitalize="sentences" autoCorrect="off" spellCheck={false}
-              placeholder="Übersetzung tippen …"
+              placeholder={casual ? 'Lockere Form tippen …' : 'Übersetzung tippen …'}
               onChange={(e) => setVal(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {

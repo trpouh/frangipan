@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
-import type { CourseContent, Everyday, Exercise, LangId, Lesson, TenseId, Verb } from '../data/types'
+import type { CourseContent, Everyday, Exercise, LangId, Lesson, Story, TenseId, Verb } from '../data/types'
 
 type Obj = Record<string, unknown>
 
@@ -93,8 +93,10 @@ function checkExercise(c: Checker, lang: LangId, v: unknown, at: string): Exerci
       const o = c.obj(v, where, ['type', 'dir', 'src', 'answers'], ['explain'])
       c.texts(o, ['src', 'explain'], where)
       c.strs(o.answers, `${where} answers`)
-      if (o.dir !== `de-${lang}` && o.dir !== `${lang}-de`) c.fail(where, `dir must be de-${lang} or ${lang}-de`)
-      return { ...o, dir: o.dir === `de-${lang}` ? 'de-fr' : 'fr-de' } as Exercise
+      const dirs: Record<string, string> = { [`de-${lang}`]: 'de-fr', [`${lang}-de`]: 'fr-de', [`${lang}-${lang}`]: 'fr-fr' }
+      const dir = dirs[o.dir as string]
+      if (!dir) c.fail(where, `dir must be ${Object.keys(dirs).join(', ')}`)
+      return { ...o, dir } as Exercise
     }
     case 'choose': {
       const o = c.obj(v, where, ['type', 'prompt', 'options', 'answer'], ['explain', 'speak'])
@@ -173,7 +175,36 @@ function checkLesson(c: Checker, lang: LangId, raw: unknown, verbs: Record<strin
   return out as unknown as Lesson
 }
 
-/** Everything in content/<lang>: verbs.yaml, lessons/*.yaml (file names give the order), optional everyday.yaml */
+/** A word with the apostrophe that belongs to it: « J'ai » is two words, « week-end » one */
+const WORD = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*['’]?/gu
+const wordKey = (s: string) => s.toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ').trim()
+
+/** Cuts a text into tappable pieces. The longest entry wins, so « il y a » or « aujourd'hui » can be one piece. */
+function cutText(text: string, words: Map<string, string>): { parts: Story['parts']; missing: string[]; used: Set<string> } {
+  const found = [...text.matchAll(WORD)].map((m) => ({ from: m.index, to: m.index + m[0].length }))
+  const parts: Story['parts'] = []
+  const missing: string[] = []
+  const used = new Set<string>()
+  let pos = 0
+  for (let i = 0; i < found.length;) {
+    const { from } = found[i]
+    let n = Math.min(8, found.length - i)
+    while (n > 1 && !words.has(wordKey(text.slice(from, found[i + n - 1].to)))) n--
+    const { to } = found[i + n - 1]
+    const t = text.slice(from, to)
+    const de = words.get(wordKey(t))
+    if (from > pos) parts.push({ t: text.slice(pos, from) })
+    parts.push({ t, de })
+    if (de) used.add(wordKey(t))
+    else missing.push(t)
+    pos = to
+    i += n
+  }
+  if (pos < text.length) parts.push({ t: text.slice(pos) })
+  return { parts, missing, used }
+}
+
+/** Everything in content/<lang>: verbs.yaml, lessons/*.yaml (file names give the order), optional everyday.yaml and texts.yaml */
 export function loadContent(root: string, lang: LangId): CourseContent {
   const dir = join(root, lang)
   const read = (file: string): unknown => {
@@ -217,10 +248,32 @@ export function loadContent(root: string, lang: LangId): CourseContent {
       return c.native(o) as unknown as Everyday
     })
   }
+  let texts: Story[] = []
+  if (existsSync(join(dir, 'texts.yaml'))) {
+    const c = new Checker(lang, `${lang}/texts.yaml`)
+    if (READING[lang]) c.fail('', 'not supported for languages without spaces between words')
+    const o = c.obj(read('texts.yaml'), '', ['glossary', 'texts'])
+    const glossary = (v: unknown, at: string) => {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) c.fail(at, 'expected a list of word: translation')
+      return Object.entries(v as Obj).map(([w, de]): [string, string] => [wordKey(w), c.str(de, `${at} "${w}"`)])
+    }
+    const shared = glossary(o.glossary, 'glossary')
+    texts = c.list(o.texts, 'text', (x, a) => {
+      const s = c.obj(x, a, ['title', 'topic', 'text'], ['words'])
+      c.texts(s, ['title', 'topic', 'text'], a)
+      const own = s.words === undefined ? [] : glossary(s.words, `${a} words`)
+      const text = (s.text as string).trim()
+      const { parts, missing, used } = cutText(text, new Map([...shared, ...own]))
+      if (missing.length) c.fail(a, `no translation for ${missing.map((w) => `"${w}"`).join(', ')}`)
+      const unused = own.filter(([w]) => !used.has(w)).map(([w]) => `"${w}"`)
+      if (unused.length) c.fail(`${a} words`, `${unused.join(', ')} not in the text`)
+      return { title: s.title as string, topic: s.topic as string, text, parts }
+    })
+  }
   const readings: Record<string, string> = {}
   if (READING[lang] && existsSync(join(dir, 'readings.yaml'))) {
     const c = new Checker(lang, `${lang}/readings.yaml`)
     for (const [word, py] of Object.entries((read('readings.yaml') ?? {}) as Obj)) readings[word] = c.str(py, word)
   }
-  return { lessons, verbs, everyday, readings }
+  return { lessons, verbs, everyday, texts, readings }
 }

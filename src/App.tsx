@@ -6,6 +6,7 @@ import LessonRun from './screens/LessonRun'
 import Review from './screens/Review'
 import Practice from './screens/Practice'
 import Cards, { DeckDetail } from './screens/Cards'
+import Reading from './screens/Reading'
 import Progress from './screens/Progress'
 import Settings from './screens/Settings'
 import Start from './screens/Start'
@@ -57,6 +58,7 @@ export default function App() {
         <Route path="/lektion/:id" element={<LessonRun />} />
         <Route path="/lernen" element={<Review />} />
         <Route path="/ueben/:kind" element={<Practice />} />
+        <Route path="/lesen" element={<Reading />} />
         <Route path="/karten" element={<Cards />} />
         <Route path="/karten/:deck" element={<DeckDetail />} />
         <Route path="/fortschritt" element={<Progress />} />

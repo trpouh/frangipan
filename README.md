@@ -22,10 +22,11 @@
 
 | | |
 |---|---|
-| **Lektionen** | 20 für Französisch, 6 für Spanisch, 11 für Chinesisch, mit Wörtern, Phrasen, Grammatik und Übungen |
+| **Lektionen** | 21 für Französisch, 6 für Spanisch, 11 für Chinesisch, mit Wörtern, Phrasen, Grammatik und Übungen |
 | **Grammatik** | vor jeder Lektion die Regeln mit kurzen Fragen zum Satzbau – nur zum Verstehen, ohne Punkte und ohne Karten |
 | **Karten** | Wiederholung in wachsenden Abständen wie bei Anki, zum Tippen **oder** Aufdecken, auch mit eigenen Karten |
 | **Üben** | Hören, Lückentexte, Übersetzen, Verben und Zahlen, für Französisch auch zufällige Sätze |
+| **Lesen** | kurze, einfache Texte auf Französisch – jedes Wort antippen, um die Übersetzung zu sehen |
 | **Fehler** | landen automatisch in einem eigenen Deck und kommen wieder dran |
 | **Aussprache** | über die Stimmen des Geräts, auf Wunsch langsamer |
 | **Fortschritt** | Streak, Kalender der letzten vier Wochen und Sicherung als Datei |
@@ -79,6 +80,7 @@ Alle Kursinhalte sind YAML-Dateien, für eine neue Lektion ist kein TypeScript n
 content/fr/lessons/01-bonjour.yaml …   Lektionen – die Dateinamen bestimmen die Reihenfolge
 content/fr/verbs.yaml                  Konjugationstabellen
 content/fr/everyday.yaml               Alltagssätze für „Sätze“ (nur Französisch)
+content/fr/texts.yaml                  Kurze Texte für „Lesen“ (nur Französisch)
 content/es/…                           dasselbe für Spanisch
 content/zh/lessons/…                   Chinesisch (keine verbs.yaml – chinesische Verben werden nicht konjugiert)
 content/zh/readings.yaml               Pinyin für Wörter, die in keiner Wortliste stehen
@@ -100,6 +102,11 @@ Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder �
   Tonzeichen, mit Tonziffern (`ni3 hao3`) oder Zeichen; ohne Töne gilt es als „fast richtig“.
 - **Pinyin über den Zeichen** erscheint in Übungen und Erklärungen automatisch, aus den Wortlisten und
   `content/zh/readings.yaml`. Fehlt ein Wort, nennt `npm test` es.
+- **Alltagssprache**: `{ type: translate, dir: fr-fr, src: Je ne mange pas., answers: [ Je mange pas. ] }` zeigt einen korrekten
+  Satz und fragt nach der lockeren Form. In `explain` gehört die deutsche Bedeutung.
+- **Lesetexte** (`texts.yaml`): `glossary` gilt für alle Texte, `words` nur für einen Text und geht vor. Übersetzt wird die
+  Form, wie sie im Text steht; Einträge aus mehreren Wörtern (`il y a`) werden zusammen angetippt. Ein Apostroph trennt
+  (`j'` + `ai`). Fehlt ein Wort, bricht der Build ab und nennt es.
 - **Sanfter Einstieg**: `tap: true` macht eine Lektion ohne Tippen (nur `choose`, `listen`, `build`; ihre Karten werden
   aufgedeckt statt getippt). `kind: theory` erklärt nur: eine Regel pro Seite, danach ein kurzes Quiz, keine Wörter und
   keine Karten.

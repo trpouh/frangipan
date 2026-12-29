@@ -5,14 +5,14 @@ import PracticePicker from '../components/PracticePicker'
 import SettingsButton from '../components/SettingsButton'
 import { lessonNo } from '../data/lessons'
 import { currentStreak, dueCards, nextLesson, useAppState, useNow } from '../store'
-import { Arrow, Bolt, ChevronRight } from '../components/Icons'
+import { Arrow, Bolt, ChevronRight, TabBook } from '../components/Icons'
 
 const WEEKDAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
 const MONTHS = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.']
 
 export default function Today() {
   const s = useAppState()
-  const { lessons: LESSONS, text } = course()
+  const { lessons: LESSONS, text, texts } = course()
   const now = useNow()
   // `now` only triggers the recount; the count itself always uses the current time
   const due = useMemo(() => dueCards(s), [s, now])
@@ -71,6 +71,16 @@ export default function Today() {
           </Link>
         )}
         <PracticePicker />
+        {texts.length > 0 && (
+          <Link to="/lesen" className="home-card quick">
+            <span className="round"><TabBook size={20} color="var(--ink)" /></span>
+            <span className="grow">
+              <span className="name">Lesen</span>
+              <span className="sub">Kurze Texte, Wörter antippen</span>
+            </span>
+            <ChevronRight color="var(--ink)" />
+          </Link>
+        )}
       </div>
     </div>
   )

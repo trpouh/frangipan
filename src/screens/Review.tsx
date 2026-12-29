@@ -115,7 +115,7 @@ function CardView({ card, mode, srs, again, onRate, onToggleMode }: {
     ? result.verdict === 'correct' && !peeked ? 'good' : result.verdict === 'wrong' ? 'again' : 'hard'
     : null
 
-  const [kindLabel, sideLabel] = kindLabels()[card.kind]
+  const [kindLabel, sideLabel] = card.casual ? ['Korrekt → locker', 'Sag es locker'] : kindLabels()[card.kind]
   const typing = mode === 'type' && !revealed
   const highlight = suggest ?? 'good'
 

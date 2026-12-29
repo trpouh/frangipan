@@ -430,3 +430,15 @@ rt { padding: 0 2px; font-family: var(--sans); font-size: max(11px, .5em); font-
 .field .password.bad { border-color: var(--red); }
 .field .password input { flex: 1; min-width: 0; border: 0; background: none; }
 .field .password button { font-size: 14px; font-weight: 600; color: var(--blue); }
+
+/* Reading feed */
+.stories { display: flex; flex-direction: column; gap: 16px; padding: 0 24px calc(120px + env(safe-area-inset-bottom)); }
+.story { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 20px; background: var(--tile); }
+.story-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.story p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 36px; white-space: pre-line; }
+.story .tap { display: inline; padding: 4px 0; border-radius: 6px; }
+.story .tap.on { background: var(--almond); box-shadow: 0 0 0 3px var(--almond); }
+.word-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; display: flex; align-items: center; gap: 14px; padding: 16px 24px calc(20px + env(safe-area-inset-bottom)); background: var(--almond); border-radius: 20px 20px 0 0; }
+.word-bar .grow { flex: 1; min-width: 0; }
+.word-bar .fr { font-family: var(--serif); font-size: 20px; line-height: 26px; font-weight: 700; }
+.word-bar .de { font-size: 16px; line-height: 22px; }

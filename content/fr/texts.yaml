@@ -1,0 +1,220 @@
+# Kurze Texte für „Lesen“, vom leichtesten zum schwersten.
+# glossary: gilt für alle Texte. words: nur für diesen Text, geht vor. Übersetzt wird die Form, wie sie im Text steht.
+glossary:
+  je: ich
+  j': ich
+  tu: du
+  il: er
+  elle: sie
+  nous: wir
+  un: ein
+  une: eine
+  le: der / das
+  la: die
+  les: die (Plural)
+  l': der / die / das
+  du: "von dem; hier: etwas (unbestimmte Menge)"
+  de la: "von der; hier: etwas (unbestimmte Menge)"
+  des: "(Mehrzahl von un / une – im Deutschen ohne Artikel)"
+  de: von
+  mon: mein
+  ma: meine
+  mes: meine (Plural)
+  son: sein / ihr
+  sa: seine / ihre
+  et: und
+  mais: aber
+  avec: mit
+  sans: ohne
+  pour: für
+  chez: bei
+  à: in / nach / zu
+  au: zum / im
+  a: hat
+  ai: habe
+  est: ist
+  c'est: das ist
+  très: sehr
+  dit: sagt
+  non: nein
+  va: geht
+  à la maison: zu Hause
+  sucre: Zucker
+  arrive: kommt an
+
+texts:
+  - title: Le petit déjeuner
+    topic: Essen
+    text: "Paul prend son petit déjeuner. Il mange du pain avec du beurre. Il boit un café sans sucre. Son chat regarde le pain. Paul dit : « Non, c'est pour moi ! »"
+    words:
+      paul: Paul (Name)
+      prend: "nimmt; hier: isst"
+      petit déjeuner: Frühstück
+      mange: isst
+      pain: Brot
+      beurre: Butter
+      boit: trinkt
+      café: Kaffee
+      chat: Katze
+      regarde: schaut an
+      son: sein / seine
+      moi: mich
+  - title: Ma famille
+    topic: Familie
+    text: "Je m'appelle Léa. J'ai un frère et une sœur. Mon frère a dix ans. Ma sœur est étudiante à Lyon. Le dimanche, nous mangeons ensemble chez mes parents."
+    words:
+      m'appelle: heiße
+      léa: Léa (Name)
+      frère: Bruder
+      sœur: Schwester
+      dix: zehn
+      ans: Jahre
+      a: "hat; beim Alter: ist"
+      étudiante: Studentin
+      lyon: Lyon (Stadt)
+      le dimanche: sonntags
+      mangeons: essen
+      ensemble: zusammen
+      parents: Eltern
+      à: in
+  - title: Au marché
+    topic: Einkaufen
+    text: "Le samedi, Marie va au marché. Elle achète des pommes, du fromage et des fleurs. Le vendeur est très gentil. « Ça fait douze euros, madame. » Marie cherche son argent. Oh non ! Il est à la maison."
+    words:
+      le samedi: samstags
+      marie: Marie (Name)
+      au: zum / auf den
+      marché: Markt
+      achète: kauft
+      pommes: Äpfel
+      fromage: Käse
+      fleurs: Blumen
+      vendeur: Verkäufer
+      gentil: nett
+      ça fait: das macht
+      douze: zwölf
+      euros: Euro
+      madame: "Anrede für eine Frau (wörtlich: meine Dame)"
+      cherche: sucht
+      son: ihr
+      argent: Geld
+      oh: oh
+      il: "er; hier: es (l'argent ist maskulin)"
+  - title: Il pleut
+    topic: Wetter
+    text: "Aujourd'hui, il pleut. Thomas ne veut pas sortir. Il reste à la maison et lit un livre. À midi, il fait une soupe. Et maintenant ? Le soleil est là !"
+    words:
+      aujourd'hui: heute
+      il pleut: es regnet
+      thomas: Thomas (Name)
+      ne: "nicht (Teil 1 von ne … pas)"
+      veut: will
+      pas: "nicht (Teil 2 von ne … pas)"
+      sortir: rausgehen
+      reste: bleibt
+      lit: liest
+      livre: Buch
+      à midi: mittags
+      fait: macht
+      soupe: Suppe
+      maintenant: jetzt
+      soleil: Sonne
+      le: "der / das; hier: die (soleil ist maskulin)"
+      là: da
+  - title: Dans le train
+    topic: Unterwegs
+    text: "Le train part à huit heures. Nina arrive à la gare à huit heures moins cinq. Elle court vite. Elle trouve sa place et ferme les yeux. Une heure plus tard, une voix dit : « Bienvenue à Bruxelles ! » Mais Nina voulait aller à Paris."
+    words:
+      train: Zug
+      part: fährt ab
+      à huit heures: um acht Uhr
+      à huit heures moins cinq: um fünf vor acht
+      nina: Nina (Name)
+      à la gare: am Bahnhof
+      court: rennt
+      vite: schnell
+      trouve: findet
+      sa: ihre / ihren
+      place: Platz
+      ferme: schließt
+      yeux: Augen
+      heure: Stunde
+      plus tard: später
+      voix: Stimme
+      bienvenue: willkommen
+      bruxelles: Brüssel
+      voulait: wollte
+      aller: fahren / gehen
+      paris: Paris
+  - title: Un samedi à Paris
+    topic: Vergangenheit
+    text: "Hier, nous sommes allés à Paris. Nous avons visité un musée et mangé une crêpe. Le soir, nous avons vu la tour Eiffel. J'ai pris beaucoup de photos. Ce matin, je suis très fatiguée, mais contente."
+    words:
+      hier: gestern
+      sommes allés: sind gefahren
+      à: nach
+      paris: Paris
+      avons visité: haben besichtigt
+      musée: Museum
+      mangé: gegessen
+      crêpe: Crêpe (dünner Pfannkuchen)
+      le soir: am Abend
+      avons vu: haben gesehen
+      tour eiffel: Eiffelturm
+      la: "die; hier: den (tour ist feminin)"
+      ai pris: "habe genommen; hier: habe gemacht (Fotos)"
+      beaucoup de: viele
+      photos: Fotos
+      ce matin: heute Morgen
+      suis: bin
+      fatiguée: müde (feminin)
+      contente: zufrieden / froh (feminin)
+  - title: Le gâteau
+    topic: Geburtstag
+    text: "Demain, c'est l'anniversaire de Julie. Son ami Karim va faire un gâteau. Il a des œufs, de la farine et du chocolat, mais il n'y a plus de sucre. Il sonne chez la voisine. C'est Julie ! « Un gâteau ? Pour qui ? »"
+    words:
+      demain: morgen
+      anniversaire: Geburtstag
+      julie: Julie (Name)
+      son: ihr
+      ami: Freund
+      karim: Karim (Name)
+      va faire: wird machen
+      gâteau: Kuchen
+      œufs: Eier
+      farine: Mehl
+      chocolat: Schokolade
+      il n'y a plus de: es gibt kein(e) … mehr
+      sonne: klingelt
+      voisine: Nachbarin
+      qui: wen
+  - title: T'es où ?
+    topic: Chat · Alltagssprache
+    text: |-
+      – T'es où ? On est au café et y a plus de place !
+      – J'arrive ! J'ai pas trouvé mon vélo.
+      – T'inquiète, on t'attend. Tu veux boire quoi ?
+      – Un truc chaud, s'te plaît.
+    words:
+      t'es: "du bist (locker für tu es)"
+      où: wo
+      on: "man; hier: wir"
+      est: "ist; hier (mit on): sind"
+      au: im
+      café: Café
+      y a plus de: "es gibt kein(e) … mehr (locker für il n'y a plus de)"
+      place: Platz
+      arrive: komme (gleich)
+      pas: "nicht (locker, ohne ne)"
+      ai: habe
+      trouvé: gefunden
+      vélo: Fahrrad
+      t'inquiète: "keine Sorge (locker für ne t'inquiète pas)"
+      t'attend: "wartet auf dich; hier (mit on): warten auf dich"
+      veux: willst
+      boire: trinken
+      quoi: was
+      truc: Ding (locker)
+      un: "ein; un truc = etwas"
+      chaud: warm / heiß
+      s'te plaît: "bitte (locker für s'il te plaît)"

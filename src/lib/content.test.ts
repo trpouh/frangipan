@@ -111,6 +111,18 @@ describe('lessons', () => {
   it('every grammar rule comes with trivia', () => {
     for (const l of LESSONS) for (const g of l.grammar ?? []) expect(g.trivia, `${l.id} ${g.title}`).toBeTruthy()
   })
+  it('repeating the correct sentence is not accepted as everyday language', () => {
+    const casual = LESSONS.flatMap((l) => l.exercises).flatMap((e) => (e.type === 'translate' && e.dir === 'fr-fr' ? [e] : []))
+    expect(casual.length).toBeGreaterThan(5)
+    for (const e of casual) expect(check(e.src, e.answers).verdict, e.src).toBe('wrong')
+  })
+  it('no word or phrase is taught twice', () => {
+    const l = LESSONS.find((x) => x.id === 21)!
+    const before = new Set(LESSONS.filter((x) => x !== l).flatMap((x) => lessonCards(x)).map((c) => c.id))
+    const ids = lessonCards(l).map((c) => c.id)
+    expect(ids.filter((id) => before.has(id))).toEqual([])
+    expect(new Set(ids).size).toBe(ids.length)
+  })
   it('choose answers are valid', () => {
     for (const l of LESSONS) for (const e of l.exercises) if (e.type === 'choose') expect(e.options[e.answer]).toBeDefined()
   })
