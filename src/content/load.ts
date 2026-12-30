@@ -125,7 +125,7 @@ function checkExercise(c: Checker, lang: LangId, v: unknown, at: string): Exerci
 }
 
 function checkLesson(c: Checker, lang: LangId, raw: unknown, verbs: Record<string, Verb>): Lesson {
-  const o = c.obj(raw, '', ['id', 'unit', 'title', 'topic', 'vocab', 'phrases', 'exercises'], ['kind', 'tap', 'verbs', 'grammar', 'numbers', 'numberCards'])
+  const o = c.obj(raw, '', ['id', 'unit', 'title', 'topic', 'vocab', 'phrases', 'exercises'], ['kind', 'tap', 'verbs', 'recap', 'grammar', 'numbers', 'numberCards'])
   c.texts(o, ['unit', 'title', 'topic'], '')
   const id = c.int(o.id, 'id')
   if (id < 1 || id >= 1000) c.fail('id', 'must be between 1 and 999')
@@ -147,8 +147,9 @@ function checkLesson(c: Checker, lang: LangId, raw: unknown, verbs: Record<strin
     if (!Array.isArray(o.grammar) || !o.grammar.length) c.fail('grammar', 'a theory lesson needs at least 1 entry')
     if (!exercises.length) c.fail('exercises', 'a theory lesson needs at least 1 entry')
   }
-  if (o.verbs !== undefined) {
-    c.list(o.verbs, 'verbs', (x, a) => {
+  for (const field of ['verbs', 'recap']) {
+    if (o[field] === undefined) continue
+    c.list(o[field], field, (x, a) => {
       const [verb, tense] = c.strs(x, a, 2)
       if (!verbs[verb]) c.fail(a, `"${verb}" is not in verbs.yaml`)
       if (!TENSES[lang].includes(tense as TenseId)) c.fail(a, `unknown tense "${tense}"`)

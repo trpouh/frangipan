@@ -28,12 +28,14 @@ export type Exercise =
   /** build the French sentence for a German one from word tiles (or type it) */
   | { type: 'build'; de: string; fr: string; py?: string; alt?: string[]; distract?: string[]; explain?: string }
   | { type: 'choose'; prompt: string; options: string[]; answer: number; explain?: string; speak?: string }
-  /** hear a number and type it as digits */
-  | { type: 'number'; min: number; max: number }
+  /** hear a number and type it as digits; `value` (also below) = the drawn number, set when the lesson is built */
+  | { type: 'number'; min: number; max: number; value?: number }
   /** hear a price and type it */
-  | { type: 'price'; max?: number }
+  | { type: 'price'; max?: number; value?: number }
   /** hear a time and type it as hh:mm */
-  | { type: 'time' }
+  | { type: 'time'; value?: number }
+  /** put the forms of a verb next to the right persons (generated, not in the YAML files) */
+  | { type: 'conj'; verb: string; tense: TenseId }
 
 export type ExerciseKind = 'listen' | 'cloze' | 'translate' | 'numbers' | 'verbs' | 'satz'
 
@@ -71,6 +73,8 @@ export interface Lesson {
   vocab: Item[]
   phrases: Item[]
   verbs?: [string, TenseId][]
+  /** known verbs the lesson needs again: shown in the overview, no cards */
+  recap?: [string, TenseId][]
   grammar?: GrammarNote[]
   /** range for listening exercises */
   numbers?: [number, number]

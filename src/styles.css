@@ -200,6 +200,7 @@ rt { padding: 0 2px; font-family: var(--sans); font-size: max(11px, .5em); font-
 .g-quiz .explain { font-size: 14px; line-height: 20px; color: var(--muted); }
 .note { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--almond-tint); font-size: 13px; line-height: 18px; color: var(--muted); }
 .note b { color: var(--ink); }
+.note.hint { font-size: 18px; line-height: 26px; letter-spacing: .12em; color: var(--ink); }
 .speak { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: var(--blue); flex-shrink: 0; }
 
 .rating { display: flex; gap: 8px; padding: 0 24px 28px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
@@ -248,6 +249,15 @@ rt { padding: 0 2px; font-family: var(--sans); font-size: max(11px, .5em); font-
 .conj div.hl { padding: 9px 12px; border-radius: 10px; background: var(--almond); }
 .conj div.hl span:first-child { width: 72px; color: var(--ink); font-weight: 600; }
 .conj div.hl span:last-child { font-weight: 800; font-size: 22px; color: var(--ink); }
+.conj .ending { font-weight: 800; color: var(--blue); }
+.conj-table { display: flex; flex-direction: column; }
+.conj-table > div { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--line); }
+.conj-table > div > span:first-child { width: 96px; flex-shrink: 0; font-size: 15px; color: var(--muted); }
+.conj-table .word { padding: 6px 12px; }
+.conj-table .gap { width: 90px; height: 36px; border-radius: 12px; border: 1.5px dashed var(--line); }
+.conj-table .ok, .conj-table .bad { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--green); }
+.conj-table .bad { color: var(--red); }
+.conj-table s { font-weight: 500; color: var(--faint); }
 
 /* Exercises */
 .ex { display: flex; flex-direction: column; gap: 28px; padding: 32px 24px 0; }

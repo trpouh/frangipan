@@ -96,6 +96,9 @@ Am einfachsten eine bestehende Lektion kopieren. `npm run dev` lädt bei jeder �
 - **Grammatikfragen**: Jede Regel unter `grammar` kann eine `quiz`-Liste haben
   (`{ q: Frage, options: [ … ], answer: 0, explain: Warum }`, `answer` zählt ab 0). Sie stehen in der Einführung
   der Lektion, werden sofort erklärt und weder gewertet noch zu Karten.
+- **Übungen**: Jedes Wort und jede Phrase, die in keiner Übung genau so vorkommt, wird in der Lektion automatisch abgefragt, jedes Verb
+  als Tabelle. Falsches kommt am Ende noch bis zu zweimal dran, dann mit Tipp.
+- **Verben**: `verbs` stehen vor der Lektion als Übersicht und werden Karten. `recap` zeigt schon bekannte Verben nur zur Erinnerung.
 - **Chinesisch**: Zu jedem Wort, jeder Phrase, jedem Beispiel und jeder `listen`-/`build`-Übung gehört `py`
   (Pinyin mit Tonzeichen, Wörter mit Leerzeichen getrennt). Die Wortkacheln sind die Pinyin-Wörter. In Lücken
   und Übersetzungen nach Chinesisch Zeichen **und** Pinyin als Antwort eintragen. Getippt werden darf Pinyin mit

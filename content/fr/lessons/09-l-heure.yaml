@@ -2,26 +2,71 @@ id: 7
 unit: Unterwegs
 title: L'heure
 topic: Uhrzeit · heute, morgen, gestern
+recap: [ [ être, present ], [ prendre, present ] ]
 grammar:
-  - title: Uhrzeiten
+  - title: Il est … heures
+    trivia: "Bei « neuf heures » spricht man das f wie ein w: „nöw-ör“. Das passiert fast nur vor heures und ans."
+    rule: Die Uhrzeit beginnt immer mit « Il est … », egal wie spät es ist. Danach kommt die Zahl und dann « heures » – das Wort darf man nicht weglassen, auch wenn man auf Deutsch nur „Es ist acht“ sagt. Nur bei 1 Uhr steht die Einzahl, « une heure », weil heure feminin ist.
+    examples:
+      - { fr: Il est une heure., de: Es ist ein Uhr. }
+      - { fr: Il est deux heures., de: Es ist zwei Uhr. }
+      - { fr: Il est huit heures dix., de: Es ist zehn nach acht. }
+    quiz:
+      - q: "Wie sagt man „Es ist drei“, wenn man die Uhrzeit meint?"
+        options: [ "Il est trois heures.", "Il est trois.", "Ils sont trois heures." ]
+        answer: 0
+        explain: "« Il est » bleibt immer gleich und « heures » gehört dazu."
+  - title: Viertel, halb und „vor“
     trivia: "Nach der Revolution führte Frankreich kurz eine Dezimalzeit ein: 10 Stunden pro Tag, 100 Minuten pro Stunde. 1795 war damit wieder Schluss."
-    rule: Immer « Il est … heures ». Viertel und halb werden an die Stunde angehängt; für Fahrpläne zählt man einfach die Minuten (24-Stunden-System).
+    rule: Erst die Stunde, dann die Minuten. Bis halb zählt man dazu (et quart, et demie), danach nimmt man die nächste Stunde und zieht ab (moins). Achtung bei „halb“ – Französisch schaut zurück, Deutsch nach vorn. « huit heures et demie » ist acht plus eine halbe Stunde, also halb neun.
     table:
       - [ 8:00, huit heures ]
+      - [ 8:10, huit heures dix ]
       - [ 8:15, huit heures et quart ]
       - [ 8:30, huit heures et demie ]
       - [ 8:45, neuf heures moins le quart ]
-      - [ 12:00 · 0:00, midi · minuit ]
-      - [ 20:10, vingt heures dix ]
+      - [ 8:50, neuf heures moins dix ]
     quiz:
       - q: "8:45 heißt « neuf heures moins le quart » – wörtlich?"
         options: [ "neun Uhr weniger das Viertel", "acht Uhr dreiviertel", "acht Uhr und drei Viertel" ]
         answer: 0
         explain: "Ab der halben Stunde zählt man zur nächsten Stunde und zieht ab – wie im Deutschen „Viertel vor neun“."
+      - q: "Du willst „halb sieben“ sagen. Welche Stunde nennst du?"
+        options: [ "six", "sept" ]
+        answer: 0
+        explain: "« six heures et demie » = sechs Uhr und eine halbe Stunde = halb sieben."
+  - title: Mittag und Mitternacht
+    trivia: "« le Midi » heißt auch Südfrankreich – mittags steht die Sonne im Süden."
+    rule: Für 12 Uhr sagt man im Alltag « midi » und für 0 Uhr « minuit », beide ohne « heures ». Viertel und halb hängt man genauso an. Weil midi und minuit maskulin sind, schreibt man « et demi » hier ohne e.
+    examples:
+      - { fr: Il est midi., de: Es ist zwölf Uhr mittags. }
+      - { fr: Il est midi et demi., de: Es ist halb eins (mittags). }
+      - { fr: Il est minuit et quart., de: Es ist Viertel nach zwölf (nachts). }
+  - title: Morgens oder abends?
+    trivia: "Geschrieben steht zwischen Stunden und Minuten meist ein h statt eines Doppelpunkts: 20 h 45."
+    rule: Im Alltag zählt man nur bis zwölf und sagt bei Bedarf dazu, welche Tageszeit gemeint ist. Für Fahrpläne, Kino und Termine nimmt man das 24-Stunden-System und liest einfach die Minuten vor, ohne quart, demie und moins.
+    table:
+      - [ 8:00, huit heures du matin ]
+      - [ 15:00, trois heures de l'après-midi ]
+      - [ 20:00, huit heures du soir ]
+      - [ 20:45 (Fahrplan), vingt heures quarante-cinq ]
+    quiz:
       - q: "Am Bahnhof steht 20:45. Was sagt die Durchsage?"
         options: [ "vingt heures quarante-cinq", "neuf heures moins le quart du soir" ]
         answer: 0
         explain: "Im 24-Stunden-System zählt man einfach die Minuten. quart, demie und moins gehören zur 12-Stunden-Uhr im Alltag."
+  - title: „Es ist acht“ oder „um acht“?
+    trivia: "« À tout à l'heure ! » hat nichts mit einer Uhrzeit zu tun: Es heißt „Bis gleich!“ und gilt nur für denselben Tag."
+    rule: « Il est » sagt, wie spät es gerade ist. Wann etwas passiert, sagt man mit « à » – das deutsche „um“. Mit « de » beschreibt man eine Sache näher, zum Beispiel den Zug, der um acht fährt.
+    examples:
+      - { fr: Il est huit heures., de: Es ist acht Uhr. }
+      - { fr: Je mange à huit heures., de: Ich esse um acht Uhr. }
+      - { fr: le train de huit heures, de: der Acht-Uhr-Zug }
+    quiz:
+      - q: "„Um wie viel Uhr?“ – womit beginnt die Antwort?"
+        options: [ "à …", "il est …" ]
+        answer: 0
+        explain: "Nach einem Zeitpunkt gefragt, antwortet man mit « à » – « à midi », « à huit heures »."
 vocab:
   - { fr: l'heure, de: die Uhrzeit, deAlt: [ die Stunde, die Uhr ], note: "Feminin: une heure. Bei Uhrzeiten = „Uhr“." }
   - { fr: la minute, de: die Minute }
@@ -56,3 +101,9 @@ exercises:
     answer: 1
     speak: Il est neuf heures et demie.
   - { type: listen, fr: À demain matin !, de: Bis morgen früh!, distract: [ soir, hier ] }
+  - { type: cloze, text: Je mange ___ midi., answers: [ [ à ] ], de: Ich esse um zwölf Uhr mittags., explain: "à = „um“: wann etwas passiert. « Il est midi » heißt dagegen „Es ist zwölf“." }
+  - type: choose
+    prompt: Es ist 16:45. Was sagst du im Alltag?
+    options: [ Il est cinq heures moins le quart., Il est quatre heures moins le quart., Il est cinq heures et quart. ]
+    answer: 0
+    explain: Nach halb nimmt man die nächste Stunde und zieht ab.

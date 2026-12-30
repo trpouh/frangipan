@@ -1,18 +1,38 @@
-import { useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { Exercise, LangId } from '../data/types'
 import { course } from '../course'
 import { check, parseAnswer, shuffle, tokenize, type Verdict } from '../lib/check'
 import { formatNumber, formatPrice } from '../lib/numbers'
 import { countAnswer, resetCombo } from '../lib/combo'
+import { drawValue, firstLetters, tableForms } from '../lib/lesson'
 import { readingOf } from '../lib/reading'
 import { speak } from '../lib/speech'
-import { addMistake, getState, logExercise } from '../store'
-import { Eye, Keyboard, Play, Tiles } from './Icons'
+import { addMistake as storeMistake, getState, logExercise } from '../store'
+import { pronounFor } from '../data/verbs'
+import { Bulb, Eye, Keyboard, Play, Tiles } from './Icons'
 import { FeedbackSheet, Marked, Ruby, SpeakButton, TypeInput, TypedResult, almost, praise } from './ui'
 
 type Done = (ok: boolean) => void
 
-export function ExerciseView({ ex, onDone: done }: { ex: Exercise; onDone: Done }) {
+/**
+ * `hint`: offer a hint (a question that came back after a mistake).
+ * `mistakes`: „button“ also offers to save wrong translations as a card, „auto“ only saves what is saved
+ * without asking, „none“ saves nothing.
+ */
+interface Mode { hint: boolean; mistakes: 'button' | 'auto' | 'none' }
+const ModeContext = createContext<Mode>({ hint: false, mistakes: 'button' })
+
+export function ExerciseView({ ex, onDone, hint = false, mistakes = 'button' }: { ex: Exercise; onDone: Done } & Partial<Mode>) {
+  const mode = useMemo(() => ({ hint, mistakes }), [hint, mistakes])
+  return <ModeContext.Provider value={mode}><Body ex={ex} onDone={onDone} /></ModeContext.Provider>
+}
+
+function useAddMistake(): (card: Parameters<typeof storeMistake>[0]) => void {
+  const { mistakes } = useContext(ModeContext)
+  return (card) => { if (mistakes !== 'none') storeMistake(card) }
+}
+
+function Body({ ex, onDone: done }: { ex: Exercise; onDone: Done }) {
   const onDone = (ok: boolean) => {
     countAnswer(ok)
     done(ok)
@@ -26,6 +46,7 @@ export function ExerciseView({ ex, onDone: done }: { ex: Exercise; onDone: Done 
     case 'number':
     case 'price':
     case 'time': return <NumberEx ex={ex} onDone={onDone} />
+    case 'conj': return <ConjTable ex={ex} onDone={onDone} />
   }
 }
 
@@ -65,9 +86,21 @@ function Player({ text, autoPlay = true }: { text: string; autoPlay?: boolean })
   )
 }
 
-function Footer({ disabled, onCheck, onReveal, children }: { disabled?: boolean; onCheck: () => void; onReveal: () => void; children?: React.ReactNode }) {
+/** Only there for questions that came back; `onHint` missing = no (further) hint. */
+function HintButton({ onHint }: { onHint?: () => void }) {
+  const { hint } = useContext(ModeContext)
+  if (!hint) return null
+  return <button className="link-btn" disabled={!onHint} style={onHint ? undefined : { opacity: 0.4 }} onClick={onHint}><Bulb /> Tipp</button>
+}
+
+const HintText = ({ children }: { children: React.ReactNode }) => (
+  <div className="note hint" role="status"><span>{children}</span></div>
+)
+
+function Footer({ disabled, onCheck, onReveal, onHint, children }: { disabled?: boolean; onCheck: () => void; onReveal: () => void; onHint?: () => void; children?: React.ReactNode }) {
   return (
     <div className="bottom" style={{ paddingTop: 24 }}>
+      <HintButton onHint={onHint} />
       {children}
       <div style={{ display: 'flex', gap: 10 }}>
         <button className="btn soft reveal" aria-label="Lösung zeigen" title="Lösung zeigen" onClick={onReveal}><Eye /></button>
@@ -114,6 +147,8 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
   }, [words, ex.distract])
   const [picked, setPicked] = useState<number[]>([])
   const [typing, setTyping] = useState(false)
+  const [hinted, setHinted] = useState(false)
+  const addMistake = useAddMistake()
   const p = usePeek()
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<{ verdict: Verdict; input: string; revealed?: boolean } | null>(null)
@@ -137,6 +172,17 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
     if (!p.peeked) saveMistake()
   }
   const ok = result && result.verdict !== 'wrong'
+  const wordAt = (i: number) => bank.find((b) => b.i === i)!.w
+  const tilesDone = picked.length === words.length && picked.every((i, k) => wordAt(i) === words[k])
+  /** typing: first letters – tiles: keeps what is right and adds the next word */
+  const hint = () => {
+    if (typing) return setHinted(true)
+    let n = 0
+    while (n < picked.length && wordAt(picked[n]) === words[n]) n++
+    const right = picked.slice(0, n)
+    const next = bank.find((b) => b.w === words[n] && !right.includes(b.i))
+    if (next) setPicked([...right, next.i])
+  }
 
   return (
     <>
@@ -157,7 +203,10 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
             <TypedResult typed={result.input} solution={check(result.input, solutions).best} verdict={result.verdict} />
           </div>
         ) : typing ? (
-          <TypeInput value={typed} onChange={setTyped} onSubmit={submit} placeholder={`Auf ${course().name} tippen …`} />
+          <>
+            <TypeInput value={typed} onChange={setTyped} onSubmit={submit} placeholder={`Auf ${course().name} tippen …`} />
+            {hinted && <HintText>{firstLetters(ex.py ?? ex.fr)}</HintText>}
+          </>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
             <div className="answer-line">
@@ -188,7 +237,7 @@ function Listen({ ex, onDone, build }: { ex: Extract<Exercise, { type: 'listen' 
           </div>
         </FeedbackSheet>
       ) : (
-        <Footer disabled={!answer.trim()} onCheck={submit} onReveal={reveal}>
+        <Footer disabled={!answer.trim()} onCheck={submit} onReveal={reveal} onHint={(typing ? hinted : tilesDone) ? undefined : hint}>
           <button className="link-btn" onClick={() => setTyping(!typing)}>
             {typing ? <><Tiles /> Lieber Wortkacheln</> : <><Keyboard /> Lieber selbst tippen</>}
           </button>
@@ -212,6 +261,8 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
   const parts = ex.text.split('___')
   const [vals, setVals] = useState<string[]>(ex.answers.map(() => ''))
   const [res, setRes] = useState<Verdict[] | null>(null)
+  const [hinted, setHinted] = useState(false)
+  const addMistake = useAddMistake()
   const p = usePeek()
   const [revealed, setRevealed] = useState(false)
   const submit = () => {
@@ -259,6 +310,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
           {ex.hint && <span className="tag"><b>{ex.hint}</b></span>}
           <span className="muted" style={{ fontSize: 14 }}>{ex.de}</span>
         </div>
+        {hinted && !res && <HintText>{ex.answers.map((a) => firstLetters(a[0])).join(' · ')}</HintText>}
         {!res && (
           <div className="accents">
             {course().clozeAccents.map((a) => (
@@ -279,7 +331,7 @@ function Cloze({ ex, onDone }: { ex: Extract<Exercise, { type: 'cloze' }>; onDon
           {!ok && !ex.explain && <p className="sol"><Ruby text={solution} /></p>}
         </FeedbackSheet>
       ) : (
-        <Footer disabled={vals.some((v) => !v.trim())} onCheck={submit} onReveal={reveal} />
+        <Footer disabled={vals.some((v) => !v.trim())} onCheck={submit} onReveal={reveal} onHint={hinted ? undefined : () => setHinted(true)} />
       )}
     </>
   )
@@ -298,6 +350,9 @@ function SpeakButtonLight({ text }: { text: string }) {
 
 function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }>; onDone: Done }) {
   const [val, setVal] = useState('')
+  const [hinted, setHinted] = useState(false)
+  const { mistakes } = useContext(ModeContext)
+  const addMistake = useAddMistake()
   const p = usePeek()
   const [res, setRes] = useState<{ verdict: Verdict; best: string; revealed?: boolean } | null>(null)
   const casual = ex.dir === 'fr-fr'
@@ -349,6 +404,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
             />
           </div>
         )}
+        {hinted && !res && <HintText>{firstLetters(ex.answers[0])}</HintText>}
         {!res && toFr && (
           <div className="accents">
             {course().accents.map((a) => (
@@ -359,7 +415,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
       </div>
       {res ? (
         <FeedbackSheet ok={!!ok} revealed={res.revealed} onHide={() => setRes(null)} title={ok ? praise() : almost()} onNext={() => onDone(!!ok && !p.peeked)}
-          extra={!ok ? <MistakeButton onSave={saveMistake} /> : undefined}>
+          extra={!ok && mistakes === 'button' ? <MistakeButton onSave={saveMistake} /> : undefined}>
           {res.verdict !== 'correct' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div className="eyebrow" style={{ color: 'inherit' }}>{ok ? 'Genau so' : 'Richtig'}</div>
@@ -371,7 +427,7 @@ function Translate({ ex, onDone }: { ex: Extract<Exercise, { type: 'translate' }
           {ex.explain && <p><Ruby text={ex.explain} /></p>}
         </FeedbackSheet>
       ) : (
-        <Footer disabled={!val.trim()} onCheck={submit} onReveal={reveal} />
+        <Footer disabled={!val.trim()} onCheck={submit} onReveal={reveal} onHint={hinted ? undefined : () => setHinted(true)} />
       )}
     </>
   )
@@ -385,6 +441,9 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
   const [revealed, setRevealed] = useState(false)
   const order = useMemo(() => shuffle(ex.options.map((_, i) => i)), [ex])
   const ok = sel === ex.answer && !revealed
+  /** wrong options taken away by the hint; two always stay */
+  const [gone, setGone] = useState<number[]>([])
+  const wrongLeft = order.filter((i) => i !== ex.answer && !gone.includes(i))
   const reveal = () => {
     p.peek()
     setRevealed(true)
@@ -414,7 +473,7 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
         </div>
         <div className="choices">
           {order.map((i) => (
-            <button key={i} className={`choice ${sel !== null && i === ex.answer ? 'ok' : ''} ${sel === i && i !== ex.answer ? 'bad' : ''}`} onClick={() => pick(i)}>
+            <button key={i} className={`choice ${sel !== null && i === ex.answer ? 'ok' : ''} ${sel === i && i !== ex.answer ? 'bad' : ''}`} disabled={gone.includes(i)} style={gone.includes(i) ? { opacity: 0.35, textDecoration: 'line-through' } : undefined} onClick={() => pick(i)}>
               <Ruby text={ex.options[i]} />
             </button>
           ))}
@@ -422,6 +481,7 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
       </div>
       {sel === null ? (
         <div className="bottom" style={{ paddingTop: 24 }}>
+          <HintButton onHint={wrongLeft.length > 1 ? () => setGone([...gone, wrongLeft[0]]) : undefined} />
           <button className="btn soft" onClick={reveal}><Eye /> Lösung zeigen</button>
         </div>
       ) : (
@@ -436,26 +496,25 @@ function Choose({ ex, onDone }: { ex: Extract<Exercise, { type: 'choose' }>; onD
 
 // ---------------- Numbers, prices, times ----------------
 
-const PRICE_CENTS = [0, 0, 10, 20, 25, 40, 50, 50, 60, 75, 80, 90, 95, 99]
-const MINUTES = [0, 0, 5, 10, 15, 20, 25, 30, 30, 40, 45, 50]
-const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1))
-
 function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'price' | 'time' }>; onDone: Done }) {
   const task = useMemo(() => {
     const co = course()
+    const value = drawValue(ex)
     if (ex.type === 'number') {
-      const n = rnd(ex.min, ex.max)
+      const n = value
       return { say: co.number(n), words: co.number(n), expect: String(n), shown: formatNumber(n), eyebrow: 'Zahlen hören', title: 'Welche Zahl hörst du?', ph: ex.max >= 1000 ? 'z. B. 1 500' : 'z. B. 17' }
     }
     if (ex.type === 'price') {
-      const c = rnd(1, ex.max ?? 30) * 100 + PRICE_CENTS[rnd(0, PRICE_CENTS.length - 1)]
+      const c = value
       return { say: co.priceSentence(c), words: co.price(c), expect: String(c), shown: formatPrice(c), eyebrow: 'Preise hören', title: 'Wie viel kostet es?', ph: 'z. B. 7,50' }
     }
-    const h = rnd(1, 23), m = MINUTES[rnd(0, MINUTES.length - 1)]
+    const h = Math.floor(value / 60), m = value % 60
     return { say: co.timeSentence!(h, m), words: co.time!(h, m), expect: `${h}:${String(m).padStart(2, '0')}`, shown: `${h}:${String(m).padStart(2, '0')}`, eyebrow: 'Uhrzeit hören', title: 'Wie spät ist es?', ph: 'z. B. 8:15' }
   }, [ex])
   const [val, setVal] = useState('')
   const [ok, setOk] = useState<boolean | null>(null)
+  const [hinted, setHinted] = useState(false)
+  const addMistake = useAddMistake()
   const p = usePeek()
   const [revealed, setRevealed] = useState(false)
   const submit = () => {
@@ -487,13 +546,78 @@ function NumberEx({ ex, onDone }: { ex: Extract<Exercise, { type: 'number' | 'pr
             <span className="lbl">{ok ? 'Richtig' : `Richtig: ${task.shown}`}</span>
           </div>
         )}
+        {hinted && ok === null && <HintText>{task.words}</HintText>}
       </div>
       {ok !== null ? (
         <FeedbackSheet ok={ok} revealed={revealed} onHide={() => { setRevealed(false); setOk(null) }} title={ok ? praise() : almost()} onNext={() => onDone(ok && !p.peeked)}>
           <p className="sol"><b>{task.shown}</b> = {task.words}</p>
         </FeedbackSheet>
       ) : (
-        <Footer disabled={!val.trim()} onCheck={submit} onReveal={reveal} />
+        <Footer disabled={!val.trim()} onCheck={submit} onReveal={reveal} onHint={hinted ? undefined : () => setHinted(true)} />
+      )}
+    </>
+  )
+}
+
+// ---------------- Conjugation table ----------------
+
+/** All six forms as tiles: tap a tile to put it next to the next free person, tap a form to take it back. */
+function ConjTable({ ex, onDone }: { ex: Extract<Exercise, { type: 'conj' }>; onDone: Done }) {
+  const c = course()
+  const v = c.verbs[ex.verb]
+  const forms = useMemo(() => tableForms(ex.verb, ex.tense), [ex])
+  const bank = useMemo(() => shuffle(forms.map((_, i) => i)), [forms])
+  /** per person the picked tile; two persons can share a form, so the text is compared */
+  const [slots, setSlots] = useState<(number | null)[]>(() => forms.map(() => null))
+  const [checked, setChecked] = useState(false)
+  const [revealed, setRevealed] = useState(false)
+  const p = usePeek()
+  const right = (i: number) => slots[i] !== null && forms[slots[i]!] === forms[i]
+  const all = forms.every((_, i) => right(i))
+  const place = (tile: number) => {
+    const free = slots.indexOf(null)
+    if (free >= 0 && !slots.includes(tile)) setSlots(slots.map((s, i) => (i === free ? tile : s)))
+  }
+  const hint = () => {
+    const row = forms.findIndex((_, i) => !right(i))
+    // take a free tile if there is one, otherwise from a row where it is wrong
+    const tiles = forms.map((_, t) => t).filter((t) => forms[t] === forms[row])
+    const tile = tiles.find((t) => !slots.includes(t)) ?? tiles.find((t) => !right(slots.indexOf(t)))!
+    setSlots(slots.map((s, i) => (i === row ? tile : s === tile ? null : s)))
+  }
+  const submit = () => { p.log(); setChecked(true) }
+  const reveal = () => { p.peek(); setRevealed(true); setChecked(true) }
+  const ok = all && !revealed
+  return (
+    <>
+      <div className="ex" style={{ gap: 20 }}>
+        <Heading eyebrow={`Konjugation · ${c.tenses[ex.tense]}`} title={`${v.inf} – ${v.de}`} />
+        <div className="conj-table">
+          {forms.map((f, i) => (
+            <div key={i}>
+              <span>{checked && pronounFor(i, f) === "j'" ? "j'" : c.persons[i]}</span>
+              {checked ? (
+                <span className={revealed || right(i) ? 'ok' : 'bad'}>
+                  {!revealed && !right(i) && <s>{forms[slots[i]!]}</s>} {f}
+                </span>
+              ) : slots[i] !== null ? (
+                <button className="word" onClick={() => setSlots(slots.map((s, k) => (k === i ? null : s)))}>{forms[slots[i]!]}</button>
+              ) : <span className="gap" />}
+            </div>
+          ))}
+        </div>
+        {!checked && (
+          <div className="bank">
+            {bank.map((t) => <button key={t} className={`word ${slots.includes(t) ? 'used' : ''}`} onClick={() => place(t)}>{forms[t]}</button>)}
+          </div>
+        )}
+      </div>
+      {checked ? (
+        <FeedbackSheet ok={ok} revealed={revealed} onHide={() => { setRevealed(false); setChecked(false) }} title={ok ? praise() : almost()} onNext={() => onDone(ok && !p.peeked)}>
+          {v.note && <p>{v.note}</p>}
+        </FeedbackSheet>
+      ) : (
+        <Footer disabled={slots.includes(null)} onCheck={submit} onReveal={reveal} onHint={all ? undefined : hint} />
       )}
     </>
   )
